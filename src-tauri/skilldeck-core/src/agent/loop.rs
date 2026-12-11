@@ -639,8 +639,8 @@ mod tests {
         assert_eq!(result.thinking_content, "let me think...");
     }
 
-    #[test]
-    fn cancellation_token_propagates() {
+    #[tokio::test]
+    async fn cancellation_token_propagates() {
         let (tx, _rx) = mpsc::channel(1);
         let provider: Arc<dyn ModelProvider> =
             Arc::new(crate::providers::OllamaProvider::new(11434));

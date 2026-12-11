@@ -25,7 +25,7 @@ pub async fn open_db(url: &str, run_migrations: bool) -> Result<DatabaseConnecti
     let db_url = if url == ":memory:" {
         "sqlite::memory:".to_owned()
     } else {
-        format!("sqlite://{}?mode=rwc", url)
+        sqlite_file_url(url)
     };
 
     let mut opts = ConnectOptions::new(db_url);
@@ -62,6 +62,23 @@ pub async fn open_db(url: &str, run_migrations: bool) -> Result<DatabaseConnecti
     }
 
     Ok(db)
+}
+
+/// Builds a `sqlite://` URL from a filesystem path.
+///
+/// Backslashes are normalized to forward slashes and a Windows drive
+/// prefix (`C:/...`) gets a leading `/`: sqlx parses the URL with the
+/// `url` crate, where `sqlite://C:\...` (backslashes) and
+/// `sqlite://C:/...` (host `C`, invalid port) both fail to parse,
+/// while `sqlite:///C:/...` parses as a path. Unix paths already
+/// start with `/`, yielding the same three-slash form.
+fn sqlite_file_url(path: &str) -> String {
+    let mut normalized = path.replace('\\', "/");
+    let bytes = normalized.as_bytes();
+    if bytes.len() >= 2 && bytes[0].is_ascii_alphabetic() && bytes[1] == b':' {
+        normalized.insert(0, '/');
+    }
+    format!("sqlite://{normalized}?mode=rwc")
 }
 
 /// Applies all required SQLite PRAGMAs after connection.
@@ -201,6 +218,18 @@ impl traits::Database for SqliteDatabase {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn sqlite_url_normalizes_windows_paths() {
+        assert_eq!(
+            sqlite_file_url(r"C:\Users\runneradmin\AppData\skilldeck.db"),
+            "sqlite:///C:/Users/runneradmin/AppData/skilldeck.db?mode=rwc"
+        );
+        assert_eq!(
+            sqlite_file_url("/home/runner/.local/share/skilldeck.db"),
+            "sqlite:///home/runner/.local/share/skilldeck.db?mode=rwc"
+        );
+    }
 
     #[tokio::test]
     async fn db_opens_in_memory() {

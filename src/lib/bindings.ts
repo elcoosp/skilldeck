@@ -1898,8 +1898,12 @@ export const commands = {
     }
   },
   /**
-   * Report whether the running binary was compiled with `--features e2e-testing`.
-   * The frontend uses this to bypass manual onboarding in scripted demo runs.
+   * Report whether manual onboarding should be bypassed.
+   *
+   * True only for `--features e2e-testing` builds launched with
+   * `SKILLDECK_BYPASS_ONBOARDING` set (the demo-recording harness in
+   * `scripts/demo-reset.mjs`). Plain E2E test builds must NOT bypass:
+   * the onboarding specs assert the wizard is shown and completable.
    */
   async isE2eTesting(): Promise<boolean> {
     return await TAURI_INVOKE('is_e2e_testing')

@@ -118,7 +118,10 @@
     "waitlist",
     "Waitlist",
     "wayfinding",
-    "wordmark"
+    "wordmark",
+    "mktemp",
+    "recovoice",
+    "runneradmin"
   ],
   "ignorePaths": [
     "Cargo.toml",

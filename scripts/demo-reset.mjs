@@ -106,7 +106,9 @@ async function main() {
       env: {
         ...process.env,
         SKILLDECK_DATA_DIR: dataDir,
-        SKILLDECK_DEMO_WORKSPACE: workspace
+        SKILLDECK_DEMO_WORKSPACE: workspace,
+        // Skip the onboarding wizard so the recording starts in the app shell
+        SKILLDECK_BYPASS_ONBOARDING: '1'
       },
       stdio: ['ignore', logFd, logFd],
       detached: true
