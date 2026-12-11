@@ -3,6 +3,7 @@
 id: implement-workflow-types-and-graph-structure
 title: Implement workflow types and graph structure
 labels:
+
 - backend
 - 'priority:should'
 - 'type:feature'
@@ -23,15 +24,18 @@ labels:
 Workflows are defined as directed acyclic graphs (DAGs) with steps and dependencies. We need to define the type system and graph structure for workflow execution.
 
 **Related Plan Section:**
+
 - [Chunk 8: Workflow Engine](../plans/v1.md#11-chunk-8-workflow-engine)
 
 **Related Requirements:**
+
 - [REQ-FUNC-085](../spec/srs.md#req-func-085) - Define workflow with DAG
 - [REQ-FUNC-086](../spec/srs.md#req-func-086) - Reject workflow with cycle
 - [REQ-FUNC-087](../spec/srs.md#req-func-087) - Support three patterns
 - [BR-009](../spec/bsr.md#br-009) - Workflow steps execute in topological order
 
 **Related Architecture:**
+
 - [ASR-STR-003](../spec/archi.md#asr-str-003) - Multi-agent workflows
 - [ADR-006](../spec/archi.md#adr-006-petgraph-for-workflow-dag-execution) - Petgraph for workflow DAG
 
@@ -44,32 +48,38 @@ We need to implement the workflow type system including workflow definitions, st
 ### Implementation Details
 
 **Files to create:**
+
 - `src-tauri/skilldeck-core/src/workflow/mod.rs` — Workflow module
 - `src-tauri/skilldeck-core/src/workflow/types.rs` — Type definitions
 - `src-tauri/skilldeck-core/src/workflow/graph.rs` — Graph structure
 
 **WorkflowPattern enum:**
+
 - `Sequential` — Steps execute one after another
 - `Parallel` — Independent steps execute concurrently
 - `EvaluatorOptimizer` — Generator/evaluator loop
 
 **WorkflowDefinition:**
+
 - `name` — Workflow name
 - `pattern` — Workflow pattern
 - `steps` — List of step definitions
 - `dependencies` — Step dependencies
 
 **WorkflowStepDefinition:**
+
 - `id` — Step identifier
 - `name` — Human-readable name
 - `skill` — Optional skill to use
 - `prompt` — Task description
 
 **StepDependency:**
+
 - `from` — Source step ID
 - `to` — Target step ID
 
 **WorkflowGraph:**
+
 - Uses `petgraph::DiGraph` for DAG representation
 - `from_definition(def)` — Create graph from definition
 - `validate()` — Check for cycles
@@ -91,6 +101,7 @@ We need to implement the workflow type system including workflow definitions, st
 ## Testing Requirements
 
 **Unit tests:**
+
 - [x] `valid_graph` — Valid workflow creates graph
 - [x] `execution_order` — Topological order is correct
 - [x] `dependencies` — Dependencies are returned

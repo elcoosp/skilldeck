@@ -3,6 +3,7 @@
 id: write-unit-tests-for-rust-core-modules
 title: Write unit tests for Rust core modules
 labels:
+
 - testing
 - 'priority:must'
 - 'type:test'
@@ -29,9 +30,11 @@ labels:
 Unit tests verify individual functions and modules in isolation. We need comprehensive unit tests for the Rust core library.
 
 **Related Plan Section:**
+
 - [Chunk 13: Tests — Unit & Integration](../plans/v1.md#16-chunk-13-tests--unit--integration)
 
 **Related Requirements:**
+
 - [REQ-MAIN-001](../spec/srs.md#req-main-001) - Structured logging
 - [REQ-MAIN-003](../spec/srs.md#req-main-003) - Business logic in Rust core
 
@@ -44,6 +47,7 @@ We need to write unit tests for all Rust core modules including error types, dat
 ### Implementation Details
 
 **Test files to create:**
+
 - `src-tauri/skilldeck-core/tests/unit/core_error_tests.rs` — Error type tests
 - `src-tauri/skilldeck-core/tests/unit/db_connection_tests.rs` — Database tests
 - `src-tauri/skilldeck-core/tests/unit/provider_tests.rs` — Provider tests
@@ -55,6 +59,7 @@ We need to write unit tests for all Rust core modules including error types, dat
 - `src-tauri/skilldeck-core/tests/unit/workspace_detector_tests.rs` — Workspace detector tests
 
 **Test coverage targets:**
+
 - Line coverage ≥ 80%
 - Branch coverage ≥ 70%
 - All error variants tested
@@ -77,6 +82,7 @@ We need to write unit tests for all Rust core modules including error types, dat
 ## Testing Requirements
 
 **Unit tests:**
+
 - `error_code_consistency` — Every error has unique code
 - `retryable_classification` — Retryable errors identified
 - `suggested_action_present_for_common_errors` — Common errors have actions

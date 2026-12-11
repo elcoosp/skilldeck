@@ -3,6 +3,7 @@
 id: implement-skill-resolver-with-priority-ordering
 title: Implement skill resolver with priority ordering
 labels:
+
 - backend
 - 'priority:must'
 - 'type:feature'
@@ -25,14 +26,17 @@ labels:
 The skill resolver handles conflicts when multiple skills with the same name exist in different source directories. It applies priority ordering: workspace > personal > superpowers > marketplace.
 
 **Related Plan Section:**
+
 - [Chunk 5: Skill System](../plans/v1.md#8-chunk-5-skill-system)
 
 **Related Requirements:**
+
 - [REQ-FUNC-045](../spec/srs.md#req-func-045) - Resolve skills by priority
 - [REQ-FUNC-046](../spec/srs.md#req-func-046) - Log shadowed skills
 - [BR-002](../spec/bsr.md#br-002) - Skill resolution priority
 
 **Related Architecture:**
+
 - [ADR-007](../spec/archi.md#adr-007-skill-priority-resolution-order) - Skill priority resolution order
 
 ## Problem Statement
@@ -44,19 +48,23 @@ We need to implement the skill resolver that takes skills from multiple sources,
 ### Implementation Details
 
 **Files to create:**
+
 - `src-tauri/skilldeck-core/src/skills/resolver.rs` — SkillResolver implementation
 
 **Priority order:**
+
 1. workspace (highest)
 2. personal
 3. superpowers
 4. marketplace (lowest)
 
 **Key functions:**
+
 - `resolve(sources)` — Takes Vec<(String, Vec<Skill>)> and returns ResolvedSkills
 - Returns selected skills and list of shadowed skills
 
 **ShadowedSkill struct:**
+
 - `name` — Skill name
 - `source` — Source that was shadowed
 - `shadowed_by` — Source that took precedence
@@ -74,12 +82,14 @@ We need to implement the skill resolver that takes skills from multiple sources,
 ## Testing Requirements
 
 **Unit tests:**
+
 - [x] `single_source` — Single source returns all skills
 - [x] `workspace_overrides_personal` — Workspace skill shadows personal
 - [x] `multiple_skills_no_conflict` — Different names don't conflict
 - [x] `priority_order` — All four levels resolve correctly
 
 **BDD scenarios:**
+
 - [x] [SC-FUNC-012](../spec/test-verification.md#sc-func-012) - Skill priority resolution
 
 ## Dependencies

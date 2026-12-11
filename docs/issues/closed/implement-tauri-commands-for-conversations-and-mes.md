@@ -3,6 +3,7 @@
 id: implement-tauri-commands-for-conversations-and-mes
 title: Implement Tauri commands for conversations and messages
 labels:
+
 - backend
 - 'priority:must'
 - 'type:feature'
@@ -25,9 +26,11 @@ labels:
 Tauri commands provide the IPC interface for the React frontend to interact with the Rust core. We need to implement commands for conversation and message management.
 
 **Related Plan Section:**
+
 - [Chunk 10: Tauri Shell — Commands & Events](../plans/v1.md#13-chunk-10-tauri-shell--commands--events)
 
 **Related Requirements:**
+
 - [REQ-FUNC-001](../spec/srs.md#req-func-001) - Create conversation
 - [REQ-FUNC-002](../spec/srs.md#req-func-002) - Select conversation
 - [REQ-FUNC-003](../spec/srs.md#req-func-003) - Display messages
@@ -45,11 +48,13 @@ We need to implement Tauri commands for creating, listing, and managing conversa
 ### Implementation Details
 
 **Files to create:**
+
 - `src-tauri/src/commands/mod.rs` — Commands module
 - `src-tauri/src/commands/conversations.rs` — Conversation commands
 - `src-tauri/src/commands/messages.rs` — Message commands
 
 **Conversation commands:**
+
 - `create_conversation(profile_id, title?)` — Create new conversation
 - `list_conversations(profile_id?, limit?)` — List conversations
 - `get_conversation(id)` — Get single conversation
@@ -58,11 +63,13 @@ We need to implement Tauri commands for creating, listing, and managing conversa
 - `archive_conversation(id)` — Archive conversation
 
 **Message commands:**
+
 - `list_messages(conversation_id, branch_id?)` — List messages
 - `send_message(conversation_id, content)` — Send message
 - `get_message(id)` — Get single message
 
 **Event emission:**
+
 - `AgentEvent::Started` — Agent loop started
 - `AgentEvent::Token` — Token streamed
 - `AgentEvent::ToolCall` — Tool call requested
@@ -81,6 +88,7 @@ We need to implement Tauri commands for creating, listing, and managing conversa
 ## Testing Requirements
 
 **BDD scenarios:**
+
 - [ ] [SC-FUNC-001](../spec/test-verification.md#sc-func-001) - Create conversation
 - [ ] [SC-FUNC-002](../spec/test-verification.md#sc-func-002) - Select conversation
 - [ ] [SC-FUNC-003](../spec/test-verification.md#sc-func-003) - Send message and receive streaming response

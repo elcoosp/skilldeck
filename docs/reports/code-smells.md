@@ -34,6 +34,7 @@ const apiKey = 'sk-ant-api03-...' // ⚠️ EXPOSED TO CLIENT
 **Impact**: Unauthorized API usage, cost overruns, data breaches
 
 **Fix**:
+
 ```typescript
 // Move to environment variables
 const apiKey = import.meta.env.VITE_ANTHROPIC_API_KEY
@@ -65,6 +66,7 @@ export async function proxyAnthropicRequest(messages: Message[]) {
 **Impact**: Session hijacking, data theft
 
 **Fix**:
+
 ```typescript
 import DOMPurify from 'dompurify';
 
@@ -98,6 +100,7 @@ const processQueue = useCallback(async () => {
 **Frequency**: High (user spam-clicking send button)
 
 **Fix**:
+
 ```typescript
 const [isProcessing, setIsProcessing] = useState(false)
 
@@ -134,6 +137,7 @@ useEffect(() => {
 **Detection**: ~5-10% memory increase per hour of usage
 
 **Fix**:
+
 ```typescript
 useEffect(() => {
   mcpEmitter.on('tool_call', handleToolCall)
@@ -164,6 +168,7 @@ let query = format!(
 **Impact**: Data theft, data loss, privilege escalation
 
 **Fix**:
+
 ```rust
 // Use parameterized queries with SeaORM
 let skills = Skill::find()
@@ -195,10 +200,12 @@ let skills = Skill::find()
 ```
 
 **Impact**:
+
 - 100 messages × 16ms render = 1.6s lag
 - Janky scrolling, frozen UI
 
 **Fix**:
+
 ```typescript
 // 1. Memoize MessageBubble
 const MessageBubble = React.memo(({ message, onEdit, onDelete }) => {
@@ -252,6 +259,7 @@ conflicts.forEach((conflict) => {
 **User Experience**: App freezes during skill conflict detection
 
 **Fix**:
+
 ```typescript
 // O(n) with hash map
 const triggerIndex = new Map<string, Set<string>>()
@@ -296,6 +304,7 @@ return lastMessage.content; // ⚠️ Runtime error if conversation not found
 **Frequency**: Medium (when URL has stale conversation ID)
 
 **Fix**:
+
 ```typescript
 const conversation = conversations.find(c => c.id === activeId);
 if (!conversation) {
@@ -332,10 +341,11 @@ return lastMessage.content;
 ```
 
 **Impact**:
+
 - Hard to test (mocking 34 methods)
 - Difficult to reason about
 - High coupling
-**Fix**: Split into focused stores
+  **Fix**: Split into focused stores
 ```typescript
 // Split into domain-specific stores
 src/store/
@@ -356,6 +366,7 @@ src/store/
 **Location**: Multiple files in `skilldeck-platform/src/*/handlers.rs`
 
 **Pattern repeated 8 times**:
+
 ```rust
 // skills/handlers.rs, feedback/handlers.rs, growth/handlers.rs, etc.
 pub async fn list_items(
@@ -375,6 +386,7 @@ pub async fn list_items(
 ```
 
 **Fix**: Generic handler pattern
+
 ```rust
 // src/common/handlers.rs
 pub async fn list_handler<T, C>(
@@ -439,6 +451,7 @@ async function executeNode(node: WorkflowNode) {
 ```
 
 **Fix**: Strategy pattern + early returns
+
 ```typescript
 // Node executors by type
 const nodeExecutors: Record<NodeType, NodeExecutor> = {
@@ -486,6 +499,7 @@ if (sessions.length > 50) { // ⚠️ Why 50?
 ```
 
 **Fix**: Named constants
+
 ```typescript
 // src/constants/limits.ts
 export const LIMITS = {
@@ -505,11 +519,13 @@ if (chunk.length > LIMITS.MAX_CHUNK_SIZE) {
 ### 13. **Testing: Low Coverage of Critical Paths**
 
 **Current coverage** (estimated from test files):
+
 - Frontend: ~45% (missing edge cases)
 - Backend: ~30% (mostly happy paths)
 - E2E: ~15% (basic flows only)
 
 **Missing tests**:
+
 1. Error handling paths
 2. Race conditions
 3. Authentication edge cases
@@ -518,6 +534,7 @@ if (chunk.length > LIMITS.MAX_CHUNK_SIZE) {
 6. Queue overflow scenarios
 
 **Fix**: Implement systematic test strategy
+
 ```typescript
 // Example: src/hooks/__tests__/use-queued-messages.test.ts
 describe('useQueuedMessages - Error Handling', () => {
@@ -560,6 +577,7 @@ src/lib/agent-client.ts
 **Impact**: Build issues, hard to tree-shake, confusing call stacks
 
 **Fix**: Introduce dependency injection
+
 ```typescript
 // Before: agent-client.ts
 import { settingsStore } from '@/store/settings-store';
@@ -607,6 +625,7 @@ return (
 ```
 
 **Fix**: Implement loading/error/success pattern
+
 ```typescript
 const { skills, isLoading, error } = useUnifiedSkills();
 
@@ -657,6 +676,7 @@ function matchSkill(
 ```
 
 **Fix**: Parameter object pattern
+
 ```typescript
 interface SkillMatchOptions {
   query: string
@@ -687,6 +707,7 @@ function matchSkill(options: SkillMatchOptions) {
 ### 17. **Inconsistent Error Handling**
 
 **Mix of patterns**:
+
 ```typescript
 // Pattern 1: Try-catch
 try {
@@ -705,6 +726,7 @@ fetchSkills().catch((e) => {
 ```
 
 **Fix**: Standardized error handling
+
 ```typescript
 // src/lib/errors.ts
 export class AppError extends Error {
@@ -760,6 +782,7 @@ try {
 ```
 
 **Fix**: Add proper ARIA attributes
+
 ```tsx
 <button 
   onClick={handleDelete}
@@ -782,16 +805,19 @@ try {
 ### 19. **Performance: Unoptimized Bundle Size**
 
 **Current bundle** (estimated):
+
 - Main bundle: ~2.3 MB (uncompressed)
 - Vendor chunk: ~1.8 MB
 - Total: ~4.1 MB
 
 **Issues**:
+
 1. Moment.js included (use date-fns instead)
 2. Entire Lodash imported (use tree-shakeable imports)
 3. Unused dependencies in package.json
 
 **Fix**:
+
 ```typescript
 // Before
 import moment from 'moment'; // 289 KB
@@ -817,6 +843,7 @@ import debounce from 'lodash-es/debounce'; // 2 KB
 **Coverage**: <10% of functions have documentation
 
 **Fix**: Add comprehensive JSDoc
+
 ````typescript
 /**
  * Executes a workflow starting from the given node.
@@ -1053,6 +1080,7 @@ return <LegacyMessageQueue />;
 ```
 
 **Rollout plan**:
+
 1. Deploy new code (flag disabled) - Day 1
 2. Enable for 10% users - Day 2
 3. Monitor errors/performance - Day 3-5
@@ -1141,6 +1169,7 @@ return <LegacyMessageQueue />;
 Your codebase is **well-architected** with modern tooling, but has accumulated **technical debt** that needs systematic attention. The issues identified are **fixable** without major rewrites.
 
 **Priority order**:
+
 1. ✅ Security (Week 1-2) - Non-negotiable
 2. ✅ Performance (Week 3-4) - High user impact
 3. ✅ Stability (Week 5-6) - Reduce crash rate
@@ -1150,6 +1179,7 @@ Your codebase is **well-architected** with modern tooling, but has accumulated *
 **Estimated effort**: 12 weeks (3 months) with 2 developers
 
 **ROI**:
+
 - 90% fewer production bugs
 - 70% faster feature development
 - 50% better performance

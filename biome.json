@@ -4,6 +4,7 @@
     "includes": [
       "**",
       "!src/locales/**/*.js",
+      "!src/locales/**/*.ts",
       "!src/routeTree.gen.ts",
       "!src/lib/bindings.ts"
     ]

@@ -27,18 +27,18 @@ are preserved; only values changed.
 
 ### Color
 
-| Token | Light | Dark | Job |
-| --- | --- | --- | --- |
-| `--background` | `#eef0f4` paper | `#14171c` cabin | app ground |
-| `--card` | `#ffffff` stock | `#1d2128` | surfaces, panels, modals |
-| `--foreground` | `#171a20` ink | `#eceef2` | text |
-| `--primary` | `#f4622a` safety orange | `#ff6a33` | decisions only: primary actions, active path, approval |
-| `--primary-foreground` | ink `#171a20` | `#1a1208` | text on orange (≥5.5:1) |
-| `--secondary` | `#232833` ink slab | `#2a303b` | dark chips/badges |
-| `--muted` / `--muted-foreground` | `#e6e9ee` / `#5a6472` | `#262b33` / `#98a1ad` | subtle fills / secondary text (≥6:1 on card) |
-| `--border` / `--input` | `#d4d9e0` / `#c9cfd8` | `#2c323c` / `#333a45` | 1px rules, inputs |
-| `--ring` | safety orange | safety orange | focus |
-| `--destructive` | `#c11a10` | `#e03d33` | destructive actions/errors |
+| Token                            | Light                   | Dark                  | Job                                                    |
+| -------------------------------- | ----------------------- | --------------------- | ------------------------------------------------------ |
+| `--background`                   | `#eef0f4` paper         | `#14171c` cabin       | app ground                                             |
+| `--card`                         | `#ffffff` stock         | `#1d2128`             | surfaces, panels, modals                               |
+| `--foreground`                   | `#171a20` ink           | `#eceef2`             | text                                                   |
+| `--primary`                      | `#f4622a` safety orange | `#ff6a33`             | decisions only: primary actions, active path, approval |
+| `--primary-foreground`           | ink `#171a20`           | `#1a1208`             | text on orange (≥5.5:1)                                |
+| `--secondary`                    | `#232833` ink slab      | `#2a303b`             | dark chips/badges                                      |
+| `--muted` / `--muted-foreground` | `#e6e9ee` / `#5a6472`   | `#262b33` / `#98a1ad` | subtle fills / secondary text (≥6:1 on card)           |
+| `--border` / `--input`           | `#d4d9e0` / `#c9cfd8`   | `#2c323c` / `#333a45` | 1px rules, inputs                                      |
+| `--ring`                         | safety orange           | safety orange         | focus                                                  |
+| `--destructive`                  | `#c11a10`               | `#e03d33`             | destructive actions/errors                             |
 
 State channels (do state jobs only, never decoration):
 

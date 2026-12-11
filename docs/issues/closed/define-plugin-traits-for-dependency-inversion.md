@@ -3,6 +3,7 @@
 id: define-plugin-traits-for-dependency-inversion
 title: Define plugin traits for dependency inversion
 labels:
+
 - backend
 - 'priority:must'
 - 'type:feature'
@@ -25,9 +26,11 @@ labels:
 Plugin traits enable dependency inversion, allowing the core library to be testable without external dependencies. These traits define the interfaces for model providers, MCP transports, skill loaders, and database access.
 
 **Related Plan Section:**
+
 - [Chunk 3: Plugin Traits (DIP Interfaces)](../plans/v1.md#6-chunk-3-plugin-traits-dip-interfaces)
 
 **Related Architecture:**
+
 - [ADR-001](../spec/archi.md#adr-001-three-layer-architecture-rust-core--tauri-shell--react-ui) - Core library with zero Tauri dependencies
 - [ADR-004](../spec/archi.md#adr-004-plugin-trait-abstractions-for-providers-and-mcp) - Plugin trait abstractions
 
@@ -40,6 +43,7 @@ We need to define trait interfaces for model providers, MCP transports, skill lo
 ### Implementation Details
 
 **Files to create:**
+
 - `src-tauri/skilldeck-core/src/traits/mod.rs` — Trait module
 - `src-tauri/skilldeck-core/src/traits/model_provider.rs` — ModelProvider trait
 - `src-tauri/skilldeck-core/src/traits/mcp_transport.rs` — McpTransport trait
@@ -48,6 +52,7 @@ We need to define trait interfaces for model providers, MCP transports, skill lo
 - `src-tauri/skilldeck-core/src/traits/sync_backend.rs` — SyncBackend trait (v2 stub)
 
 **ModelProvider trait:**
+
 - `id()` — Unique identifier
 - `display_name()` — Human-readable name
 - `supports_toon()` — TOON format support
@@ -56,24 +61,29 @@ We need to define trait interfaces for model providers, MCP transports, skill lo
 - `complete_sync()` — Non-streaming completion (default impl)
 
 **McpTransport trait:**
+
 - `connect()` — Establish connection
 - `supports()` — Check config compatibility
 
 **McpSession struct:**
+
 - `call_tool()` — Execute tool
 - `list_resources()` — List resources
 - `read_resource()` — Read resource
 
 **SkillLoader trait:**
+
 - `load()` — Load skill from source
 - `exists()` — Check if source exists
 - `modified_at()` — Get modification time
 
 **Database trait:**
+
 - `connection()` — Get database connection
 - `execute_raw()` — Execute raw SQL
 
 **SyncBackend trait (v2 stub):**
+
 - `push()` — Push local changes
 - `pull()` — Pull remote changes
 - `resolve_conflict()` — Resolve conflicts
@@ -89,6 +99,7 @@ We need to define trait interfaces for model providers, MCP transports, skill lo
 ## Testing Requirements
 
 **Unit tests:**
+
 - `message_role_serialization` — MessageRole serializes correctly
 - `chat_message_serialization` — ChatMessage serializes correctly
 - `tool_definition_schema` — ToolDefinition schema is valid

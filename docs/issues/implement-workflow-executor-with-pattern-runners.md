@@ -3,6 +3,7 @@
 id: implement-workflow-executor-with-pattern-runners
 title: Implement workflow executor with pattern runners
 labels:
+
 - backend
 - 'priority:should'
 - 'type:feature'
@@ -25,9 +26,11 @@ labels:
 The workflow executor orchestrates workflow execution, running steps in dependency order and supporting sequential, parallel, and evaluator-optimizer patterns.
 
 **Related Plan Section:**
+
 - [Chunk 8: Workflow Engine](../plans/v1.md#11-chunk-8-workflow-engine)
 
 **Related Requirements:**
+
 - [REQ-FUNC-090](../spec/srs.md#req-func-090) - Execute in topological order
 - [REQ-FUNC-091](../spec/srs.md#req-func-091) - Execute independent steps in parallel
 - [REQ-FUNC-092](../spec/srs.md#req-func-092) - Display DAG visualization
@@ -43,12 +46,14 @@ We need to implement the workflow executor that runs workflows according to thei
 ### Implementation Details
 
 **Files to create:**
+
 - `src-tauri/skilldeck-core/src/workflow/executor.rs` — WorkflowExecutor implementation
 - `src-tauri/skilldeck-core/src/workflow/sequential.rs` — Sequential runner
 - `src-tauri/skilldeck-core/src/workflow/parallel.rs` — Parallel runner
 - `src-tauri/skilldeck-core/src/workflow/eval_opt.rs` — Evaluator-optimizer runner
 
 **WorkflowExecutor:**
+
 - `new(tx)` — Create executor with event channel
 - `execute(definition)` — Execute workflow
 - `execute_sequential(workflow, graph, order)` — Run sequential pattern
@@ -57,12 +62,14 @@ We need to implement the workflow executor that runs workflows according to thei
 - `execute_step(workflow, step_id)` — Execute single step
 
 **WorkflowState:**
+
 - `id` — Execution ID
 - `definition` — Workflow definition
 - `steps` — Step states
 - `status` — Workflow status
 
 **StepStatus:**
+
 - `Pending` — Not started
 - `Blocked` — Waiting for dependencies
 - `Running` — Currently executing
@@ -70,6 +77,7 @@ We need to implement the workflow executor that runs workflows according to thei
 - `Failed` — Errored
 
 **WorkflowEvent:**
+
 - `Started { id }`
 - `StepStarted { workflow_id, step_id }`
 - `StepCompleted { workflow_id, step_id, result }`
@@ -89,14 +97,17 @@ We need to implement the workflow executor that runs workflows according to thei
 ## Testing Requirements
 
 **Unit tests:**
+
 - [x] `executor_creates_workflow` — Workflow is created
 
 **Integration tests:**
+
 - [ ] `sequential_execution` — Steps execute in order
 - [ ] `parallel_execution` — Independent steps run concurrently
 - [ ] `evaluator_optimizer` — Loop iterates correctly
 
 **BDD scenarios:**
+
 - [ ] [SC-FUNC-021](../spec/test-verification.md#sc-func-021) - Define workflow with DAG
 - [ ] [SC-FUNC-022](../spec/test-verification.md#sc-func-022) - Execute sequential workflow
 - [ ] [SC-FUNC-023](../spec/test-verification.md#sc-func-023) - Execute parallel workflow

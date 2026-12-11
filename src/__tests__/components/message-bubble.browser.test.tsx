@@ -192,7 +192,7 @@ describe('MessageBubble role variants', () => {
     await expect.element(screen.getByText(/"result": "ok"/)).toBeInTheDocument()
   })
 
-  it('system role renders with blue avatar coloring', async () => {
+  it('system role renders with info avatar coloring', async () => {
     const screen = await render(
       wrap(
         <MessageBubble
@@ -201,6 +201,6 @@ describe('MessageBubble role variants', () => {
       )
     )
     const avatar = screen.container.querySelector('.size-7.rounded-full')
-    expect(avatar?.className).toMatch(/bg-blue-500/)
+    expect(avatar?.className).toMatch(/bg-\[var\(--tone-info\)\]/)
   })
 })

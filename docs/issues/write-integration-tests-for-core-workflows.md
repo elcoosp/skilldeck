@@ -3,6 +3,7 @@
 id: write-integration-tests-for-core-workflows
 title: Write integration tests for core workflows
 labels:
+
 - testing
 - 'priority:must'
 - 'type:test'
@@ -25,6 +26,7 @@ labels:
 Integration tests verify that multiple modules work together correctly. We need tests for agent loop, skill resolution, MCP client, and workflow executor.
 
 **Related Plan Section:**
+
 - [Chunk 13: Tests — Unit & Integration](../plans/v1.md#16-chunk-13-tests--unit--integration)
 
 ## Problem Statement
@@ -36,30 +38,35 @@ We need to write integration tests that verify end-to-end workflows including ag
 ### Implementation Details
 
 **Test files to create:**
+
 - `tests/integration/agent_loop.rs` — Agent loop integration tests
 - `tests/integration/skill_resolver.rs` — Skill resolution integration tests
 - `tests/integration/mcp_client.rs` — MCP client integration tests
 - `tests/integration/workflow_executor.rs` — Workflow executor integration tests
 
 **Agent loop integration tests:**
+
 - Full message exchange flow
 - Tool call handling
 - Error recovery
 - Cancellation
 
 **Skill resolution integration tests:**
+
 - Full resolution flow
 - Priority ordering
 - Shadow detection
 - Hot reload
 
 **MCP client integration tests:**
+
 - Connection lifecycle
 - Tool discovery
 - Tool execution
 - Supervision restart
 
 **Workflow executor integration tests:**
+
 - Sequential execution
 - Parallel execution
 - Evaluator-optimizer
@@ -77,6 +84,7 @@ We need to write integration tests that verify end-to-end workflows including ag
 ## Testing Requirements
 
 **Integration tests:**
+
 - `agent_loop_processes_message` — Message processed correctly (stub)
 - `agent_loop_handles_tool_call` — Tool call handled (stub)
 - `skill_resolution_priority` — Priority order correct (unit)

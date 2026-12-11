@@ -38,7 +38,7 @@ use std::sync::Arc;
 use tauri::Manager;
 
 // Specta bindings export
-use specta_typescript::{BigIntExportBehavior, Typescript};
+use specta_typescript::Typescript;
 use tauri_specta::{Builder, collect_commands, collect_events};
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -225,7 +225,7 @@ pub fn run() {
     #[cfg(debug_assertions)]
     {
         // Create a Typescript exporter with String behavior for BigInts
-        let ts = Typescript::default().bigint(BigIntExportBehavior::String);
+        let ts = Typescript::default();
         builder
             .export(ts, "../src/lib/bindings.ts")
             .expect("Failed to export TypeScript bindings");

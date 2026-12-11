@@ -3,6 +3,7 @@
 id: implement-tauri-commands-for-settings-and-export
 title: Implement Tauri commands for settings and export
 labels:
+
 - backend
 - 'priority:must'
 - 'type:feature'
@@ -25,9 +26,11 @@ labels:
 Additional Tauri commands are needed for settings management (API keys) and conversation export.
 
 **Related Plan Section:**
+
 - [Chunk 10: Tauri Shell — Commands & Events](../plans/v1.md#13-chunk-10-tauri-shell--commands--events)
 
 **Related Requirements:**
+
 - [REQ-FUNC-110](../spec/srs.md#req-func-110) - Store key in OS keychain
 - [REQ-FUNC-111](../spec/srs.md#req-func-111) - Retrieve key at runtime
 - [REQ-FUNC-130](../spec/srs.md#req-func-130) - Export as Markdown
@@ -42,21 +45,25 @@ We need to implement Tauri commands for API key management (via OS keychain) and
 ### Implementation Details
 
 **Files to create:**
+
 - `src-tauri/src/commands/settings.rs` — Settings commands
 - `src-tauri/src/commands/export.rs` — Export commands
 - `src-tauri/src/credentials.rs` — Keychain integration
 
 **Settings commands:**
+
 - `list_api_keys()` — List API key status
 - `set_api_key(provider, key)` — Store API key
 - `delete_api_key(provider)` — Delete API key
 - `validate_api_key(provider, key)` — Validate API key
 
 **Export commands:**
+
 - `export_conversation(id, format, path)` — Export conversation
 - `export_conversations(ids, format, path)` — Export multiple conversations
 
 **Keychain integration:**
+
 - Use `tauri-plugin-keyring` for OS keychain access
 - Store keys with service name "skilldeck-{provider}"
 - Never store keys in database or config files

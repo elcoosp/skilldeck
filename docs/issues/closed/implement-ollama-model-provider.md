@@ -3,6 +3,7 @@
 id: implement-ollama-model-provider
 title: Implement Ollama model provider
 labels:
+
 - backend
 - 'priority:should'
 - 'type:feature'
@@ -25,9 +26,11 @@ labels:
 The Ollama provider enables local LLM inference for users who need complete data sovereignty. It uses the OpenAI-compatible API provided by Ollama.
 
 **Related Plan Section:**
+
 - [Chunk 4: Model Providers](../plans/v1.md#7-chunk-4-model-providers)
 
 **Related Requirements:**
+
 - [REQ-FUNC-011](../spec/srs.md#req-func-011) - Build context and call provider
 - [REQ-DEP-003](../spec/srs.md#req-dep-003) - Ollama (optional)
 
@@ -40,9 +43,11 @@ We need to implement the Ollama provider that connects to local Ollama instances
 ### Implementation Details
 
 **Files to create:**
+
 - `src-tauri/skilldeck-core/src/providers/ollama.rs` — Ollama provider implementation
 
 **Key features:**
+
 - HTTP client connecting to localhost (default port 11434)
 - OpenAI-compatible API format
 - No retry on errors (local inference)
@@ -50,6 +55,7 @@ We need to implement the Ollama provider that connects to local Ollama instances
 - Model listing (Llama 3.2, Llama 3.1, Code Llama)
 
 **Configuration:**
+
 - Configurable port
 - Custom model selection
 
@@ -66,6 +72,7 @@ We need to implement the Ollama provider that connects to local Ollama instances
 ## Testing Requirements
 
 **Unit tests:**
+
 - [x] `provider_id` — Provider returns correct ID and display name
 - [x] `default_port` — Default port is 11434
 

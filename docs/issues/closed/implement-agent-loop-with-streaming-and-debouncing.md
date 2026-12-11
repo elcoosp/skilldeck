@@ -3,6 +3,7 @@
 id: implement-agent-loop-with-streaming-and-debouncing
 title: Implement agent loop with streaming and debouncing
 labels:
+
 - backend
 - 'priority:must'
 - 'type:feature'
@@ -27,9 +28,11 @@ labels:
 The agent loop is the heart of the conversation engine. It receives user messages, builds context, calls the model provider, streams responses with debouncing, and handles tool calls.
 
 **Related Plan Section:**
+
 - [Chunk 7: Agent Loop & Tool Dispatcher](../plans/v1.md#10-chunk-7-agent-loop--tool-dispatcher)
 
 **Related Requirements:**
+
 - [REQ-FUNC-010](../spec/srs.md#req-func-010) - Send message triggers agent loop
 - [REQ-FUNC-011](../spec/srs.md#req-func-011) - Build context and call provider
 - [REQ-FUNC-012](../spec/srs.md#req-func-012) - Stream tokens with < 100ms latency
@@ -40,6 +43,7 @@ The agent loop is the heart of the conversation engine. It receives user message
 - [BR-008](../spec/bsr.md#br-008) - Model provider responses streamed with 50ms debounce
 
 **Related Architecture:**
+
 - [ASR-PERF-001](../spec/archi.md#asr-perf-001) - Message render < 100ms (p99)
 - [ADR-002](../spec/archi.md#adr-002-tiered-streaming-for-ipc-boundary) - Tiered streaming
 
@@ -52,17 +56,20 @@ We need to implement the agent loop that orchestrates the conversation flow: rec
 ### Implementation Details
 
 **Files to create:**
+
 - `src-tauri/skilldeck-core/src/agent/mod.rs` — Agent module
 - `src-tauri/skilldeck-core/src/agent/loop.rs` — AgentLoop implementation
 
 **Key components:**
 
 **AgentLoopConfig:**
+
 - `debounce_ms` — Debounce interval (default: 50ms)
 - `max_context_messages` — Maximum context messages (default: 100)
 - `max_tool_iterations` — Maximum tool iterations (default: 10)
 
 **AgentLoop:**
+
 - `new(provider, model_id, config, tx)` — Create new loop
 - `with_system_prompt(prompt)` — Set system prompt
 - `with_skill(skill_content)` — Add skill
@@ -72,6 +79,7 @@ We need to implement the agent loop that orchestrates the conversation flow: rec
 - `cancel()` — Cancel running loop
 
 **Streaming architecture:**
+
 1. Ring buffer accumulates tokens from model
 2. 50ms debounce timer
 3. Immediate flush on Done or buffer > 100 tokens
@@ -79,6 +87,7 @@ We need to implement the agent loop that orchestrates the conversation flow: rec
 5. Frontend uses requestAnimationFrame for rendering
 
 **AgentEvent enum:**
+
 - `Started { conversation_id }`
 - `Token { delta }`
 - `ToolCall { tool_call }`
@@ -102,13 +111,16 @@ We need to implement the agent loop that orchestrates the conversation flow: rec
 ## Testing Requirements
 
 **Unit tests:**
+
 - [x] `config_default` — Default configuration is valid
 
 **Integration tests:**
+
 - [x] `agent_loop_processes_message` — Message is processed
 - [x] `agent_loop_handles_tool_call` — Tool call is handled
 
 **BDD scenarios:**
+
 - [ ] [SC-FUNC-003](../spec/test-verification.md#sc-func-003) - Send message and receive streaming response
 - [ ] [SC-FUNC-004](../spec/test-verification.md#sc-func-004) - Model provider error handling
 

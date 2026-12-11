@@ -3,6 +3,7 @@
 id: implement-react-layout-components
 title: Implement React layout components
 labels:
+
 - frontend
 - 'priority:must'
 - 'type:feature'
@@ -25,9 +26,11 @@ labels:
 The layout components provide the three-panel resizable interface for the application shell.
 
 **Related Plan Section:**
+
 - [Chunk 12: React Frontend — Components](../plans/v1.md#15-chunk-12-react-frontend--components)
 
 **Related Requirements:**
+
 - [REQ-USA-001](../spec/srs.md#req-usa-001) - Keyboard navigation
 - [REQ-PERF-003](../spec/srs.md#req-perf-003) - 60fps UI responsiveness
 
@@ -40,6 +43,7 @@ We need to implement the layout components including the app shell, left panel (
 ### Implementation Details
 
 **Files to create:**
+
 - `src/components/ui/` — shadcn/ui components (button, input, dialog, etc.)
 - `src/components/layout/app-shell.tsx` — Main app shell
 - `src/components/layout/left-panel.tsx` — Conversation list
@@ -47,6 +51,7 @@ We need to implement the layout components including the app shell, left panel (
 - `src/components/layout/right-panel.tsx` — Session/workflow/analytics tabs
 
 **AppShell:**
+
 - Three-panel layout using react-resizable-panels
 - Left panel: Conversation list (280px default)
 - Center panel: Message thread (flexible)
@@ -54,17 +59,20 @@ We need to implement the layout components including the app shell, left panel (
 - Panel resize handles
 
 **LeftPanel:**
+
 - New conversation button
 - Search input
 - Conversation list (virtualized)
 - Open workspace button
 
 **CenterPanel:**
+
 - Message thread (virtualized)
 - Branch navigation
 - Message input
 
 **RightPanel:**
+
 - Session tab (active skills, MCP servers)
 - Workflow tab (DAG visualization)
 - Analytics tab (token usage)
@@ -83,6 +91,7 @@ We need to implement the layout components including the app shell, left panel (
 ## Testing Requirements
 
 **Unit tests:**
+
 - [ ] `app_shell_renders` — App shell renders
 - [ ] `left_panel_renders` — Left panel renders
 - [ ] `center_panel_renders` — Center panel renders

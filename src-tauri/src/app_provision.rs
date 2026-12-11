@@ -91,7 +91,6 @@ async fn ensure_workspace(db: &DatabaseConnection) -> Result<(), Box<dyn std::er
         created_at: Set(now),
         last_opened_at: Set(Some(now)),
         avatar_style: Set("linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)".to_string()),
-        ..Default::default()
     };
     model.insert(db).await?;
     Ok(())

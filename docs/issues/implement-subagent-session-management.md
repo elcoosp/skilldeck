@@ -3,6 +3,7 @@
 id: implement-subagent-session-management
 title: Implement subagent session management
 labels:
+
 - backend
 - 'priority:should'
 - 'type:feature'
@@ -25,9 +26,11 @@ labels:
 Subagents are spawned by workflows to handle specialized tasks. Each subagent has its own message history and can be merged or discarded after completion.
 
 **Related Plan Section:**
+
 - [Chunk 8: Workflow Engine](../plans/v1.md#11-chunk-8-workflow-engine)
 
 **Related Requirements:**
+
 - [REQ-FUNC-095](../spec/srs.md#req-func-095) - Spawn subagent for step
 - [REQ-FUNC-096](../spec/srs.md#req-func-096) - Display subagent result card
 - [REQ-FUNC-097](../spec/srs.md#req-func-097) - Merge subagent result
@@ -43,9 +46,11 @@ We need to implement subagent session management that creates isolated agent ses
 ### Implementation Details
 
 **Files to create:**
+
 - `src-tauri/skilldeck-core/src/agent/subagent.rs` — SubagentSession implementation
 
 **SubagentSession:**
+
 - `id` — Session UUID
 - `parent_conversation_id` — Parent conversation
 - `parent_message_id` — Parent message
@@ -57,6 +62,7 @@ We need to implement subagent session management that creates isolated agent ses
 - `completed_at` — Completion timestamp
 
 **SubagentStatus:**
+
 - `Running` — Currently executing
 - `Done` — Completed successfully
 - `Merged` — Merged into parent
@@ -64,6 +70,7 @@ We need to implement subagent session management that creates isolated agent ses
 - `Error` — Failed
 
 **SubagentManager:**
+
 - `spawn(parent_conversation, parent_message, task)` — Create new subagent
 - `get(session_id)` — Get session by ID
 - `complete(session_id, result)` — Mark as complete
@@ -84,12 +91,14 @@ We need to implement subagent session management that creates isolated agent ses
 ## Testing Requirements
 
 **Unit tests:**
+
 - [x] `subagent_spawn` — Subagent is spawned
 - [x] `subagent_complete` — Subagent completes
 - [x] `subagent_merge` — Result is merged
 - [x] `subagent_discard` — Result is discarded
 
 **BDD scenarios:**
+
 - [x] [SC-FUNC-024](../spec/test-verification.md#sc-func-024) - Subagent lifecycle
 
 ## Dependencies

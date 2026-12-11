@@ -3,6 +3,7 @@
 id: implement-built-in-tools-loadskill-spawnsubagent-m
 title: 'Implement built-in tools (loadSkill, spawnSubagent, mergeSubagentResults)'
 labels:
+
 - backend
 - 'priority:should'
 - 'type:feature'
@@ -25,9 +26,11 @@ labels:
 Built-in tools are always available without approval gates. They provide core functionality like loading skills, spawning subagents, and merging results.
 
 **Related Plan Section:**
+
 - [Chunk 7: Agent Loop & Tool Dispatcher](../plans/v1.md#10-chunk-7-agent-loop--tool-dispatcher)
 
 **Related Requirements:**
+
 - [REQ-FUNC-150](../spec/srs.md#req-func-150) - Load skill by name
 - [REQ-FUNC-151](../spec/srs.md#req-func-151) - No approval for loadSkill
 - [REQ-FUNC-152](../spec/srs.md#req-func-152) - Error if skill not found
@@ -46,9 +49,11 @@ We need to implement the three built-in tools that the agent can call without us
 ### Implementation Details
 
 **Files to create:**
+
 - `src-tauri/skilldeck-core/src/agent/built_in_tools.rs` — Built-in tool implementations
 
 **loadSkill tool:**
+
 - Input: `{ "name": "skill-name" }`
 - Looks up skill in registry
 - Injects skill content into context
@@ -56,12 +61,14 @@ We need to implement the three built-in tools that the agent can call without us
 - Error if skill not found
 
 **spawnSubagent tool:**
+
 - Input: `{ "task_description": "..." }`
 - Creates new subagent session
 - Returns: `{ "spawned": true, "session_id": "..." }`
 - No approval required
 
 **mergeSubagentResults tool:**
+
 - Input: `{ "session_ids": ["...", "..."] }`
 - Aggregates results from subagents
 - Returns: `{ "merged": true, "results": [...] }`
@@ -78,12 +85,14 @@ We need to implement the three built-in tools that the agent can call without us
 ## Testing Requirements
 
 **Unit tests:**
+
 - [x] `load_skill_success` — Skill is loaded (test exists indirectly in `tool_dispatcher` tests)
 - [x] `load_skill_not_found` — Error if skill not found
 - [x] `spawn_subagent` — Subagent is spawned
 - [x] `merge_results` — Results are merged
 
 **BDD scenarios:**
+
 - [ ] [SC-FUNC-035](../spec/test-verification.md#sc-func-035) - loadSkill built-in tool
 - [ ] [SC-FUNC-036](../spec/test-verification.md#sc-func-036) - spawnSubagent built-in tool
 - [ ] [SC-FUNC-037](../spec/test-verification.md#sc-func-037) - mergeSubagentResults built-in tool

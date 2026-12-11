@@ -102,6 +102,7 @@ Instead of splitting the thread, we introduce an **inline comparison card** that
 ### Step 1: Initiate
 
 User hovers over an **assistant message** that was generated using a skill. The message dropdown (`...`) includes a new item:
+
 > 🔬 **Compare with another skill version...**
 
 Clicking opens a small dialog (similar to `CreateBranchModal`) but focused on skill selection.
@@ -109,6 +110,7 @@ Clicking opens a small dialog (similar to `CreateBranchModal`) but focused on sk
 ### Step 2: Configure
 
 A compact modal appears:
+
 - **Base Skill**: `code-review v1.2` (read‑only)
 - **Compare with**: Dropdown of available versions of `code-review` (e.g., `v1.3-beta`, `v1.1`).
 - **Replay from**: Optionally choose a fork point (defaults to the message before this assistant response).
@@ -123,6 +125,7 @@ The card loads incrementally (streaming tokens appear in the diff view).
 ### Step 4: Evaluate
 
 The user can:
+
 - Switch between **Split** and **Unified** diff views.
 - View metrics (token count, latency delta).
 - Scroll the diff independently.

@@ -3,6 +3,7 @@
 id: implement-mcp-supervisor-with-exponential-backoff
 title: Implement MCP supervisor with exponential backoff
 labels:
+
 - backend
 - 'priority:must'
 - 'type:feature'
@@ -25,9 +26,11 @@ labels:
 The MCP supervisor monitors connected MCP servers for health, restarts failed servers with exponential backoff, and manages the supervision lifecycle.
 
 **Related Plan Section:**
+
 - [Chunk 6: MCP Client & Supervision](../plans/v1.md#9-chunk-6-mcp-client--supervision)
 
 **Related Requirements:**
+
 - [REQ-FUNC-070](../spec/srs.md#req-func-070) - Monitor MCP server health
 - [REQ-FUNC-071](../spec/srs.md#req-func-071) - Restart with backoff
 - [REQ-FUNC-072](../spec/srs.md#req-func-072) - Mark failed after max retries
@@ -36,6 +39,7 @@ The MCP supervisor monitors connected MCP servers for health, restarts failed se
 - [BR-005](../spec/bsr.md#br-005) - MCP servers are supervised
 
 **Related Architecture:**
+
 - [ADR-008](../spec/archi.md#adr-008-mcp-server-supervision-with-exponential-backoff) - MCP server supervision
 
 ## Problem Statement
@@ -47,9 +51,11 @@ We need to implement the MCP supervisor that monitors server health, restarts fa
 ### Implementation Details
 
 **Files to create:**
+
 - `src-tauri/skilldeck-core/src/mcp/supervisor.rs` — Supervisor implementation
 
 **Key features:**
+
 - Health check loop (configurable interval)
 - Exponential backoff restart (1s → 2s → 4s → 8s...)
 - Maximum restart attempts (default: 5)
@@ -58,6 +64,7 @@ We need to implement the MCP supervisor that monitors server health, restarts fa
 - Reset restart counter on successful connection
 
 **SupervisorConfig:**
+
 - `check_interval` — Health check interval
 - `initial_delay` — Initial restart delay
 - `max_delay` — Maximum delay
@@ -65,6 +72,7 @@ We need to implement the MCP supervisor that monitors server health, restarts fa
 - `max_attempts` — Maximum restart attempts
 
 **SupervisorCommand:**
+
 - `Stop` — Stop supervision
 - `Restart(server_id)` — Manual restart
 - `Reset(server_id)` — Reset restart counter
@@ -83,11 +91,13 @@ We need to implement the MCP supervisor that monitors server health, restarts fa
 ## Testing Requirements
 
 **Unit tests:**
+
 - [x] `restart_state_backoff` — Backoff timing is correct
 - [x] `restart_state_max_delay` — Max delay is capped
 - [x] `restart_state_reset` — Counter resets on success
 
 **BDD scenarios:**
+
 - [ ] [SC-FUNC-017](../spec/test-verification.md#sc-func-017) - MCP server supervision
 
 ## Dependencies

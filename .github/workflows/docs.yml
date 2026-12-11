@@ -34,7 +34,7 @@ jobs:
       - name: Lint with Vale
         uses: errata-ai/vale-action@v3
         with:
-          sync: false
+          sync: true
           config: skilldeck-user-docs/.vale.ini
           files: skilldeck-user-docs/src
         env:

@@ -29,16 +29,19 @@ After diving deep into 450+ files (Rust core, Tauri commands, React components, 
 If we add a **“Share & Earn”** button that posts the Gist link to Twitter/LinkedIn with a tracking parameter, and reward the user with a free month for every 3 installs from their link, we create a viral loop.
 
 **Implementation (already 80% there)**:
+
 - Extend `share_skill_as_gist` to return a unique `share_token` (stored in `local_nudge_cache`).
 - Modify `import_skill_from_gist` to accept an optional `ref` query parameter. When a Gist is imported via that link, record a `referral_install` event.
 - Add a `SkillShareSuccess` component (after Gist creation) with social share buttons using `openUrl` (already used in `referral-tab.tsx`).
 - Reward logic: after 3 installs from a user’s Gist, automatically grant a free month via the platform’s `send_referral_reward` email.
 
 **Success Metrics**:
+
 - Viral coefficient (K-factor) > 0.3 for skill sharing.
 - 20% of new users acquired via skill Gist imports.
 
 **Existing code to reuse**:
+
 - `share_skill_as_gist` – already creates Gist.
 - `create_referral_code` – can be adapted for skill‑specific tokens.
 - `openUrl` – for Twitter/LinkedIn sharing.
@@ -54,16 +57,19 @@ Referral tab is buried inside Settings. Most users never see it. Yet the backend
 Moving the referral CTA to the **left panel footer** and showing a “Refer a friend, get free months” banner after 3 conversations will boost signups by 5x.
 
 **Implementation**:
+
 - In `LeftPanel`, below the workspace switcher, add a `ReferralBanner` component that shows the user’s referral link and remaining uses.
 - Use existing `useReferral` hook to fetch stats.
 - If user has no referral code yet, show a “Create my link” button (calls `createReferralCode`).
 - Add a toast on successful referral signup (via `nudge://pending` event).
 
 **Success Metrics**:
+
 - Referral signups per week increase from <5 to >50.
 - 30% of users create a referral link within first week.
 
 **Existing code**:
+
 - `useReferral` hook – already fetches stats.
 - `ReferralTab` – can be extracted into a smaller component.
 
@@ -78,16 +84,19 @@ Current onboarding asks for API key and platform email, but **never guides the u
 Adding a fourth step that installs a “Hello World” skill and demonstrates the `@` trigger will increase 7‑day retention by 40%.
 
 **Implementation**:
+
 - Extend `OnboardingWizard` with a new `step = 'skill'`.
 - Pre‑install a lightweight skill (e.g., “Explain Code”) using `install_skill` command.
 - Show a short animation of typing `@` in the chat input, then auto‑focus the input.
 - Add a completion event: `sendActivityEvent('skill_installed_from_onboarding')`.
 
 **Success Metrics**:
+
 - % of users who install a skill within first session: from <20% to >70%.
 - Day‑7 retention: +40%.
 
 **Existing code**:
+
 - `install_skill` command – ready.
 - `sendActivityEvent` – already used for tracking.
 
@@ -102,16 +111,19 @@ The nudge engine runs hourly but only sends **in‑app toasts** (via `listen<Nud
 Sending a weekly email digest to users who haven’t used SkillDeck in 7 days (“You have 2 pending skill updates”) will bring back 15% of lapsed users.
 
 **Implementation**:
+
 - Extend `nudge_engine.rs` to check `last_seen` from `users` table.
 - If user has not used the app for 7 days, create a `pending_nudges` row with a `cta_action = "open:conversations"`.
 - In `nudge_poller.rs`, when fetching nudges, also send an email via `ResendEmailService::send_nudge` if the user has email notifications enabled.
 - Add an unsubscribe link (already in email template).
 
 **Success Metrics**:
+
 - Weekly active users (WAU) increase by 15%.
 - Email open rate > 30%, click‑through > 10%.
 
 **Existing code**:
+
 - `nudge_engine.rs` – already has weekly logic.
 - `send_nudge` – email method exists.
 - `user_preferences.email` – stored in platform.
@@ -127,16 +139,19 @@ Users can export a conversation as Markdown (`export_conversation_as_markdown`),
 Adding a “Publish to Community” button in the conversation header will generate a public, shareable URL (hosted on the platform) and drive organic traffic.
 
 **Implementation**:
+
 - Add a new Tauri command `publish_conversation(conversation_id)` that sends the conversation JSON to the platform API.
 - Platform creates a public read‑only page at `skilldeck.dev/c/[uuid]` with the conversation formatted as a blog post.
 - Add a “Copy link” toast and social share buttons.
 - Include a “Try this workflow” CTA that deep‑links into the app (with pre‑filled prompt).
 
 **Success Metrics**:
+
 - 100 published conversations per month.
 - 10% click‑through from public pages to app installs.
 
 **Existing code**:
+
 - `export_conversation_as_markdown` – generates markdown.
 - `platform_client` – can POST to a new endpoint.
 - `openUrl` – can open the published page.
@@ -152,15 +167,18 @@ Adding a “Publish to Community” button in the conversation header will gener
 Displaying a “Top 10% Quality” badge on skill cards will increase installation rate by 25%.
 
 **Implementation**:
+
 - In `UnifiedSkillCard`, add a small ribbon (e.g., “⭐ Top Quality”) for skills with `quality_score >= 4` and `security_score >= 4`.
 - Use the existing `cn` utility to conditionally show a badge.
 - In `SkillDetailPanel`, add a “Share this skill” button that generates a Twitter card with the skill name and scores.
 
 **Success Metrics**:
+
 - Click‑through rate on skill cards with badges: +30%.
 - Social shares of skill pages: +50 per week.
 
 **Existing code**:
+
 - `UnifiedSkillCard` – already renders status badges.
 - `TrustBadge` – can be reused for the ribbon.
 
@@ -175,16 +193,19 @@ You have `useAnalytics` and `sendActivityEvent`, but no way to segment users by 
 Building an internal (or external) cohort dashboard will allow you to identify which growth channels produce the highest LTV users.
 
 **Implementation**:
+
 - Extend `sendActivityEvent` to accept an `acquisition_source` parameter (e.g., `referral`, `gist`, `direct`).
 - Store this in a new `user_acquisition` table in the platform DB.
 - Create a simple admin dashboard (React + Recharts) that shows cohort retention curves (Day 1, 7, 30) per source.
 - Use this data to double down on high‑LTV channels.
 
 **Success Metrics**:
+
 - Ability to shut down low‑performing channels and reallocate budget.
 - Increase in overall LTV by 20% within 3 months.
 
 **Existing code**:
+
 - `sendActivityEvent` – ready for extra metadata.
 - `useAnalytics` – already aggregates data.
 
@@ -211,6 +232,7 @@ Building an internal (or external) cohort dashboard will allow you to identify w
 4. **Run a growth experiment** – A/B test the onboarding skill installation step (1 week).
 
 **Longer term**:
+
 - Build the “Publish Conversation” feature (2 weeks) – requires platform endpoint.
 - Add email re‑engagement nudges (1 week) – extend nudge engine.
 
@@ -219,11 +241,12 @@ Building an internal (or external) cohort dashboard will allow you to identify w
 ## 🔥 Unconventional Idea: “Skill Challenge” Viral Campaign
 
 Use the existing **achievements** system to create a monthly “Skill Challenge”:
+
 - Users must create and share a skill that solves a specific problem (e.g., “automate PR reviews”).
 - Top 3 skills win a year of free SkillDeck Pro.
 - Use the `share_skill_as_gist` flow to automatically submit entries.
 - Promote via Twitter/LinkedIn using `openUrl` with pre‑written text.
-This generates user‑generated content, builds community, and drives organic reach.
+  This generates user‑generated content, builds community, and drives organic reach.
 
 ---
 

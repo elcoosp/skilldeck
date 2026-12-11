@@ -3,6 +3,7 @@
 id: implement-conversation-components
 title: Implement conversation components
 labels:
+
 - frontend
 - 'priority:must'
 - 'type:feature'
@@ -25,9 +26,11 @@ labels:
 Conversation components handle the display of conversations, messages, branches, and tool calls.
 
 **Related Plan Section:**
+
 - [Chunk 12: React Frontend — Components](../plans/v1.md#15-chunk-12-react-frontend--components)
 
 **Related Requirements:**
+
 - [REQ-FUNC-002](../spec/srs.md#req-func-002) - Select conversation from sidebar
 - [REQ-FUNC-003](../spec/srs.md#req-func-003) - Display messages in branch structure
 - [REQ-FUNC-020](../spec/srs.md#req-func-020) - Create branch from message
@@ -43,6 +46,7 @@ We need to implement conversation components including conversation list, messag
 ### Implementation Details
 
 **Files to create:**
+
 - `src/components/conversation/conversation-list.tsx` — Conversation list
 - `src/components/conversation/conversation-item.tsx` — Single conversation
 - `src/components/conversation/message-thread.tsx` — Message thread (virtualized)
@@ -55,28 +59,33 @@ We need to implement conversation components including conversation list, messag
 - `src/components/conversation/message-input.tsx` — Message input with enhancements
 
 **ConversationList:**
+
 - Virtualized list using @tanstack/react-virtual
 - Search/filter functionality
 - Active conversation highlighting
 
 **MessageThread:**
+
 - Virtualized rendering for performance
 - Branch navigation integration
 - Scroll position preservation
 
 **MessageBubble:**
+
 - User/assistant/system/tool roles
 - Markdown rendering
 - Code block syntax highlighting
 - Artifact display
 
 **ToolApprovalCard:**
+
 - Tool name and parameters display
 - Approve/Deny/Edit buttons
 - Parameter editing
 - Approval state management
 
 **MessageInput:**
+
 - Textarea with auto-resize
 - Slash command palette
 - Skill selector (@)
@@ -98,12 +107,14 @@ We need to implement conversation components including conversation list, messag
 ## Testing Requirements
 
 **Unit tests:**
+
 - [x] `message_bubble_renders` — Message bubble renders
 - [x] `branch_nav_renders` — Branch navigation renders
 - [x] `tool_approval_card_renders` — Approval card renders
 - [x] `message_input_renders` — Message input renders
 
 **BDD scenarios:**
+
 - [ ] [SC-FUNC-005](../spec/test-verification.md#sc-func-005) - Create branch from message
 - [ ] [SC-FUNC-006](../spec/test-verification.md#sc-func-006) - Navigate between branches
 - [ ] [SC-FUNC-007](../spec/test-verification.md#sc-func-007) - Merge branch into main thread

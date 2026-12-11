@@ -3,6 +3,7 @@
 id: set-up-project-scaffolding-and-directory-structure
 title: Set up project scaffolding and directory structure
 labels:
+
 - infrastructure
 - 'priority:must'
 - 'type:chore'
@@ -23,14 +24,17 @@ labels:
 This issue establishes the foundational project structure for SkillDeck v1. The project uses a Tauri 2 desktop application with a Rust core (`skilldeck-core`) and React frontend. Proper scaffolding ensures consistent development workflow and clear separation of concerns.
 
 **Related Plan Section:**
+
 - [Project Scaffolding](../plans/v1.md#3-project-scaffolding) - Canonical file structure
 
 **Related Requirements:**
+
 - [REQ-CON-002](../spec/srs.md#req-con-002) - Tauri 2 framework
 - [REQ-CON-006](../spec/srs.md#req-con-006) - React frontend communicates only via Tauri IPC
 - [REQ-CON-007](../spec/srs.md#req-con-007) - All business logic in Rust core
 
 **Related Architecture:**
+
 - [ADR-001](../spec/archi.md#adr-001-three-layer-architecture-rust-core--tauri-shell--react-ui) - Three-layer architecture
 
 ## Problem Statement
@@ -92,6 +96,7 @@ We need to create the complete project scaffolding including the Tauri shell, Ru
    - `tests/security/` — Security tests
 
 **Key interfaces:**
+
 - `skilldeck-core` crate must have zero Tauri dependencies
 - React frontend must communicate only via `@tauri-apps/api` invoke
 
@@ -120,10 +125,12 @@ We need to create the complete project scaffolding including the Tauri shell, Ru
 ## Testing Requirements
 
 **Unit tests:**
+
 - [x] Verify Cargo.toml workspace configuration
 - [x] Verify migration crate compiles (as part of `cargo test`)
 
 **Integration tests:**
+
 - [x] Verify Tauri dev server starts
 
 ## Dependencies

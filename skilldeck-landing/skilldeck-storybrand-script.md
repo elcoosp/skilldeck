@@ -15,6 +15,7 @@ The customer is a developer who builds software for a living and wants to use AI
 **Primary audience:** Power developers building complex AI workflows, coding daily, who have tried cloud AI tools and hit walls around privacy, provider lock-in, and workflow rigidity.
 
 **Secondary audiences:**
+
 - Privacy-conscious developers at companies with strict data policies
 - Open-source contributors who extend and customize everything they use
 - Tool builders who create MCP servers and reusable AI skill packages
@@ -47,6 +48,7 @@ The fragmented AI tooling landscape -- a scattered ecosystem of cloud-locked ser
 We are developers too. We know what it feels like to juggle five different AI tools, each with its own API key, its own interface, and its own limitations. We built SkillDeck because we were tired of sending our code to services we could not control, and we wanted a single native app that could orchestrate any model, any tool, and any workflow -- locally.
 
 **Authority:**
+
 - Open source under MIT OR Apache-2.0 -- every line of code is auditable
 - Four specialized Rust crates powering the core engine, MCP supervisor, skill loader, and database layer
 - Tauri 2 native desktop application -- no Electron, no web wrapper, native performance with a 10x smaller binary
@@ -75,6 +77,7 @@ Browse the Skill Marketplace to install community skills or create your own. Ope
 **Direct CTA:** "Download SkillDeck -- Free and Open Source"
 
 **Transitional CTAs:**
+
 - "See How It Works"
 - "View on GitHub"
 - "Browse the Skill Marketplace"
@@ -414,6 +417,7 @@ Join the developers who stopped compromising on privacy, flexibility, and contro
 **Secondary CTA:** Star on GitHub
 
 **Trust indicators below CTA:**
+
 - MIT OR Apache-2.0 License
 - 100% local data storage
 - OS keychain for API keys

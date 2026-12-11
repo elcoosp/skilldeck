@@ -3,6 +3,7 @@
 id: write-bdd-scenario-tests-for-critical-user-journey
 title: Write BDD scenario tests for critical user journeys
 labels:
+
 - testing
 - 'priority:must'
 - 'type:test'
@@ -25,9 +26,11 @@ labels:
 BDD (Behavior-Driven Development) tests verify user-facing behavior using Given/When/Then scenarios. We need to implement tests for critical user journeys.
 
 **Related Plan Section:**
+
 - [Chunk 14: Tests — BDD Scenarios](../plans/v1.md#17-chunk-14-tests--bdd-scenarios)
 
 **Related Requirements:**
+
 - All functional requirements have BDD scenarios in test verification document
 
 ## Problem Statement
@@ -39,6 +42,7 @@ We need to write BDD tests for critical user journeys including conversation cre
 ### Implementation Details
 
 **Test files to create:**
+
 - `tests/features/conversations/create-conversation.feature` — Conversation creation
 - `tests/features/conversations/message-streaming.feature` — Message streaming
 - `tests/features/conversations/branching.feature` — Branching
@@ -47,6 +51,7 @@ We need to write BDD tests for critical user journeys including conversation cre
 - `tests/features/workflows/sequential-workflow.feature` — Sequential workflow
 
 **Test infrastructure:**
+
 - Use a Rust BDD framework (e.g., `cucumber-rs` or custom)
 - Create step definitions for common actions
 - Use mock providers and servers
@@ -65,6 +70,7 @@ We need to write BDD tests for critical user journeys including conversation cre
 ## Testing Requirements
 
 **BDD scenarios:**
+
 - All scenarios from Section 3 of test verification document
 - Critical user journeys covered
 - Edge cases tested

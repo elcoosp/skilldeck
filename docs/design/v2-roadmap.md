@@ -6,6 +6,7 @@
 This roadmap outlines the planned features for SkillDeck v2, organized into five strategic phases. Each phase builds on the previous one, delivering incremental value while maintaining a sustainable development pace. All features are derived from community brainstorming and have been trimmed using the YAGNI principle to focus on the highest‑impact ideas.
 
 **How to use this roadmap**
+
 - Features are listed with estimated complexity (Low/Medium/High) – these are rough guides, not commitments.
 - Dependencies indicate which features must be completed first.
 - The timeline is indicative and will be adjusted based on development progress and community feedback.

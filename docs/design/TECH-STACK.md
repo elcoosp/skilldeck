@@ -119,6 +119,7 @@ SkillDeck is a Tauri-based desktop application providing an AI agent chat interf
   - `migration` – SeaORM migration crate
 
 **Key Dependencies**:
+
 | Crate                     | Purpose                                             |
 | ------------------------- | --------------------------------------------------- |
 | `tauri`                   | Core Tauri framework                                |

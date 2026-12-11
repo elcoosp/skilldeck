@@ -100,10 +100,10 @@ Run the linter standalone with `skilldeck-lint path/to/skill/`.
 
 ### Workflows
 
-| Pattern | When to use |
-| --- | --- |
-| **Sequential** | Each step depends on the previous one; steps run in topological order. |
-| **Parallel** | Independent steps run concurrently using Tokio's `JoinSet`. |
+| Pattern                 | When to use                                                                                           |
+| ----------------------- | ----------------------------------------------------------------------------------------------------- |
+| **Sequential**          | Each step depends on the previous one; steps run in topological order.                                |
+| **Parallel**            | Independent steps run concurrently using Tokio's `JoinSet`.                                           |
 | **Evaluator-Optimizer** | Iterative refinement: generator produces, evaluator scores, repeat until threshold or max iterations. |
 
 ## Status

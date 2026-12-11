@@ -3,6 +3,7 @@
 id: implement-right-panel-tabs-session-workflow-analyt
 title: 'Implement right panel tabs (Session, Workflow, Analytics)'
 labels:
+
 - frontend
 - 'priority:should'
 - 'type:feature'
@@ -25,9 +26,11 @@ labels:
 The right panel contains tabs for session management, workflow visualization, and analytics.
 
 **Related Plan Section:**
+
 - [Chunk 12: React Frontend — Components](../plans/v1.md#15-chunk-12-react-frontend--components)
 
 **Related Requirements:**
+
 - [REQ-FUNC-047](../spec/srs.md#req-func-047) - Display active skills
 - [REQ-FUNC-092](../spec/srs.md#req-func-092) - Display DAG visualization
 - [REQ-USA-005](../spec/srs.md#req-usa-005) - Token counter display
@@ -42,6 +45,7 @@ We need to implement the right panel tabs for session management (active skills,
 ### Implementation Details
 
 **Files to create:**
+
 - `src/components/right-panel/session-tab.tsx` — Session tab
 - `src/components/right-panel/workflow-tab.tsx` — Workflow tab
 - `src/components/right-panel/workflow-node.tsx` — Workflow node component
@@ -50,23 +54,27 @@ We need to implement the right panel tabs for session management (active skills,
 - `src/components/shared/profile-badge.tsx` — Profile badge
 
 **SessionTab:**
+
 - Active skills list
 - MCP servers status
 - Quick enable/disable
 
 **WorkflowTab:**
+
 - DAG visualization using React Flow
 - Step status indicators
 - Step details panel
 - Start/pause/stop controls
 
 **AnalyticsTab:**
+
 - Token usage chart
 - Cost breakdown
 - Model usage statistics
 - Export functionality
 
 **TokenCounter:**
+
 - Current conversation tokens
 - Total session tokens
 - Progress bar for context window

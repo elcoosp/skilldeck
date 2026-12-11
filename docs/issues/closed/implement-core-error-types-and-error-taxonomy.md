@@ -3,6 +3,7 @@
 id: implement-core-error-types-and-error-taxonomy
 title: Implement core error types and error taxonomy
 labels:
+
 - backend
 - 'priority:must'
 - 'type:feature'
@@ -25,12 +26,15 @@ labels:
 The core error type is foundational to the entire Rust codebase. It provides a comprehensive taxonomy of all failure modes in the system, enabling meaningful error messages, recovery actions, and proper error propagation across the Tauri IPC boundary.
 
 **Related Plan Section:**
+
 - [Chunk 1: Core Error Types & Utilities](../plans/v1.md#4-chunk-1-core-error-types--utilities)
 
 **Related Requirements:**
+
 - [REQ-USA-002](../spec/srs.md#req-usa-002) - Error messages with clear description and suggested action
 
 **Related Architecture:**
+
 - [ADR-001](../spec/archi.md#adr-001-three-layer-architecture-rust-core--tauri-shell--react-ui) - Core library with zero Tauri dependencies
 
 ## Problem Statement
@@ -42,9 +46,11 @@ We need a comprehensive error type that covers all failure modes in the system: 
 ### Implementation Details
 
 **Files to create/modify:**
+
 - `src-tauri/skilldeck-core/src/error.rs` — Core error type with all variants
 
 **Error categories to implement:**
+
 1. **Model Provider Errors** — Request rejected, rate limited, internal error, connection failed, invalid response, authentication failed, timeout
 2. **MCP Errors** — Server not found, connection failed, disconnected, tool not found, tool execution failed, tool timeout, JSON-RPC error, max restarts exceeded
 3. **Skill Errors** — Not found, parse failed, invalid YAML, not in registry, traversal not allowed, source not found
@@ -55,12 +61,14 @@ We need a comprehensive error type that covers all failure modes in the system: 
 8. **Internal Errors** — Internal state error, cancelled, not implemented, invalid configuration, channel error, lock acquisition
 
 **Key methods:**
+
 - `is_retryable()` — Returns true for transient errors
 - `retry_after_ms()` — Returns suggested retry delay
 - `error_code()` — Returns user-friendly error code for frontend
 - `suggested_action()` — Returns suggested action for user
 
 **From implementations:**
+
 - `From<std::io::Error>`
 - `From<serde_json::Error>`
 - `From<serde_yaml::Error>`
@@ -81,6 +89,7 @@ We need a comprehensive error type that covers all failure modes in the system: 
 ## Testing Requirements
 
 **Unit tests:**
+
 - [x] `error_code_consistency` — Every variant has a unique error code
 - [x] `retryable_classification` — Retryable errors are correctly identified
 - [x] `suggested_action_present_for_common_errors` — Common errors have suggested actions

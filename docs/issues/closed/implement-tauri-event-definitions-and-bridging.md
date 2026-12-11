@@ -3,6 +3,7 @@
 id: implement-tauri-event-definitions-and-bridging
 title: Implement Tauri event definitions and bridging
 labels:
+
 - backend
 - 'priority:must'
 - 'type:feature'
@@ -27,9 +28,11 @@ labels:
 Events are the primary mechanism for real-time communication from Rust to React. We need to define event types and implement event emission.
 
 **Related Plan Section:**
+
 - [Chunk 10: Tauri Shell — Commands & Events](../plans/v1.md#13-chunk-10-tauri-shell--commands--events)
 
 **Related Requirements:**
+
 - [REQ-FUNC-012](../spec/srs.md#req-func-012) - Stream tokens with < 100ms latency
 - [REQ-FUNC-076](../spec/srs.md#req-func-076) - Display approval card
 
@@ -42,10 +45,12 @@ We need to define all event types for agent events, MCP events, and workflow eve
 ### Implementation Details
 
 **Files to create:**
+
 - `src-tauri/src/events.rs` — Event definitions
 - `src-tauri/skilldeck-core/src/events.rs` — Core event types
 
 **AgentEvent enum:**
+
 - `Started { conversation_id }`
 - `Token { delta }`
 - `ToolCall { tool_call }`
@@ -54,17 +59,20 @@ We need to define all event types for agent events, MCP events, and workflow eve
 - `Error { message }`
 
 **McpEvent enum:**
+
 - `ServerConnected { name }`
 - `ServerDisconnected { name }`
 - `ToolDiscovered { server, tool }`
 
 **WorkflowEvent enum:**
+
 - `Started { id }`
 - `StepStarted { workflow_id, step_id }`
 - `StepCompleted { workflow_id, step_id, result }`
 - `Completed { id }`
 
 **Event bridging:**
+
 - Use `app.emit()` to send events to frontend
 - Serialize events as JSON
 - Frontend subscribes via `listen()`

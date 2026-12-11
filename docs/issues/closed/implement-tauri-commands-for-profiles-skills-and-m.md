@@ -3,6 +3,7 @@
 id: implement-tauri-commands-for-profiles-skills-and-m
 title: 'Implement Tauri commands for profiles, skills, and MCP'
 labels:
+
 - backend
 - 'priority:must'
 - 'type:feature'
@@ -25,9 +26,11 @@ labels:
 Additional Tauri commands are needed for managing profiles, skills, and MCP servers.
 
 **Related Plan Section:**
+
 - [Chunk 10: Tauri Shell — Commands & Events](../plans/v1.md#13-chunk-10-tauri-shell--commands--events)
 
 **Related Requirements:**
+
 - [REQ-FUNC-105](../spec/srs.md#req-func-105) - Create profile
 - [REQ-FUNC-106](../spec/srs.md#req-func-106) - Switch active profile
 - [REQ-FUNC-040](../spec/srs.md#req-func-040) - Scan skill directories
@@ -42,11 +45,13 @@ We need to implement Tauri commands for profile management, skill management, an
 ### Implementation Details
 
 **Files to create:**
+
 - `src-tauri/src/commands/profiles.rs` — Profile commands
 - `src-tauri/src/commands/skills.rs` — Skill commands
 - `src-tauri/src/commands/mcp.rs` — MCP commands
 
 **Profile commands:**
+
 - `list_profiles()` — List all profiles
 - `get_profile(id)` — Get single profile
 - `create_profile(name, model_provider, model_id)` — Create profile
@@ -55,12 +60,14 @@ We need to implement Tauri commands for profile management, skill management, an
 - `set_default_profile(id)` — Set default profile
 
 **Skill commands:**
+
 - `list_skills(source?)` — List skills
 - `get_skill(name)` — Get skill details
 - `toggle_skill(name, enabled)` — Enable/disable skill
 - `reload_skills()` — Reload all skills
 
 **MCP commands:**
+
 - `list_mcp_servers()` — List MCP servers
 - `connect_mcp_server(id)` — Connect to server
 - `disconnect_mcp_server(id)` — Disconnect from server

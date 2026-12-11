@@ -2,8 +2,7 @@
 
 title: "How to Install a Skill from the Registry"
 description: Step-by-step instructions for finding and installing skills from the SkillDeck marketplace or directly from GitHub.
-sidebar:
-order: 1
+sidebar: { order: 1 }
 ---
 
 import Nudge from '../../../../components/mdx/Nudge.astro';
@@ -86,6 +85,7 @@ npx skills github/example-skill
 ```
 
 This will:
+
 - Clone the repository (or download the skill directory) into `~/.agents/skills/example-skill`.
 - Preserve the `SKILL.md` and any other files.
 

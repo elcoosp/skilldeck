@@ -9,6 +9,7 @@
 This document provides a **complete sprint-by-sprint execution roadmap** for the SkillDeck Documentation Master Plan. Using data-driven prioritization frameworks (RICE, MoSCoW, Value vs. Effort), capacity planning, and agile methodologies, we will deliver a world-class documentation platform over 24 sprints (12 months).
 
 **Team Composition:**
+
 - Technical Writer (1.0 FTE)
 - UX Researcher (0.5 FTE)
 - Developer Advocate (0.5 FTE)
@@ -282,6 +283,7 @@ This document provides a **complete sprint-by-sprint execution roadmap** for the
 | **Total**                                         | **36** |              |              |
 
 **Success Criteria:**
+
 - [ ] Astro site builds successfully with Starlight theme
 - [ ] Search indexes generate at build time and work client-side
 - [ ] CI pipeline runs linting and build tests
@@ -304,6 +306,7 @@ This document provides a **complete sprint-by-sprint execution roadmap** for the
 | **Total**                                 | **39** |                             |              |
 
 **Success Criteria:**
+
 - [ ] Feedback widget renders on all pages
 - [ ] Version switcher allows navigation between /v0.1/, /v0.2/
 - [ ] Error codes auto-generate from CoreError enum
@@ -327,6 +330,7 @@ This document provides a **complete sprint-by-sprint execution roadmap** for the
 | **Total**                                          | **31** |                  |              |
 
 **Success Criteria:**
+
 - [ ] First Skill guide published with complete example
 - [ ] Feedback widget appears on all pages with working data collection
 - [ ] Vale linter runs in CI and enforces style guide
@@ -350,6 +354,7 @@ This document provides a **complete sprint-by-sprint execution roadmap** for the
 | **Total**                                       | **32** |              |             |
 
 **Success Criteria:**
+
 - [ ] Skills concept page explains what skills are with examples
 - [ ] Resolution priority documented with diagrams
 - [ ] Trust badges and linting explained
@@ -374,6 +379,7 @@ This document provides a **complete sprint-by-sprint execution roadmap** for the
 **Adjusted Sprint 5 Total:** 39 points
 
 **Success Criteria:**
+
 - [ ] MCP concept page published with diagram
 - [ ] Security model documented (keychain, encryption, compliance)
 - [ ] Architecture diagrams created for all concepts
@@ -397,6 +403,7 @@ This document provides a **complete sprint-by-sprint execution roadmap** for the
 | **Total**                                        | **42** |              |              |
 
 **Success Criteria:**
+
 - [ ] Agent loop explained with diagrams
 - [ ] Workspace concept published
 - [ ] Workflow patterns documented
@@ -421,6 +428,7 @@ This document provides a **complete sprint-by-sprint execution roadmap** for the
 | **Total**                                           | **32** |                  |              |
 
 **Success Criteria:**
+
 - [ ] Frontmatter tutorial published with validation rules
 - [ ] Instructions tutorial shows best practices
 - [ ] Code review skill tutorial published
@@ -444,6 +452,7 @@ This document provides a **complete sprint-by-sprint execution roadmap** for the
 | **Total**                                       | **33** |              |             |
 
 **Success Criteria:**
+
 - [ ] Testing and sharing tutorials published
 - [ ] Skill installation guide complete
 - [ ] Filesystem MCP server guide complete
@@ -466,6 +475,7 @@ This document provides a **complete sprint-by-sprint execution roadmap** for the
 | **Total**                                       | **29** |                  |             |
 
 **Success Criteria:**
+
 - [ ] Sequential workflow tutorial published
 - [ ] Parallel workflow tutorial published
 - [ ] API key setup guide complete
@@ -488,6 +498,7 @@ This document provides a **complete sprint-by-sprint execution roadmap** for the
 | **Total**                                   | **34** |              |             |
 
 **Success Criteria:**
+
 - [ ] Evaluator-optimizer tutorial published
 - [ ] Custom stdio and SSE guides published
 - [ ] Gist import guide published
@@ -509,6 +520,7 @@ This document provides a **complete sprint-by-sprint execution roadmap** for the
 | **Total**                                        | **34** |                           |              |
 
 **Success Criteria:**
+
 - [ ] MCP troubleshooting guide with common errors
 - [ ] Skill not found troubleshooting guide
 - [ ] Agent not responding guide
@@ -533,6 +545,7 @@ This document provides a **complete sprint-by-sprint execution roadmap** for the
 | **Total**                                  | **41** |                  |             |
 
 **Success Criteria:**
+
 - [ ] Custom MCP server tutorial published
 - [ ] Team onboarding guide published
 - [ ] Lint configuration guide complete
@@ -558,6 +571,7 @@ This document provides a **complete sprint-by-sprint execution roadmap** for the
 | **Total**                                       | **32** |              |             |
 
 **Success Criteria:**
+
 - [ ] SKILL.md reference with all frontmatter fields
 - [ ] config.toml reference with examples
 - [ ] Error codes reference with 50+ errors
@@ -580,6 +594,7 @@ This document provides a **complete sprint-by-sprint execution roadmap** for the
 | **Total**                                   | **31** |              |             |
 
 **Success Criteria:**
+
 - [ ] Lint configuration reference complete
 - [ ] Workflow JSON schema documented
 - [ ] MCP server config reference with examples
@@ -603,6 +618,7 @@ This document provides a **complete sprint-by-sprint execution roadmap** for the
 | **Total**                                    | **28** |              |             |
 
 **Success Criteria:**
+
 - [ ] Local AI hub published with 4+ articles
 - [ ] MCP explanation published in hub
 
@@ -623,6 +639,7 @@ This document provides a **complete sprint-by-sprint execution roadmap** for the
 | **Total**                                          | **30** |              |              |
 
 **Success Criteria:**
+
 - [ ] FinTech case study published
 - [ ] Q3 trend report with gated download
 - [ ] MCP ecosystem hub launched
@@ -643,6 +660,7 @@ This document provides a **complete sprint-by-sprint execution roadmap** for the
 | **Total**                                         | **29** |              |             |
 
 **Success Criteria:**
+
 - [ ] Ecosystem directory with 50+ servers
 - [ ] Agentic Workflows hub launched
 - [ ] Patterns guide published
@@ -663,6 +681,7 @@ This document provides a **complete sprint-by-sprint execution roadmap** for the
 | **Total**                                           | **27** |              |               |
 
 **Success Criteria:**
+
 - [ ] Documentation generation case study published
 - [ ] Weekly feedback process documented
 - [ ] Content health dashboard live
@@ -688,6 +707,7 @@ This document provides a **complete sprint-by-sprint execution roadmap** for the
 | **Total**                                        | **23** |              |               |
 
 **Success Criteria:**
+
 - [ ] Contribution guidelines published
 - [ ] "Edit this page" links on all pages
 - [ ] Feedback acknowledgment system active
@@ -710,6 +730,7 @@ This document provides a **complete sprint-by-sprint execution roadmap** for the
 | **Total**                                    | **26** |              |               |
 
 **Success Criteria:**
+
 - [ ] Skill showcase page with 10+ skills
 - [ ] First community spotlight published
 - [ ] "Skill of the Month" feature launched
@@ -731,6 +752,7 @@ This document provides a **complete sprint-by-sprint execution roadmap** for the
 | **Total**                                          | **31** |              |               |
 
 **Success Criteria:**
+
 - [ ] Usability testing completed with 5 users
 - [ ] Findings report published to stakeholders
 - [ ] Top 3 improvements deployed
@@ -753,6 +775,7 @@ This document provides a **complete sprint-by-sprint execution roadmap** for the
 | **Total**                                         | **27** |              |               |
 
 **Success Criteria:**
+
 - [ ] Dark mode working
 - [ ] Keyboard navigation tested
 - [ ] Accessibility audit complete with fixes
@@ -776,6 +799,7 @@ This document provides a **complete sprint-by-sprint execution roadmap** for the
 | **Total**                                       | **24** |              |               |
 
 **Success Criteria:**
+
 - [ ] Cheat sheets created for key topics
 - [ ] GitHub issue templates added
 - [ ] Contributor onboarding guide published
@@ -801,6 +825,7 @@ This document provides a **complete sprint-by-sprint execution roadmap** for the
 | **Total**                        | **21** |              |               |
 
 **Success Criteria:**
+
 - [ ] All Must and Should stories complete
 - [ ] No broken links
 - [ ] All code examples tested

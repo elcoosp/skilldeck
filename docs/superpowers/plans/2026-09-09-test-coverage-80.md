@@ -76,6 +76,7 @@ After this, `npx vitest run --project unit` is **green (34/34)**. Do **not** red
 ### Task 0.1: Add `test:coverage` npm scripts
 
 Modify `package.json` scripts:
+
 ```json
 "test:coverage": "vitest run --coverage",
 "test:coverage:unit": "vitest run --project unit --coverage"
@@ -126,6 +127,7 @@ Three test files are red because their assertions are stale relative to current 
 The stores are small Zustand stores. All are unit-project tests (`.test.ts`, happy-dom). `src/__tests__/store/settings-store.test.ts` already exists and passes. Create the other 11. Reset state in `beforeEach` via `useXStore.setState(initialState)` as the settings test does.
 
 Files to create:
+
 ```
 src/__tests__/store/conversation-store.test.ts
 src/__tests__/store/workspace-store.test.ts
@@ -265,6 +267,7 @@ The `persist` middleware writes to `localStorage` (polyfilled). Reset by seeding
 ### Task 1.3: Chat context store
 
 `src/__tests__/store/chat-context-store.test.ts` — seed items per conversation; assert:
+
 - `addSkill` appends and **dedupes** by `data.id`; strips `lintWarnings` from the stored payload.
 - `addFile`/`addFolder` append and dedupe by `data.id`, keep type discriminants.
 - `removeItem` filters by `data.id`.
@@ -276,6 +279,7 @@ Fixtures must satisfy `AttachedSkill['data']` (use a minimal `RegistrySkillData`
 ### Task 1.4: Bookmarks store (async + toast)
 
 This store calls `commands.listBookmarks`/`commands.toggleBookmark` from `@/lib/bindings` and `toast.error` from `@/components/ui/toast`. In test setup:
+
 - `vi.mock('@/components/ui/toast', () => ({ toast: { error: vi.fn() } }))`
 - `vi.spyOn(bindings.commands, 'listBookmarks')` / `toggleBookmark` with canned `Result` responses (`{ status:'ok', data: [...] }`).
 - Spare `console.log` via `vi.spyOn(console, 'log').mockImplementation(() => {})`.
@@ -293,6 +297,7 @@ Cover: `loadBookmarks` ok/error listing + `isLoading` flag lifecycle; `addBookma
 All unit-project tests. `src/lib/bindings.ts` is excluded from coverage (generated).
 
 Files to create:
+
 ```
 src/__tests__/lib/utils.test.ts
 src/__tests__/lib/url-detection.test.ts
@@ -407,6 +412,7 @@ describe('highlightText', () => {
 ### Task 2.4: markdown-layout (pixel engine)
 
 `MarkdownHeightEngine` (class) + `estimateContextChipHeight` + config exports.
+
 - `prepare('m1', {stable_nodes:[],draft_nodes:[]}, 'assistant', '')` then `layout('m1', 640, 0)` returns a finite number ≥ `DEFAULT_CHROME_CONFIG.minAssistantHeight`; with `userPrepared` path → `layoutUser` result ≤ configured `maxBubble`; tool role returns `toolMessageBaseHeight`; unknown msgId returns `minAssistantHeight`.
 - Prepare user message w/ long text and assert `bubbleWidth` caps at `maxBubble` (compute expected from config math in `layoutUser`).
 - `prepare` twice for same assistant id returns identical height (cache + stable nodes).
@@ -417,6 +423,7 @@ describe('highlightText', () => {
 ### Task 2.5: Tauri IPC wrapper libs (events, platform, gist)
 
 These are pure invoke wrappers. Create `src/__tests__/lib/events.test.ts`, `platform.test.ts`, `gist.test.ts`:
+
 - `events.test.ts` — mock `@tauri-apps/api/event` (`listen`); assert each exported listener (`onAgentEvent`, `onMcpEvent`, `onSkillEvent`, `onQueueEvent`, `onWorkflowEvent`, `onSubagentEvent` — exact names from `src/lib/events.ts`) registers with the correct event string and returns an `UnlistenFn`, and that a thrown `listen` re-throws.
 - `platform.test.ts` / `gist.test.ts` — mock `@/lib/bindings.commands` (the target wrappers just forward), or skip if the wrapper adds no executable logic (mark as covered-by-hooks in Chunk 4). Prefer asserting the wrapper's error/edge behavior only.
 
@@ -429,6 +436,7 @@ These are pure invoke wrappers. Create `src/__tests__/lib/events.test.ts`, `plat
 ## Chunk 4: Phase 3 — Hook tests (36 files → 90%)
 
 Two families:
+
 1. **Pure/state hooks** (thin URL params, stores, timers) → happy-dom unit tests with `@testing-library/react` `renderHook`.
 2. **react-query hooks** → happy-dom unit tests with a shared harness (below) and `@/lib/bindings.commands` **module-mocked**.
 
@@ -459,6 +467,7 @@ export { renderHook, waitFor, act }
 ```
 
 Every react-query hook test file starts with:
+
 ```ts
 // @vitest-environment happy-dom
 const commands = vi.hoisted(() => ({}))
@@ -472,6 +481,7 @@ vi.mock('@/lib/bindings', async (importOriginal) => {
 ### Task 4.1: Pure/state hooks (complete list — write these first, cheap wins)
 
 Create one test file each under `src/__tests__/hooks/`:
+
 - `use-app-version.test.tsx` — mock `@tauri-apps/api/app` (`getVersion` → `'1.2.3'`); renders `'1.2.3'`; rejects → `'0.1.0-dev'`.
 - `use-conversation-id.test.tsx` — mock `@tanstack/react-router` `useRouterState`/`useMatch` to return a match with `params.conversationId`; assert hook returns it.
 - `use-scroll-to-message.test.tsx` — mock router `useSearch` returning `{ messageId:'m1' }`; with fake timers assert it returns `'m1'` then `null` after ~500ms.
@@ -481,6 +491,7 @@ Create one test file each under `src/__tests__/hooks/`:
 - `use-edit-message.test.tsx` — assert the mutation resolves `{ status:'ok', data: null }` without any backend call (current placeholder behavior).
 
 Complete code pattern (example — `use-app-version.test.tsx`):
+
 ```tsx
 // @vitest-environment happy-dom
 import { renderHook, waitFor } from '@/__tests__/helpers/with-query-client'
@@ -546,6 +557,7 @@ For each hook, mock the exact `commands.*` functions the hook awaits (read each 
 ### Task 4.4: use-agent-stream (highest complexity, 436 lines)
 
 This is the real-time streaming engine. Test with mocked `listen` (agent-event) and mocked `commands.sendMessage`:
+
 - `started` → `setAgentRunning` true + streaming text reset.
 - `token` deltas append to `streamingText`.
 - `done` → clears running state, persists via query invalidation, resets streaming.
@@ -576,6 +588,7 @@ const wrap = (el: React.ReactNode) => (
 ```
 
 Rules for every component test:
+
 - Mock `@/lib/bindings.commands.*` used by the component via `vi.spyOn(bindings.commands, 'name').mockResolvedValue({ status:'ok', data: ... })` (pattern from `conversation-item.browser.test.tsx:34-47`).
 - Mock `@tauri-apps/api/event`, `@tanstack/react-router` navigation hooks, and `sonner` toast where touched.
 - Prefer querying by accessible name/role; assert class names only where the visual contract matters (mirror real markup, not assumptions — the Chunk 1 failures were stale assumptions).
@@ -584,6 +597,7 @@ Rules for every component test:
 ### Task 5.1: Conversation components (highest value; 13 files, 2067 lines)
 
 `conversation-item` (already has a test), `message-bubble` (fix in Chunk 1), then **create**:
+
 ```
 src/__tests__/components/tool-result-bubble.browser.test.tsx
 src/__tests__/components/pinned-bar.browser.test.tsx
@@ -639,6 +653,7 @@ After each 5.1-5.6 sub-task, run `pnpm test:coverage:unit` + `npx vitest run --p
 ## Chunk 6: Phase 5 — Route tests (19 files → ~70%)
 
 Routes are TanStack Router files. Add browser tests that render a route inside the app's providers (`QueryClientProvider`, theme, `RouterProvider` with a test history) with mocked Tauri + mocked `useSettingsStore` etc. Prefer testing the **route shell/interaction**, not deep flows:
+
 - `routes/_app/index.tsx`, `routes/_app.tsx` (layout), `routes/_app/conversations.$conversationId.tsx`, `routes/_app/settings.*.tsx` (render tabs with store fixtures), `routes/_app/shared.$shareToken.tsx`.
 - Create `src/__tests__/routes/render-route.tsx` helper that builds a `createMemoryHistory` router (see TanStack Router docs) wrapping the route component.
 - Assert: route renders its heading; layout renders left/center/right panels; settings routes render their primary `<form>`/save action; the `shared.$shareToken` route renders not-found state for a rejected share lookup.
@@ -654,6 +669,7 @@ This layer is the smallest (304 exec lines) — 70% ≈ 213 lines. Render + one 
 ### Task 7.1: Enforce the 80% threshold
 
 Add thresholds to the coverage block in `vitest.config.ts`:
+
 ```ts
 thresholds: {
   lines: 80,
@@ -668,6 +684,7 @@ Verify the run goes green only when ≥80% lines: `pnpm test:coverage`.
 ### Task 7.2: CI
 
 Check `.github/workflows/` for the existing CI workflow and add a `coverage` job (or job step) that runs:
+
 ```
 pnpm install --frozen-lockfile
 npx playwright install --with-deps chromium

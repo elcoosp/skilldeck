@@ -93,12 +93,14 @@ Hi [First Name],
 Thanks for joining SkillDeck! You’ve just taken the first step toward full control over your AI agent workflows.
 
 SkillDeck is a **Tauri‑based desktop app** designed for developers like you who want:
+
 - A local‑first, private AI chat with branching conversations
 - Full compatibility with the Superpowers skill ecosystem (`SKILL.md` manifests, priority‑ordered skill directories)
 - Seamless integration with MCP servers (local discovery + remote registry)
 - A flexible agent loop with tool approval, subagents, and **TOON encoding** — a compact format that uses ~40% fewer tokens than JSON, saving you money and improving accuracy. _(Source: TOON benchmark, 2025)_
 
 To get started right away:
+
 1. **Open a workspace** – Click `⌘O` and select any project folder. SkillDeck will auto‑detect project type (Rust, Node, Python, etc.) and inject context from `README.md` or `CLAUDE.md`.
 2. **Choose a profile** – Pick a model (Claude, GPT‑4, Gemini, or local Ollama) and start chatting.
 3. **Ask your first question** – Try “Explain this codebase” or “Help me debug this error.”
@@ -116,11 +118,13 @@ If you need help, just reply — I’m here to assist.
 > “SkillDeck saved me hours setting up MCP servers — everything just worked out of the box.” — [Beta User Name]
 
 **Launch Strategy Insight:**
+
 - This email acts as your **announcement email** – it should go to your existing email list the moment you open signups.
 - In the **ORB framework**, this email is a pure owned channel touchpoint. To maximize its reach, promote the signup link across rented (social) and borrowed (influencer) channels before sending.
 - Consider adding a **referral incentive** at the end: “Know another developer who’d love SkillDeck? Forward this email and they’ll get [benefit].” This turns your owned channel into a borrowed channel amplifier.
 
 **Email Best Practices Additions:**
+
 - [x] Permission reminder: "You're receiving this because you signed up for SkillDeck."
 - [x] Physical address included in footer.
 - [x] Unsubscribe link provided.
@@ -142,6 +146,7 @@ Hi [First Name],
 One of SkillDeck’s most powerful features is its **skill system**, fully compatible with Superpowers. Skills are just directories with a `SKILL.md` file — they can inject prompts, run scripts, or bundle references.
 
 Here’s a quick win:
+
 1. Press `⌘K` to open the command palette.
 2. Type “@skill” and choose a skill from the list (e.g., `code‑review` or `email‑sequence`).
 3. The agent will load that skill dynamically and use it in your conversation.
@@ -161,11 +166,13 @@ Want to create your own skill? Use the built‑in `skill‑create` template — 
 **Hook Improvement:** The subject line personalizes and promises speed. Consider testing a variant: “30 seconds to supercharge your AI” for more impact. The body could include a statistic: “Developers who use skills save an average of 2 hours per week on repetitive tasks.” _(If you have such data, insert it here.)_
 
 **Launch Strategy Insight:**
+
 - This email delivers a **quick win**, which is essential for activation (one of your exit conditions). In the five‑phase model, you should have tested this quick win with alpha/beta users to ensure it truly delivers value.
 - Use this email to **collect feedback** – include a subtle ask: “Reply and tell us which skill you tried first!” Early feedback helps you iterate before the full launch.
 - This is also a great place to **encourage social sharing**: “Tweet about the skill you just loaded and tag @SkillDeck – we’ll feature the best ones!” This leverages rented channels.
 
 **Email Best Practices Additions:**
+
 - [x] Footer with unsubscribe and physical address.
 - [x] Permission reminder.
 - [x] Clear one-click unsubscribe (should be processed instantly).
@@ -184,6 +191,7 @@ Want to create your own skill? Use the built‑in `skill‑create` template — 
 Hi [First Name],
 
 Before SkillDeck, we were frustrated. Every AI chat tool was either:
+
 - A walled garden with no way to customize the agent’s tools or skills
 - Cloud‑only, sending our code to servers we didn’t trust
 - Lacking real branching — you couldn’t explore multiple approaches without losing context
@@ -205,11 +213,13 @@ _(No CTA, just connection)_
 **Story Enhancement:** This email is already strong. To make it more relatable, add a specific anecdote: “I remember spending three days trying to customize a cloud‑based agent to understand our codebase — it kept hallucinating imports. With SkillDeck, I just pointed it at the workspace and it worked.” This humanizes the problem.
 
 **Launch Strategy Insight:**
+
 - Storytelling builds emotional connection and reinforces your **unique positioning**. This email can be repurposed as a blog post (owned) and as guest content (borrowed).
 - In the early access phase, you might have sent a version of this story to your waitlist to build anticipation. Now it appears here as a natural part of onboarding.
 - Consider adding a **soft CTA** to follow you on Twitter/LinkedIn for more behind‑the‑scenes content – moving users from owned to rented in a controlled way.
 
 **Email Best Practices Additions:**
+
 - [x] Footer as above.
 - [x] Even though there’s no CTA, still include unsubscribe options.
 
@@ -247,11 +257,13 @@ Ready to try it yourself?
 **Hook Improvement:** The subject line could be more specific: “How [Developer Name] cut onboarding time from 2 days to 2 hours.” Numbers grab attention.
 
 **Launch Strategy Insight:**
+
 - **Social proof** is a powerful persuader. These case studies should be collected during beta/early access. If you don’t have real names yet, use anonymised roles (e.g., “a senior backend engineer”).
 - The CTA leads to a blog (owned channel). Make sure that blog post includes a signup form for new readers – turning borrowed attention (from social shares of this email) into owned relationships.
 - Consider adding a **“Share your story”** link at the bottom: “Have a SkillDeck win? Tell us and you could be featured in a future email.” This encourages user‑generated content.
 
 **Email Best Practices Additions:**
+
 - [x] Footer with unsubscribe.
 - [x] Permission reminder.
 
@@ -269,12 +281,14 @@ Ready to try it yourself?
 Hi [First Name],
 
 We know that for developers, privacy isn’t optional. That’s why SkillDeck is designed to be **local‑first**:
+
 - All conversations, skills, and configurations are stored in a local SQLite database.
 - API keys are saved in your OS keychain, never in plain text.
 - The agent’s file access is sandboxed to your active workspace — it can’t read or write outside that root.
 - Optional cloud sync is just that: optional, end‑to‑end encrypted, and you control when it runs.
 
 And if you’re worried SkillDeck is too complex, don’t be. We’ve built the UI to feel familiar:
+
 - Three‑panel layout with resizable panels
 - Inline branch navigation (just click `< 1/3 >` to switch between approaches)
 - Command palette (`⌘K`) for everything
@@ -291,11 +305,13 @@ Ready to see for yourself?
 **Objection Handling Enhancement:** Add a statistic: “97% of users feel confident their code is safe with SkillDeck” (if you have survey data). Also, consider adding a link to your security whitepaper or blog post about local‑first architecture.
 
 **Launch Strategy Insight:**
+
 - This email directly addresses **common objections** – a critical step in converting hesitant users. During beta, you should have gathered the top concerns; use them to refine this email.
 - Link to a detailed **security whitepaper** (owned) that can also be used as a lead magnet for top‑of‑funnel content.
 - Consider A/B testing the subject line: “We take your privacy seriously” vs. the current version. Use data from rented channel ads to inform which resonates.
 
 **Email Best Practices Additions:**
+
 - [x] Footer as above.
 
 ---
@@ -332,11 +348,13 @@ Which of these would help you most right now? Let us know, and we’ll send you 
 **Hook and Research:** The subject line is engaging. The body now includes a specific TOON accuracy statistic, adding credibility. Consider adding a short testimonial about subagents: “I used subagents to simultaneously research three different API designs — merged the best parts in minutes.”
 
 **Launch Strategy Insight:**
+
 - This email serves as an **upsell/cross-sell** for advanced features. In the five‑phase model, you might have introduced these features gradually during early access; now you’re reminding users.
 - The question “Which of these would help you most?” is a great way to **gather product feedback** and segment users for future campaigns.
 - Encourage **advocacy**: “Love subagents? Tweet your favorite use case and tag @SkillDeck – we’ll send you swag!” This turns happy users into borrowed channel promoters.
 
 **Email Best Practices Additions:**
+
 - [x] Footer with unsubscribe.
 - [x] Permission reminder.
 
@@ -352,11 +370,13 @@ Which of these would help you most right now? Let us know, and we’ll send you 
 - Unsubscribe rate (<0.5% per email)
 
 **Launch‑Specific Metrics:**
+
 - Conversion rate from signup to activation (compares to benchmarks from beta)
 - Number of referrals generated (if you add referral incentives)
 - Social shares from email prompts
 
 **Email Best Practices Metrics:**
+
 - Spam complaint rate (aim <0.1%)
 - Bounce rate (hard bounces <2%)
 - List growth rate

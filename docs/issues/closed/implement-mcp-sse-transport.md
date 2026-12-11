@@ -3,6 +3,7 @@
 id: implement-mcp-sse-transport
 title: Implement MCP SSE transport
 labels:
+
 - backend
 - 'priority:should'
 - 'type:feature'
@@ -25,9 +26,11 @@ labels:
 The SSE transport enables communication with remote MCP servers via HTTP POST requests and Server-Sent Events for responses.
 
 **Related Plan Section:**
+
 - [Chunk 6: MCP Client & Supervision](../plans/v1.md#9-chunk-6-mcp-client--supervision)
 
 **Related Requirements:**
+
 - [REQ-FUNC-065](../spec/srs.md#req-func-065) - Connect to MCP server
 - [REQ-FUNC-066](../spec/srs.md#req-func-066) - Discover tools on connect
 
@@ -40,9 +43,11 @@ We need to implement the SSE transport that connects to HTTP-based MCP servers, 
 ### Implementation Details
 
 **Files to create:**
+
 - `src-tauri/skilldeck-core/src/mcp/sse_transport.rs` — SseTransport implementation
 
 **Key features:**
+
 - HTTP POST for requests
 - SSE (Server-Sent Events) for responses
 - Initialize handshake
@@ -51,6 +56,7 @@ We need to implement the SSE transport that connects to HTTP-based MCP servers, 
 - Timeout handling
 
 **SseSessionInner:**
+
 - Holds HTTP client and base URL
 - Sends POST requests to /mcp endpoint
 - Parses SSE data lines
@@ -70,6 +76,7 @@ We need to implement the SSE transport that connects to HTTP-based MCP servers, 
 ## Testing Requirements
 
 **Unit tests:**
+
 - [x] `parse_url` — URL parsing works
 - [x] `parse_url_missing` — Missing URL returns error
 - [x] `supports_sse` — Supports check works

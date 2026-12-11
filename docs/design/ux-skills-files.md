@@ -17,12 +17,14 @@ Based on the `skills-marketplace` documentation, a "Skill" is not merely a file 
 ### A. The "Skill" vs. "File" Distinction
 
 Users need to understand the difference between the two triggers:
+
 -   **`#` (Context/File)**: Injects _data_ (PDFs, CSVs, Codebases). The agent _reads_ this.
 -   **`@` (Capability/Skill)**: Injects _behavior_ (Instructions, Prompts, Tools). The agent _acts_ using this.
 
 ### B. The Resolution Order (The "Shadowing" Concept)
 
 The documentation specifies a strict priority: **Workspace > Personal > Team > Registry**.
+
 -   **User Expectation**: "I want to use my local version of 'Data Cleaner'."
 -   **System Reality**: The system must check `./.skilldeck/skills/` first, then `~/.agents/skills/`, then the Platform Registry.
 -   **UX Challenge**: The UI must clearly show _which version_ of the skill is being activated to prevent "Skill Shadowing" confusion (where a local skill overrides a registry one silently).
@@ -45,6 +47,7 @@ When the user types `@` or clicks the "Skill" icon in the bottom bar:
 4.  **Selection Result**: A "Skill Chip" is added to the chat input.
 
 **Example UI State:**
+
 > User types: `@Data` > System shows:
 > 1.  **[Local]** `Data-Cleaner` (Workspace) - _v1.2 (Modified 2 days ago)_
 > 2.  **[Registry]** `Data-Visualizer` (Verified Safe) - _v3.1 by @data-org_
@@ -54,6 +57,7 @@ When the user types `@` or clicks the "Skill" icon in the bottom bar:
 Since the system includes a Linter (`skilldeck-lint`), the chat input is the first line of defense.
 
 **Interaction Flow:**
+
 1.  User selects a Skill (e.g., `@Experimental-Script`).
 2.  System runs `lint_skill` in the background (Tauri Command).
 3.  **If Warnings Exist**: The Skill Chip turns **Yellow**.
@@ -64,6 +68,7 @@ Since the system includes a Linter (`skilldeck-lint`), the chat input is the fir
 ### Feature 3: Bottom Bar "Skill" Button
 
 This button serves as the "Discovery" entry point.
+
 -   **Action**: Opens a full "Skill Browser" modal (as defined in `Chunk 4` of the implementation plan) _or_ injects the `@` symbol to trigger the lightweight palette.
 -   **Recommendation**: Inject `@` for speed, but include a "Browse All..." option at the bottom of the palette to open the full Marketplace UI for discovery.
 
@@ -99,20 +104,24 @@ This button serves as the "Discovery" entry point.
 ### High Priority (Critical Path)
 
 **1. Implement the "Merged Source" Search API**
+
 -   **Requirement**: The `@` trigger needs a backend command `search_skills(query)` that returns the merged list (Local + Registry) respecting the priority order.
 -   **Why**: Users expect to find _their_ skills first, then public ones.
 
 **2. Visual Differentiation in the Palette**
+
 -   **Requirement**: Do not render all skills the same.
 -   **Design**: Use Icons or Badges to distinguish `[Local]` vs `[Registry]`. This prevents the "Why is my skill not updating?" issue (where a user sees a local old version and thinks it's the registry version).
 
 ### Medium Priority (Refinement)
 
 **3. Inline Lint Feedback**
+
 -   **Requirement**: Integrate the `skilldeck-lint` results into the Skill Chip.
 -   **UX Benefit**: "Configurable Linting" allows users to see _why_ a skill might be problematic before they send a prompt, saving them a failed execution.
 
 **4. "Skill Info" Popover**
+
 -   **Action**: Clicking a Skill Chip should show a popover with:
     -   Description.
     -   Source (Workspace/Personal/Registry).

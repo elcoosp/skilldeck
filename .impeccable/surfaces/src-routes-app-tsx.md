@@ -1,4 +1,5 @@
 ---
+
 version: 1
 slug: "src-routes-app-tsx"
 primary_target: "src/routes/_app.tsx"

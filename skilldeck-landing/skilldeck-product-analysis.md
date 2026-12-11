@@ -13,6 +13,7 @@
 > **"Local-first AI Orchestration for Developers"**
 
 The onboarding wizard copy reads:
+
 > "Build, share, and control AI workflows — **without the cloud**. Your code never leaves your machine, and your skills are version-controlled like any other dev artifact."
 
 ### Tech Stack (Exact versions from code)
@@ -97,6 +98,7 @@ The onboarding wizard copy reads:
 #### Built-in Tools (`built_in_tools.rs`)
 
 Three tools that **never** require approval:
+
 1. **`loadSkill`** — Inject a named skill into the current agent context
 2. **`spawnSubagent`** — Launch a parallel subagent for an independent sub-task, optionally equipping it with skills
 3. **`mergeSubagentResults`** — Collect and synthesize subagent outputs with strategies: `concat`, `summarize`, or `vote`
@@ -111,17 +113,20 @@ Three tools that **never** require approval:
 #### Tool Dispatcher + Approval Gate (`tool_dispatcher.rs`)
 
 The `ToolDispatcher` routes tool calls to three destinations:
+
 1. **Built-in tools** — `loadSkill`, `spawnSubagent`, `mergeSubagentResults` (no approval needed)
 2. **MCP tools** — Routed through the MCP registry, subject to approval gate
 3. **Auto-approved tools** — Based on configurable `AutoApproveConfig`
 
 **ApprovalGate** is async:
+
 - Suspends the calling Rust task until the frontend resolves via `oneshot::channel`
 - Emits `tool_approval_required` events to the frontend
 - Three outcomes: `Approved { edited_input }`, `Denied { reason }`, `Cancelled`
 - `cancel_all()` called on conversation teardown
 
 **AutoApproveConfig** categories (all OFF by default for security):
+
 | Category        | Pattern Prefixes                                                            |
 | --------------- | --------------------------------------------------------------------------- |
 | `reads`         | `list_`, `read_`, `get_`, `fetch_`, `show_`, `describe_`, `stat_`, `check_` |
@@ -138,6 +143,7 @@ The `ToolDispatcher` routes tool calls to three destinations:
 Skills are **Markdown-based AI instruction packages** stored in directories containing a `SKILL.md` file with YAML frontmatter.
 
 **SKILL.md structure:**
+
 ```yaml
 ---
 name: my-skill
@@ -169,6 +175,7 @@ allowed_tools: ["read_file", "write_file"]
 A **dedicated Rust binary** (`skilldeck-lint`) with 17 lint rules across 4 categories:
 
 **Frontmatter Rules (8):**
+
 - `fm-metadata-keys` — Required frontmatter keys present
 - `fm-name-format` — Kebab-case, matches directory name
 - `fm-description-length` — Min 20 characters
@@ -179,16 +186,19 @@ A **dedicated Rust binary** (`skilldeck-lint`) with 17 lint rules across 4 categ
 - `fm-allowed-tools` — allowed_tools declared
 
 **Structure Rules (4):**
+
 - `struct-skill-md-exists` — SKILL.md exists
 - `struct-skill-md-size` — Under 100KB
 - `struct-references-exist` — Referenced files exist
 - `struct-references-depth` — Max nesting depth 3
 
 **Security Rules (2):**
+
 - `sec-dangerous-tools` — Detects dangerous patterns (rm -rf /, fork bombs, curl | sh, etc.)
 - `sec-allowed-tools-mismatch` — Tools used but not declared in allowed_tools
 
 **Quality Rules (7):**
+
 - `quality-content-examples` — Has usage examples
 - `quality-content-steps` — Has structured instructions
 - `quality-content-clarity` — Body has reasonable length (min 10 words)
@@ -198,10 +208,12 @@ A **dedicated Rust binary** (`skilldeck-lint`) with 17 lint rules across 4 categ
 - `quality-freshness` — Has version or last_updated field
 
 **Scoring:**
+
 - Security score: 1–5 (each Error-severity security warning reduces score)
 - Quality score: 1–5 (based on quality/structure warning count)
 
 **Configuration:**
+
 - TOML-based: `~/.config/skilldeck/skilldeck-lint.toml` (global) and `.skilldeck/skilldeck-lint.toml` (workspace)
 - Per-rule severity override: "off", "info", "warning", "error"
 - Default severity: "warning"
@@ -211,6 +223,7 @@ A **dedicated Rust binary** (`skilldeck-lint`) with 17 lint rules across 4 categ
 #### Transport Layer
 
 Two transports implemented as traits (`McpTransport`):
+
 1. **`stdio_transport.rs`** — Launches MCP servers as child processes, communicates via stdin/stdout
 2. **`sse_transport.rs`** — Connects to remote MCP servers via Server-Sent Events (HTTP)
 
@@ -250,6 +263,7 @@ Two transports implemented as traits (`McpTransport`):
 #### Patterns (`types.rs`)
 
 Three execution patterns:
+
 1. **Sequential** — Steps execute one after another, in order
 2. **Parallel** — Steps execute concurrently, respecting dependency graph
 3. **EvaluatorOptimizer** — Iterative evaluation-optimization loop (max 5 iterations)
@@ -446,6 +460,7 @@ Three execution patterns:
 ### Application Layout (`app-shell.tsx`)
 
 Three resizable panels using `react-resizable-panels`:
+
 - **Left Panel** (15–30%, default 20%) — Workspace switcher + conversation list
 - **Center Panel** (min 35px) — Conversation/chat area
 - **Right Panel** (18–35%, default 20%) — Tabbed context: Session, Skills, MCP, Workflow, Analytics, Artifacts
@@ -492,6 +507,7 @@ Default provider: `ollama` (local-first).
 ### Settings (10 tabs)
 
 From `settings.tsx`:
+
 1. **API Keys** — Provider API key management
 2. **Profiles** — Create/edit profiles
 3. **Tool Approvals** — Configure auto-approve categories
@@ -693,6 +709,7 @@ Key models: `conversations`, `messages`, `artifacts`, `skills`, `mcp_servers`, `
 ### Purpose
 
 Optional cloud backend for:
+
 - User registration and authentication
 - Skill registry and search
 - Referral system
@@ -733,6 +750,7 @@ Optional cloud backend for:
 ### The Character (User)
 
 The developer who wants AI assistance that:
+
 - Respects their privacy (code never leaves their machine)
 - Works with any model (not locked into one provider)
 - Gives them control over what AI can do (tool approvals)
@@ -747,6 +765,7 @@ The developer who wants AI assistance that:
 ### The Plan (Product as Guide)
 
 SkillDeck provides the orchestration layer:
+
 1. **Start fast** — Onboarding wizard gets you chatting in 60 seconds
 2. **Equip with Skills** — Browse, install, and create AI instruction packages
 3. **Connect Tools** — Add MCP servers for real-world capabilities

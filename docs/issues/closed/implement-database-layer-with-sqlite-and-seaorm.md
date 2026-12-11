@@ -3,6 +3,7 @@
 id: implement-database-layer-with-sqlite-and-seaorm
 title: Implement database layer with SQLite and SeaORM
 labels:
+
 - backend
 - database
 - 'priority:must'
@@ -26,14 +27,17 @@ labels:
 The database layer is the foundation for all persistent storage in SkillDeck. Using SQLite with WAL mode ensures crash recovery without data loss (REQ-REL-001, REQ-REL-002). SeaORM provides type-safe queries and migrations.
 
 **Related Plan Section:**
+
 - [Chunk 2: Database Layer](../plans/v1.md#5-chunk-2-database-layer)
 
 **Related Requirements:**
+
 - [REQ-REL-001](../spec/srs.md#req-rel-001) - No data loss on crash
 - [REQ-REL-002](../spec/srs.md#req-rel-002) - SQLite WAL mode
 - [REQ-CON-003](../spec/srs.md#req-con-003) - SQLite with WAL mode
 
 **Related Architecture:**
+
 - [ASR-REL-001](../spec/archi.md#asr-rel-001) - No data loss on crash
 - [ASR-REL-002](../spec/archi.md#asr-rel-002) - MCP supervision
 
@@ -46,22 +50,26 @@ We need to implement the database connection management with SQLite WAL mode, cr
 ### Implementation Details
 
 **Migration crate (separate workspace member):**
+
 - `src-tauri/migration/Cargo.toml` — Migration crate manifest
 - `src-tauri/migration/src/lib.rs` — Migration registry
 - `src-tauri/migration/src/main.rs` — CLI entry point for migrations
 - `src-tauri/migration/src/m20260313_000001_initial.rs` — Initial migration (35 tables)
 
 **Core crate files:**
+
 - `src-tauri/skilldeck-core/src/db/mod.rs` — Database module
 - `src-tauri/skilldeck-core/src/db/connection.rs` — Connection management (uses `migration::Migrator`)
 
 **Database configuration:**
+
 - WAL mode for concurrent reads
 - Foreign keys enabled
 - Busy timeout of 5000ms
 - Synchronous mode NORMAL for performance
 
 **Tables to create (35 total):**
+
 1. Core: profiles, conversations, messages, tool_call_events, conversation_branches
 2. Profile config: profile_mcps, profile_skills, conversation_mcp_overrides, conversation_skill_overrides, conversation_model_override
 3. MCP: mcp_servers, mcp_tool_cache
@@ -77,6 +85,7 @@ We need to implement the database connection management with SQLite WAL mode, cr
 13. Sync (v2 stub): sync_state, sync_watermarks
 
 **Seed data:**
+
 - Default profile
 - Default skill source directories
 - Model pricing data
@@ -95,6 +104,7 @@ We need to implement the database connection management with SQLite WAL mode, cr
 ## Testing Requirements
 
 **Unit tests:**
+
 - [x] `db_opens_in_memory` — Database opens with in-memory mode
 - [x] `db_migration_runs` — Initial migration creates all tables (test exists and passes)
 - [x] `db_integrity_check` — Integrity check passes

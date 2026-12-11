@@ -3,6 +3,7 @@
 id: implement-skill-watcher-for-hot-reload
 title: Implement skill watcher for hot reload
 labels:
+
 - backend
 - 'priority:should'
 - 'type:feature'
@@ -25,9 +26,11 @@ labels:
 The skill watcher monitors skill directories for changes and triggers hot reload when SKILL.md files are created, modified, or deleted. This enables real-time skill updates without restarting the application.
 
 **Related Plan Section:**
+
 - [Chunk 5: Skill System](../plans/v1.md#8-chunk-5-skill-system)
 
 **Related Requirements:**
+
 - [REQ-FUNC-050](../spec/srs.md#req-func-050) - Detect skill changes within 200ms
 - [REQ-FUNC-051](../spec/srs.md#req-func-051) - Reload modified skill
 - [REQ-FUNC-052](../spec/srs.md#req-func-052) - Remove deleted skill
@@ -41,9 +44,11 @@ We need to implement the skill watcher that monitors skill directories using the
 ### Implementation Details
 
 **Files to create:**
+
 - `src-tauri/skilldeck-core/src/skills/watcher.rs` — SkillWatcher implementation
 
 **Key features:**
+
 - Uses `notify` crate for filesystem watching
 - 200ms debounce to coalesce multiple events
 - Only watches SKILL.md files
@@ -51,11 +56,13 @@ We need to implement the skill watcher that monitors skill directories using the
 - Recursive watching for skill directories
 
 **SkillWatchEvent enum:**
+
 - `Created(PathBuf)` — New skill detected
 - `Modified(PathBuf)` — Skill file changed
 - `Deleted(PathBuf)` — Skill file removed
 
 **Implementation:**
+
 - `start_watcher(dir, tx)` — Start watching a directory
 - Returns watcher handle
 - Sends events to channel
@@ -72,11 +79,13 @@ We need to implement the skill watcher that monitors skill directories using the
 ## Testing Requirements
 
 **Integration tests:**
+
 - [x] `watcher_detects_new_skill` — New skill is detected
 - [x] `watcher_detects_modified_skill` — Modified skill is detected
 - [x] `watcher_detects_deleted_skill` — Deleted skill is detected
 
 **BDD scenarios:**
+
 - [x] [SC-FUNC-013](../spec/test-verification.md#sc-func-013) - Skill hot reload
 
 ## Dependencies

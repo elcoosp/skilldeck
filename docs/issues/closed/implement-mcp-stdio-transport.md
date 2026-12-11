@@ -3,6 +3,7 @@
 id: implement-mcp-stdio-transport
 title: Implement MCP stdio transport
 labels:
+
 - backend
 - 'priority:must'
 - 'type:feature'
@@ -25,9 +26,11 @@ labels:
 The stdio transport is the primary mechanism for communicating with local MCP servers. It spawns subprocesses and communicates via stdin/stdout using JSON-RPC.
 
 **Related Plan Section:**
+
 - [Chunk 6: MCP Client & Supervision](../plans/v1.md#9-chunk-6-mcp-client--supervision)
 
 **Related Requirements:**
+
 - [REQ-FUNC-065](../spec/srs.md#req-func-065) - Connect to MCP server
 - [REQ-FUNC-066](../spec/srs.md#req-func-066) - Discover tools on connect
 - [REQ-FUNC-067](../spec/srs.md#req-func-067) - Display connection error
@@ -42,9 +45,11 @@ We need to implement the stdio transport that spawns MCP server processes, commu
 ### Implementation Details
 
 **Files to create:**
+
 - `src-tauri/skilldeck-core/src/mcp/stdio_transport.rs` — StdioTransport implementation
 
 **Key features:**
+
 - Spawn subprocess with configured command and args
 - Write JSON-RPC requests to stdin
 - Read JSON-RPC responses from stdout
@@ -54,6 +59,7 @@ We need to implement the stdio transport that spawns MCP server processes, commu
 - Process cleanup on drop
 
 **StdioSessionInner:**
+
 - Holds stdin/stdout handles
 - Manages request ID counter
 - Sends requests and reads responses
@@ -75,11 +81,13 @@ We need to implement the stdio transport that spawns MCP server processes, commu
 ## Testing Requirements
 
 **Unit tests:**
+
 - [x] `parse_config` — Config parsing works
 - [x] `parse_config_missing_command` — Missing command returns error
 - [x] `supports_stdio` — Supports check works
 
 **Integration tests:**
+
 - [ ] Mock MCP server subprocess
 - [ ] Full initialize handshake
 - [ ] Tool listing

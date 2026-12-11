@@ -141,6 +141,7 @@ Use a structure typical for developer tools:
 ### 2.3 Create a Content Inventory
 
 List every page and the key points it should cover. For example:
+
 - **Getting Started/Installation**: System requirements, download options, first launch, onboarding.
 - **Core Concepts/Skills**: What is a skill? How is it structured (SKILL.md with frontmatter)? Local vs. registry skills, linting, trust badges.
 - **How‑To/Install a Skill**: Search the registry, review lint warnings, choose install target (personal/workspace), confirmation.

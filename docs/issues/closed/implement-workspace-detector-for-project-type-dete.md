@@ -3,6 +3,7 @@
 id: implement-workspace-detector-for-project-type-dete
 title: Implement workspace detector for project type detection
 labels:
+
 - backend
 - 'priority:must'
 - 'type:feature'
@@ -23,9 +24,11 @@ labels:
 The workspace detector identifies project types (Rust, Node, Python, Go, Java, .NET, Generic) by looking for characteristic files. It also loads context files like CLAUDE.md and README.md.
 
 **Related Plan Section:**
+
 - [Chunk 9: Workspace Detection](../plans/v1.md#12-chunk-9-workspace-detection)
 
 **Related Requirements:**
+
 - [REQ-FUNC-120](../spec/srs.md#req-func-120) - Detect project type
 - [REQ-FUNC-121](../spec/srs.md#req-func-121) - Load context files
 - [REQ-FUNC-122](../spec/srs.md#req-func-122) - Load workspace skills
@@ -40,10 +43,12 @@ We need to implement the workspace detector that scans a directory for project t
 ### Implementation Details
 
 **Files to create:**
+
 - `src-tauri/skilldeck-core/src/workspace/mod.rs` — Workspace module
 - `src-tauri/skilldeck-core/src/workspace/detector.rs` — WorkspaceDetector implementation
 
 **ProjectType enum:**
+
 - `Rust` — Cargo.toml present
 - `Node` — package.json present
 - `Python` — pyproject.toml, setup.py, or requirements.txt present
@@ -53,11 +58,13 @@ We need to implement the workspace detector that scans a directory for project t
 - `Generic` — No recognized project type
 
 **WorkspaceDetector:**
+
 - `detect(path)` — Detect project type
 - `recommended_skills(project_type)` — Get recommended skills
 - `context_files(project_type)` — Get typical context files
 
 **Context files (by priority):**
+
 1. CLAUDE.md
 2. README.md
 3. .gitignore
@@ -79,6 +86,7 @@ We need to implement the workspace detector that scans a directory for project t
 ## Testing Requirements
 
 **Unit tests:**
+
 - [x] `detect_rust` — Rust project detected
 - [x] `detect_node` — Node project detected
 - [x] `detect_python` — Python project detected
@@ -87,6 +95,7 @@ We need to implement the workspace detector that scans a directory for project t
 - [x] `context_files_rust` — Rust context files returned
 
 **BDD scenarios:**
+
 - [x] [SC-FUNC-029](../spec/test-verification.md#sc-func-029) - Workspace detection
 
 ## Dependencies

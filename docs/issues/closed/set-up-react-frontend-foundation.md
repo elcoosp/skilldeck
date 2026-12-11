@@ -3,6 +3,7 @@
 id: set-up-react-frontend-foundation
 title: Set up React frontend foundation
 labels:
+
 - frontend
 - 'priority:must'
 - 'type:feature'
@@ -26,13 +27,16 @@ labels:
 The React frontend is the view layer that communicates only via Tauri IPC. We need to set up the foundation including state management, API layer, and event handling.
 
 **Related Plan Section:**
+
 - [Chunk 11: React Frontend — Foundation](../plans/v1.md#14-chunk-11-react-frontend--foundation)
 
 **Related Requirements:**
+
 - [REQ-CON-006](../spec/srs.md#req-con-006) - React frontend communicates only via Tauri IPC
 - [REQ-USA-001](../spec/srs.md#req-usa-001) - Keyboard navigation
 
 **Related Architecture:**
+
 - [ADR-001](../spec/archi.md#adr-001-three-layer-architecture-rust-core--tauri-shell--react-ui) - Three-layer architecture
 
 ## Problem Statement
@@ -44,6 +48,7 @@ We need to set up the React frontend foundation including project structure, sta
 ### Implementation Details
 
 **Files to create:**
+
 - `src/lib/invoke.ts` — Type-safe Tauri IPC wrapper
 - `src/lib/events.ts` — Event subscription utilities
 - `src/lib/utils.ts` — Utility functions
@@ -61,15 +66,18 @@ We need to set up the React frontend foundation including project structure, sta
 - `src/hooks/use-analytics.ts` — Analytics hook
 
 **IPC API layer:**
+
 - Type-safe wrappers around `invoke()`
 - Request/response types
 - Error handling
 
 **State management:**
+
 - Zustand for UI state (active conversation, panel sizes, drafts)
 - TanStack Query for server state (conversations, messages, profiles)
 
 **Event handling:**
+
 - `onAgentEvent()` — Subscribe to agent events
 - `onMcpEvent()` — Subscribe to MCP events
 - `onWorkflowEvent()` — Subscribe to workflow events

@@ -3,6 +3,7 @@
 id: implement-mcp-types-and-json-rpc-protocol
 title: Implement MCP types and JSON-RPC protocol
 labels:
+
 - backend
 - 'priority:must'
 - 'type:feature'
@@ -25,9 +26,11 @@ labels:
 MCP (Model Context Protocol) uses JSON-RPC 2.0 for communication. We need to define all protocol types for requests, responses, and events.
 
 **Related Plan Section:**
+
 - [Chunk 6: MCP Client & Supervision](../plans/v1.md#9-chunk-6-mcp-client--supervision)
 
 **Related Requirements:**
+
 - [REQ-FUNC-065](../spec/srs.md#req-func-065) - Connect to MCP server
 - [REQ-FUNC-066](../spec/srs.md#req-func-066) - Discover tools on connect
 
@@ -40,23 +43,27 @@ We need to implement all MCP protocol types including JSON-RPC request/response 
 ### Implementation Details
 
 **Files to create:**
+
 - `src-tauri/skilldeck-core/src/mcp/mod.rs` — MCP module
 - `src-tauri/skilldeck-core/src/mcp/types.rs` — Protocol types
 
 **Types to implement:**
 
 **JSON-RPC:**
+
 - `JsonRpcRequest` — JSON-RPC 2.0 request
 - `JsonRpcResponse` — JSON-RPC 2.0 response
 - `JsonRpcError` — JSON-RPC error
 
 **Initialize:**
+
 - `InitializeParams` — Client capabilities
 - `InitializeResult` — Server capabilities
 - `ClientCapabilities` — Client feature flags
 - `ServerCapabilities` — Server feature flags
 
 **Tools:**
+
 - `ListToolsParams` — Tool list request
 - `ListToolsResult` — Tool list response
 - `McpToolDefinition` — Tool definition
@@ -64,6 +71,7 @@ We need to implement all MCP protocol types including JSON-RPC request/response 
 - `CallToolResult` — Tool call result
 
 **Content:**
+
 - `Content` — Content enum (Text, Image, Resource)
 - `ResourceContents` — Resource data
 
@@ -79,6 +87,7 @@ We need to implement all MCP protocol types including JSON-RPC request/response 
 ## Testing Requirements
 
 **Unit tests:**
+
 - [x] `json_rpc_request_serialization` — Request serializes correctly
 - [x] `json_rpc_response_deserialization` — Response deserializes correctly
 - [x] `json_rpc_error_deserialization` — Error deserializes correctly
