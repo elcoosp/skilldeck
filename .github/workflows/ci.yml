@@ -284,6 +284,23 @@ jobs:
       - name: Install Frontend Dependencies
         run: pnpm install --frozen-lockfile
 
+      # The tauri-playwright fixture launches a real Chromium and bridges
+      # it to the app webview, so the browser binary must be present.
+      - name: Cache Playwright Browsers
+        uses: actions/cache@v6
+        id: playwright-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('**/pnpm-lock.yaml') }}
+
+      - name: Install Playwright Browsers (Linux)
+        if: steps.playwright-cache.outputs.cache-hit != 'true' && matrix.os == 'ubuntu-latest'
+        run: pnpm exec playwright install chromium --with-deps
+
+      - name: Install Playwright Browsers (Windows)
+        if: steps.playwright-cache.outputs.cache-hit != 'true' && matrix.os == 'windows-latest'
+        run: pnpm exec playwright install chromium
+
       - name: Build Frontend
         run: pnpm build
 
@@ -305,9 +322,12 @@ jobs:
         shell: pwsh
         run: |
           $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--remote-debugging-port=9222'
-          Start-Process -FilePath "${{ github.workspace }}\src-tauri\target\release\skilldeck.exe"
+          $logDir = "${{ github.workspace }}\e2e-app-logs"
+          New-Item -ItemType Directory -Force -Path $logDir | Out-Null
+          $proc = Start-Process -FilePath "${{ github.workspace }}\src-tauri\target\release\skilldeck.exe" -RedirectStandardOutput "$logDir\stdout.log" -RedirectStandardError "$logDir\stderr.log" -PassThru
           $ready = $false
           for ($i = 0; $i -lt 90; $i++) {
+            if ($proc.HasExited) { break }
             try {
               Invoke-WebRequest -UseBasicParsing -Uri http://localhost:9222/json -TimeoutSec 2 | Out-Null
               $ready = $true
@@ -316,7 +336,18 @@ jobs:
               Start-Sleep -Seconds 2
             }
           }
-          if (-not $ready) { throw 'WebView2 CDP endpoint did not become ready' }
+          if (-not $ready) {
+            Write-Host "App process exited: $($proc.HasExited) exitCode: $($proc.ExitCode)"
+            Write-Host '--- stdout (last 100 lines) ---'
+            Get-Content "$logDir\stdout.log" -Tail 100 -ErrorAction SilentlyContinue
+            Write-Host '--- stderr (last 100 lines) ---'
+            Get-Content "$logDir\stderr.log" -Tail 100 -ErrorAction SilentlyContinue
+            Write-Host '--- processes ---'
+            Get-Process skilldeck,msedgewebview2 -ErrorAction SilentlyContinue | Format-Table Id,ProcessName
+            Write-Host '--- listening on 9222 ---'
+            Get-NetTCPConnection -LocalPort 9222 -ErrorAction SilentlyContinue | Format-Table LocalAddress,LocalPort,State,OwningProcess
+            throw 'WebView2 CDP endpoint did not become ready'
+          }
 
       - name: Run E2E Tests (Windows / CDP)
         if: matrix.os == 'windows-latest'
