@@ -59,9 +59,15 @@ async function completeOnboarding(
   await page.getByText('Not now').click()
 
   await expect(page.getByText("You're ready to deal!")).toBeVisible()
-  // getByText would also match the heading/paragraphs containing the same
-  // words behind the wizard overlay (strict-mode violation in CDP mode).
-  await page.getByRole('button', { name: 'Start a conversation' }).click()
+  // In CDP mode getByText would also match the heading/paragraphs with the
+  // same words behind the wizard overlay (strict-mode violation), so target
+  // the button by role. The socket adapter's getByRole only matches
+  // [role][aria-label], which a real <button> does not have — use text there.
+  if (process.env.E2E_MODE === 'cdp') {
+    await page.getByRole('button', { name: 'Start a conversation' }).click()
+  } else {
+    await page.getByText('Start a conversation').click()
+  }
 
   await expect(page.getByText('Welcome to SkillDeck')).toBeHidden({
     timeout: APP_READY_TIMEOUT
@@ -88,7 +94,11 @@ test.describe('app launch & onboarding', () => {
     await resetToOnboarding(tauriPage)
     await completeOnboarding(tauriPage)
     await tauriPage.click('button[aria-label="Settings"]')
-    await expect(tauriPage.getByText('API Keys')).toBeVisible()
-    await expect(tauriPage.getByPlaceholder('sk-ant-…')).toBeVisible()
+    await expect(tauriPage.getByText('API Keys')).toBeVisible({
+      timeout: APP_READY_TIMEOUT
+    })
+    await expect(tauriPage.getByPlaceholder('sk-ant-…')).toBeVisible({
+      timeout: APP_READY_TIMEOUT
+    })
   })
 })
