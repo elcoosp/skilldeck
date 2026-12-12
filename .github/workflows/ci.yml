@@ -337,10 +337,13 @@ jobs:
           New-Item -ItemType Directory -Force -Path $logDir | Out-Null
           $proc = Start-Process -FilePath "${{ github.workspace }}\src-tauri\target\release\skilldeck.exe" -RedirectStandardOutput "$logDir\stdout.log" -RedirectStandardError "$logDir\stderr.log" -PassThru
           $ready = $false
-          for ($i = 0; $i -lt 90; $i++) {
+          # WebView2 first-run init on a fresh runner can take minutes
+          # before the CDP port opens (observed 3-6+ min); poll 127.0.0.1
+          # directly (the port binds IPv4 only) with a generous budget.
+          for ($i = 0; $i -lt 900; $i++) {
             if ($proc.HasExited) { break }
             try {
-              Invoke-WebRequest -UseBasicParsing -Uri http://localhost:9222/json -TimeoutSec 2 | Out-Null
+              Invoke-WebRequest -UseBasicParsing -Uri http://127.0.0.1:9222/json -TimeoutSec 2 | Out-Null
               $ready = $true
               break
             } catch {
