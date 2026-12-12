@@ -325,7 +325,7 @@ jobs:
         if: matrix.os == 'windows-latest'
         shell: pwsh
         run: |
-          $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--remote-debugging-port=9222'
+          $env:SKILLDECK_CDP_PORT = '9222'
           $logDir = "${{ github.workspace }}\e2e-app-logs"
           New-Item -ItemType Directory -Force -Path $logDir | Out-Null
           $proc = Start-Process -FilePath "${{ github.workspace }}\src-tauri\target\release\skilldeck.exe" -RedirectStandardOutput "$logDir\stdout.log" -RedirectStandardError "$logDir\stderr.log" -PassThru

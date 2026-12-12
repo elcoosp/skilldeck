@@ -224,11 +224,15 @@ pub fn run() {
 
     #[cfg(debug_assertions)]
     {
-        // Create a Typescript exporter with String behavior for BigInts
+        // Best-effort: specta-typescript 0.0.13 refuses BigInt-style types
+        // present in some commands/events, and the `.bigint(String)` config
+        // from newer specta-typescript versions does not exist here yet.
+        // Never let a bindings-export failure prevent app startup; the
+        // committed bindings.ts keeps the frontend working meanwhile.
         let ts = Typescript::default();
-        builder
-            .export(ts, "../src/lib/bindings.ts")
-            .expect("Failed to export TypeScript bindings");
+        if let Err(e) = builder.export(ts, "../src/lib/bindings.ts") {
+            tracing::warn!("Failed to export TypeScript bindings: {e}");
+        }
     }
 
     // Get the invoke handler (borrows builder, does not consume it)
@@ -268,6 +272,27 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .setup(move |app| {
             builder.mount_events(app);
+
+            // The main window is declared with `create: false` so it can be
+            // built here with env-dependent options. In particular, Wry
+            // always sets WebView2 additional browser arguments explicitly,
+            // which overrides the WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS env
+            // var — so the CDP port for Windows E2E must be injected via
+            // additional_browser_args() when SKILLDECK_CDP_PORT is set.
+            let window_config = app
+                .config()
+                .app
+                .windows
+                .first()
+                .expect("main window config missing")
+                .clone();
+            let mut window_builder =
+                tauri::WebviewWindowBuilder::from_config(app.handle(), &window_config)?;
+            if let Ok(port) = std::env::var("SKILLDECK_CDP_PORT") {
+                window_builder = window_builder
+                    .additional_browser_args(&format!("--remote-debugging-port={port}"));
+            }
+            window_builder.build()?;
 
             let handle = app.handle().clone();
 
