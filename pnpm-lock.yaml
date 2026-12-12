@@ -5,7 +5,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  js-yaml: 4.1.0
+  js-yaml: 4.3.3
 
 importers:
 
@@ -265,8 +265,8 @@ importers:
         specifier: ^21.0.4
         version: 21.0.4
       js-yaml:
-        specifier: 4.1.0
-        version: 4.1.0
+        specifier: 4.3.3
+        version: 4.3.3
       lefthook:
         specifier: ^2.2.2
         version: 2.2.2
@@ -6479,8 +6479,8 @@ packages:
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
-  js-yaml@4.1.0:
-    resolution: {integrity: sha512-wpxZs9NoxZaJESJGIZTyDEaYpl0FKSA+FB9aJiyemKhMwkxQg63h4T1KJgUGHpTqPDNRcmmYLugrRjJlBtWvRA==}
+  js-yaml@4.3.3:
+    resolution: {integrity: sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==}
     hasBin: true
 
   jsesc@3.1.0:
@@ -11245,7 +11245,7 @@ snapshots:
       cm6-theme-basic-light: 0.2.0(@codemirror/language@6.12.4)(@codemirror/state@6.7.4)(@codemirror/view@6.43.11)(@lezer/highlight@1.2.3)
       codemirror: 6.0.2
       downshift: 7.6.2(react@19.3.1)
-      js-yaml: 4.1.0
+      js-yaml: 4.3.3
       lexical: 0.48.0(typescript@7.0.2)
       mdast-util-directive: 3.1.0(supports-color@7.2.0)
       mdast-util-from-markdown: 2.0.3(supports-color@7.2.0)
@@ -13994,7 +13994,7 @@ snapshots:
     dependencies:
       env-paths: 2.2.1
       import-fresh: 3.3.1
-      js-yaml: 4.1.0
+      js-yaml: 4.3.3
       parse-json: 5.2.0
     optionalDependencies:
       typescript: 7.0.2
@@ -14723,7 +14723,7 @@ snapshots:
 
   gray-matter@4.0.3:
     dependencies:
-      js-yaml: 4.1.0
+      js-yaml: 4.3.3
       kind-of: 6.0.3
       section-matter: 1.0.0
       strip-bom-string: 1.0.0
@@ -15175,7 +15175,7 @@ snapshots:
 
   js-tokens@4.0.0: {}
 
-  js-yaml@4.1.0:
+  js-yaml@4.3.3:
     dependencies:
       argparse: 2.0.1
 
@@ -15525,7 +15525,7 @@ snapshots:
   markdownlint-cli2@0.24.0(supports-color@7.2.0):
     dependencies:
       globby: 16.2.4
-      js-yaml: 4.1.0
+      js-yaml: 4.3.3
       jsonc-parser: 3.3.1
       jsonpointer: 5.0.1
       markdown-it: 15.0.3
@@ -16783,7 +16783,7 @@ snapshots:
       '@emotion/react': 11.14.0(@types/react@19.3.0)(react@19.3.1)(supports-color@7.2.0)
       classnames: 2.5.1
       diff: 9.0.0
-      js-yaml: 4.1.0
+      js-yaml: 4.3.3
       memoize-one: 6.0.0
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
