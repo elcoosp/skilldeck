@@ -93,7 +93,17 @@ test.describe('app launch & onboarding', () => {
   test('settings navigation works after onboarding', async ({ tauriPage }) => {
     await resetToOnboarding(tauriPage)
     await completeOnboarding(tauriPage)
-    await tauriPage.click('button[aria-label="Settings"]')
+    // JS click in both modes: a real-mouse click in CDP mode races the
+    // settings overlay backdrop (mouseup lands after navigation opens it).
+    await tauriPage.evaluate(
+      `document.querySelector('button[aria-label="Settings"]')?.click()`
+    )
+    console.log(
+      'after Settings click:',
+      await tauriPage.evaluate(
+        `location.href + '\\n' + document.body.innerText.slice(0, 1500)`
+      )
+    )
     await expect(tauriPage.getByText('API Keys')).toBeVisible({
       timeout: APP_READY_TIMEOUT
     })
