@@ -104,9 +104,17 @@ test.describe('app launch & onboarding', () => {
         `location.href + '\\n' + document.body.innerText.slice(0, 1500)`
       )
     )
-    await expect(tauriPage.getByText('API Keys')).toBeVisible({
-      timeout: APP_READY_TIMEOUT
-    })
+    // 'API Keys' renders twice (sidebar tab + content title); CDP strict
+    // mode needs the tab button by role, socket mode matches first text.
+    if (process.env.E2E_MODE === 'cdp') {
+      await expect(
+        tauriPage.getByRole('button', { name: 'API Keys' })
+      ).toBeVisible({ timeout: APP_READY_TIMEOUT })
+    } else {
+      await expect(tauriPage.getByText('API Keys')).toBeVisible({
+        timeout: APP_READY_TIMEOUT
+      })
+    }
     await expect(tauriPage.getByPlaceholder('sk-ant-…')).toBeVisible({
       timeout: APP_READY_TIMEOUT
     })
