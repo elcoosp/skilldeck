@@ -59,7 +59,9 @@ async function completeOnboarding(
   await page.getByText('Not now').click()
 
   await expect(page.getByText("You're ready to deal!")).toBeVisible()
-  await page.getByText('Start a conversation').click()
+  // getByText would also match the heading/paragraphs containing the same
+  // words behind the wizard overlay (strict-mode violation in CDP mode).
+  await page.getByRole('button', { name: 'Start a conversation' }).click()
 
   await expect(page.getByText('Welcome to SkillDeck')).toBeHidden({
     timeout: APP_READY_TIMEOUT
