@@ -1,6 +1,7 @@
 'use client'
 
-import { Download, Github, Laptop, Monitor, Terminal } from 'lucide-react'
+import { SiGithub } from '@icons-pack/react-simple-icons'
+import { Download, Laptop, Monitor, Terminal } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { PageLayout } from '@/components/shared/PageLayout'
 import { Button } from '@/components/ui/button'
@@ -178,7 +179,7 @@ export default function DownloadPage() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Github className="w-5 h-5 mr-2" />
+                <SiGithub className="w-5 h-5 mr-2" />
                 View All Releases on GitHub
               </a>
             </Button>

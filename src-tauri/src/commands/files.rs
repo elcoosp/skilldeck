@@ -6,7 +6,7 @@
 
 use ignore::WalkBuilder;
 use serde::{Deserialize, Serialize};
-use specta::{Type, specta};
+use specta::Type;
 
 /// Validate that a path falls within allowed workspace roots.
 fn validate_path(path: &str) -> Result<std::path::PathBuf, String> {
@@ -49,7 +49,6 @@ pub struct FolderCounts {
 ///
 /// Hidden files, `node_modules`, and `target` are excluded.
 /// I/O is offloaded to a blocking thread to avoid stalling the async runtime.
-#[specta]
 #[tauri::command]
 pub async fn list_directory_contents(path: String) -> Result<Vec<FileEntry>, String> {
     let validated = validate_path(&path)?;
@@ -120,7 +119,6 @@ pub async fn list_directory_contents(path: String) -> Result<Vec<FileEntry>, Str
 /// and all nested files recursively (deep).
 ///
 /// Hidden files and `node_modules` / `target` are excluded from both counts.
-#[specta]
 #[tauri::command]
 pub async fn count_folder_files(path: String) -> Result<FolderCounts, String> {
     let validated = validate_path(&path)?;
@@ -165,7 +163,6 @@ pub async fn count_folder_files(path: String) -> Result<FolderCounts, String> {
 }
 
 /// Open a folder in the system file explorer.
-#[specta]
 #[tauri::command]
 pub async fn open_folder(path: String) -> Result<(), String> {
     #[cfg(target_os = "windows")]
@@ -204,7 +201,6 @@ pub struct ReadFileResponse {
     pub size: u64,
 }
 
-#[specta]
 #[tauri::command]
 pub async fn read_file(req: ReadFileRequest) -> Result<ReadFileResponse, String> {
     let validated = validate_path(&req.path)?;
@@ -251,7 +247,6 @@ pub struct AssembleFolderResponse {
     pub file_count: usize,
 }
 
-#[specta]
 #[tauri::command]
 pub async fn assemble_folder(req: AssembleFolderRequest) -> Result<AssembleFolderResponse, String> {
     let validated = validate_path(&req.path)?;

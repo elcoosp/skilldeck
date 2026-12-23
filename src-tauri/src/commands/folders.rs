@@ -1,7 +1,7 @@
 use sea_orm::{ActiveModelTrait, EntityTrait, QueryFilter, QueryOrder, Set};
 use sea_query::Expr;
 use serde::Serialize;
-use specta::{Type, specta};
+use specta::Type;
 use std::sync::Arc;
 use tauri::State;
 use uuid::Uuid;
@@ -17,7 +17,6 @@ pub struct FolderData {
     pub created_at: String,
 }
 
-#[specta]
 #[tauri::command]
 pub async fn list_folders(state: State<'_, Arc<AppState>>) -> Result<Vec<FolderData>, String> {
     let db = state
@@ -43,7 +42,6 @@ pub async fn list_folders(state: State<'_, Arc<AppState>>) -> Result<Vec<FolderD
         .collect())
 }
 
-#[specta]
 #[tauri::command]
 pub async fn create_folder(
     state: State<'_, Arc<AppState>>,
@@ -70,7 +68,6 @@ pub async fn create_folder(
     Ok(id.to_string())
 }
 
-#[specta]
 #[tauri::command]
 pub async fn rename_folder(
     state: State<'_, Arc<AppState>>,
@@ -98,7 +95,6 @@ pub async fn rename_folder(
     Ok(())
 }
 
-#[specta]
 #[tauri::command]
 pub async fn delete_folder(state: State<'_, Arc<AppState>>, id: String) -> Result<(), String> {
     let db = state
@@ -130,7 +126,6 @@ pub async fn delete_folder(state: State<'_, Arc<AppState>>, id: String) -> Resul
     Ok(())
 }
 
-#[specta]
 #[tauri::command]
 pub async fn move_conversation_to_folder(
     state: State<'_, Arc<AppState>>,

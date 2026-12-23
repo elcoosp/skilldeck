@@ -9,7 +9,7 @@ use sea_orm::{
     ActiveModelTrait, ActiveValue::Set, EntityTrait, QueryFilter, QueryOrder, TransactionTrait,
 };
 use serde::{Deserialize, Serialize};
-use specta::{Type, specta};
+use specta::Type;
 use tauri::State;
 use uuid::Uuid;
 
@@ -369,7 +369,6 @@ pub struct AddQueuedMessageRequest {
     pub context_items: Option<Vec<ContextItem>>,
 }
 
-#[specta]
 #[tauri::command]
 pub async fn add_queued_message(
     state: State<'_, Arc<AppState>>,
@@ -378,7 +377,6 @@ pub async fn add_queued_message(
     add_queued_message_internal(&state, &req.conversation_id, req.content, req.context_items).await
 }
 
-#[specta]
 #[tauri::command]
 pub async fn list_queued_messages(
     state: State<'_, Arc<AppState>>,
@@ -387,7 +385,6 @@ pub async fn list_queued_messages(
     list_queued_messages_internal(&state, &conversation_id).await
 }
 
-#[specta]
 #[tauri::command]
 pub async fn update_queued_message(
     state: State<'_, Arc<AppState>>,
@@ -397,7 +394,6 @@ pub async fn update_queued_message(
     update_queued_message_internal(&state, &id, content).await
 }
 
-#[specta]
 #[tauri::command]
 pub async fn delete_queued_message(
     state: State<'_, Arc<AppState>>,
@@ -406,7 +402,6 @@ pub async fn delete_queued_message(
     delete_queued_message_internal(&state, &id).await
 }
 
-#[specta]
 #[tauri::command]
 pub async fn reorder_queued_messages(
     state: State<'_, Arc<AppState>>,
@@ -416,7 +411,6 @@ pub async fn reorder_queued_messages(
     reorder_queued_messages_internal(&state, &conversation_id, ordered_ids).await
 }
 
-#[specta]
 #[tauri::command]
 pub async fn merge_queued_messages(
     state: State<'_, Arc<AppState>>,
@@ -425,7 +419,6 @@ pub async fn merge_queued_messages(
     merge_queued_messages_internal(&state, ids).await
 }
 
-#[specta]
 #[tauri::command]
 pub async fn set_auto_send_paused(
     state: State<'_, Arc<AppState>>,
@@ -436,7 +429,6 @@ pub async fn set_auto_send_paused(
     Ok(())
 }
 
-#[specta]
 #[tauri::command]
 pub async fn process_queued_messages(
     state: State<'_, Arc<AppState>>,

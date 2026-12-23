@@ -289,15 +289,15 @@ pub async fn update_feedback(
     let updated: models::feedback::Model = active.update(&state.db).await.map_err(AppError::Db)?;
 
     // If status changed to resolved, notify user if they left email
-    if updated.status == "resolved" && old_status != "resolved" {
-        if let Some(email) = updated.user_email.clone() {
-            // Clone url before moving into task to avoid partial move
-            let url = updated.url.clone();
-            let state_clone = state.clone();
-            tokio::spawn(async move {
-                let _ = notify_resolved(state_clone, email, url.as_deref()).await;
-            });
-        }
+    if updated.status == "resolved" && old_status != "resolved"
+        && let Some(email) = updated.user_email.clone()
+    {
+        // Clone url before moving into task to avoid partial move
+        let url = updated.url.clone();
+        let state_clone = state.clone();
+        tokio::spawn(async move {
+            let _ = notify_resolved(state_clone, email, url.as_deref()).await;
+        });
     }
 
     // Reload comments

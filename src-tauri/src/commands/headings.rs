@@ -1,6 +1,6 @@
 use sea_orm::{ColumnTrait, EntityOrSelect, EntityTrait, QueryFilter, QuerySelect};
 use serde::Serialize;
-use specta::{Type, specta};
+use specta::Type;
 use std::sync::Arc;
 use tauri::State;
 use uuid::Uuid;
@@ -18,7 +18,6 @@ pub struct HeadingItem {
     pub level: i32,
 }
 
-#[specta]
 #[tauri::command]
 pub async fn get_conversation_messages_headings(
     state: State<'_, Arc<AppState>>,

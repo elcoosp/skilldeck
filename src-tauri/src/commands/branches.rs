@@ -5,7 +5,7 @@ use sea_orm::{
     QueryOrder,
 };
 use serde::{Deserialize, Serialize};
-use specta::{Type, specta};
+use specta::Type;
 use std::sync::Arc;
 use tauri::State;
 use uuid::Uuid;
@@ -31,7 +31,6 @@ pub struct CreateBranchRequest {
 }
 
 /// Create a new branch from a parent message.
-#[specta]
 #[tauri::command]
 pub async fn create_branch(
     state: State<'_, Arc<AppState>>,
@@ -66,7 +65,6 @@ pub async fn create_branch(
 }
 
 /// List all branches for a conversation.
-#[specta]
 #[tauri::command]
 pub async fn list_branches(
     state: State<'_, Arc<AppState>>,
@@ -108,7 +106,6 @@ pub async fn list_branches(
 }
 
 /// Get messages for a specific branch.
-#[specta]
 #[tauri::command]
 pub async fn get_branch_messages(
     state: State<'_, Arc<AppState>>,

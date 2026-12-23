@@ -16,7 +16,6 @@ pub enum RunOutput {
 }
 
 #[tauri::command]
-#[specta::specta]
 pub async fn run_code_snippet(
     channel: Channel<RunOutput>,
     language: String,

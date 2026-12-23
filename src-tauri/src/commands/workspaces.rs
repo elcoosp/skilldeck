@@ -4,7 +4,7 @@ use sea_orm::{
     ActiveModelTrait, ActiveValue::Set, ColumnTrait, EntityTrait, QueryFilter, QueryOrder,
 };
 use serde::{Deserialize, Serialize};
-use specta::{Type, specta};
+use specta::Type;
 use std::{collections::HashMap, path::PathBuf, sync::Arc};
 use tauri::State;
 use uuid::Uuid;
@@ -25,7 +25,6 @@ pub struct WorkspaceData {
     pub indexed_file_count: u64,
 }
 
-#[specta]
 #[tauri::command]
 pub async fn update_workspace(
     state: State<'_, Arc<AppState>>,
@@ -55,7 +54,6 @@ pub async fn update_workspace(
 
 /// Detect and open a workspace at the given path.
 /// If the workspace already exists in the DB, it is reopened (updated) instead of inserted.
-#[specta]
 #[tauri::command]
 pub async fn open_workspace(
     state: State<'_, Arc<AppState>>,
@@ -145,7 +143,6 @@ pub async fn open_workspace(
 }
 
 /// Mark a workspace as closed.
-#[specta]
 #[tauri::command]
 pub async fn close_workspace(state: State<'_, Arc<AppState>>, id: String) -> Result<(), String> {
     let db = state
@@ -171,7 +168,6 @@ pub async fn close_workspace(state: State<'_, Arc<AppState>>, id: String) -> Res
 }
 
 /// List all workspaces (both open and closed)
-#[specta]
 #[tauri::command]
 pub async fn list_workspaces(
     state: State<'_, Arc<AppState>>,
@@ -214,7 +210,6 @@ pub struct GitStatus {
 }
 
 /// Check if the given workspace path is a git repository and whether it has uncommitted changes.
-#[specta]
 #[tauri::command]
 #[allow(dead_code)]
 pub async fn check_git_status(workspace_path: String) -> Result<GitStatus, String> {
@@ -242,7 +237,6 @@ pub async fn check_git_status(workspace_path: String) -> Result<GitStatus, Strin
     })
 }
 
-#[specta]
 #[tauri::command]
 #[allow(dead_code)]
 pub async fn git_init(path: String) -> Result<(), String> {
@@ -264,7 +258,6 @@ pub struct WorkspaceFileEntry {
 
 /// List files and folders in a workspace directory up to a specified depth,
 /// respecting .gitignore and other ignore files.
-#[specta]
 #[tauri::command]
 pub async fn list_workspace_files(
     workspace_path: String,
@@ -390,7 +383,6 @@ pub async fn list_workspace_files(
     .await
     .map_err(|e| e.to_string())?
 }
-#[specta]
 #[tauri::command]
 pub async fn list_git_status(workspace_path: String) -> Result<HashMap<String, String>, String> {
     let output = tokio::process::Command::new("git")

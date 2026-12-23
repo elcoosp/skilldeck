@@ -1,5 +1,5 @@
 use crate::state::AppState;
-use specta::{Type, specta};
+use specta::Type;
 use std::sync::Arc;
 use tauri::State;
 
@@ -9,13 +9,11 @@ pub struct ThemeInfo {
     pub display_name: String,
 }
 
-#[specta]
 #[tauri::command]
 pub async fn get_syntax_css(state: State<'_, Arc<AppState>>) -> Result<String, String> {
     Ok(state.theme.generate_css())
 }
 
-#[specta]
 #[tauri::command]
 pub async fn set_built_in_theme(
     state: State<'_, Arc<AppState>>,
@@ -30,7 +28,6 @@ pub async fn set_built_in_theme(
     Ok(state.theme.generate_css())
 }
 
-#[specta]
 #[tauri::command]
 pub async fn set_theme_from_file(
     state: State<'_, Arc<AppState>>,
@@ -43,7 +40,6 @@ pub async fn set_theme_from_file(
     Ok(state.theme.generate_css())
 }
 
-#[specta]
 #[tauri::command]
 pub async fn list_built_in_themes() -> Result<Vec<ThemeInfo>, String> {
     // The built-in themes in syntect are: "base16-ocean.dark", "base16-eighties.dark", etc.

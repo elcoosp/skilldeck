@@ -242,13 +242,8 @@ body
     );
     let config = LintConfig::default();
     let warnings = lint_skill(dir.path(), &config);
-    let name_warning = warnings
-        .iter()
-        .find(|w| w.rule_id == "fm-name-format");
-    assert!(
-        name_warning.is_some(),
-        "Expected fm-name-format warning"
-    );
+    let name_warning = warnings.iter().find(|w| w.rule_id == "fm-name-format");
+    assert!(name_warning.is_some(), "Expected fm-name-format warning");
     assert!(
         name_warning.unwrap().suggested_fix.is_some(),
         "Name format warning must have a suggested_fix"
@@ -292,6 +287,14 @@ Example usage here.
     let warnings = lint_skill(&skill_dir, &config);
     let sec_score = skilldeck_lint::compute_security_score(&warnings);
     let qual_score = skilldeck_lint::compute_quality_score(&warnings);
-    assert!(sec_score >= 5, "Expected high security score, got {}", sec_score);
-    assert!(qual_score >= 3, "Expected good quality score, got {}", qual_score);
+    assert!(
+        sec_score >= 5,
+        "Expected high security score, got {}",
+        sec_score
+    );
+    assert!(
+        qual_score >= 3,
+        "Expected good quality score, got {}",
+        qual_score
+    );
 }

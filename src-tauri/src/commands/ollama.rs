@@ -3,7 +3,7 @@
 
 use serde::Serialize;
 use skilldeck_core::providers::ollama::{OllamaProvider, OllamaStatus};
-use specta::{Type, specta};
+use specta::Type;
 
 #[derive(Debug, Clone, Serialize, Type)]
 pub struct OllamaModelInfo {
@@ -11,7 +11,6 @@ pub struct OllamaModelInfo {
     pub name: String,
 }
 
-#[specta]
 #[tauri::command]
 pub async fn list_ollama_models() -> Result<Vec<OllamaModelInfo>, String> {
     match OllamaProvider::check_ollama_status().await {

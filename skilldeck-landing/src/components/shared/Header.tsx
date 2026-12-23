@@ -1,7 +1,8 @@
 'use client'
 
+import { SiGithub } from '@icons-pack/react-simple-icons'
 import { useLingui } from '@lingui/react/macro'
-import { Download, Github, Layers, Menu, X } from 'lucide-react'
+import { Download, Layers, Menu, X } from 'lucide-react'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import {
@@ -59,7 +60,7 @@ export function Header() {
               className="p-2 text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-white/5"
               aria-label={t`View on GitHub`}
             >
-              <Github className="w-5 h-5" />
+              <SiGithub className="w-5 h-5" />
             </a>
             <Button
               size="sm"
@@ -127,7 +128,7 @@ export function Header() {
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-2 px-4 py-2.5 text-sm text-muted-foreground hover:text-foreground transition-colors rounded-lg border border-border"
                   >
-                    <Github className="w-4 h-4" />
+                    <SiGithub className="w-4 h-4" />
                     {t`View on GitHub`}
                   </a>
                 </div>

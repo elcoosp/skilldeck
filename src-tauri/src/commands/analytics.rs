@@ -3,7 +3,7 @@
 
 use sea_orm::{ColumnTrait, EntityTrait, PaginatorTrait, QueryFilter, QueryOrder, QuerySelect};
 use serde::Serialize;
-use specta::{Type, specta};
+use specta::Type;
 use std::sync::Arc;
 use tauri::State;
 
@@ -43,7 +43,6 @@ pub struct TokenTotals {
     total_tokens: i64,
 }
 
-#[specta]
 #[tauri::command]
 pub async fn get_analytics(state: State<'_, Arc<AppState>>) -> Result<AnalyticsData, String> {
     let db = state

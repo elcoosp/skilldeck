@@ -239,11 +239,6 @@ pub fn run() {
     let invoke_handler = builder.invoke_handler();
     // Start building the Tauri app
     let mut tauri_builder = tauri::Builder::default();
-    // Conditionally add the playwright plugin for E2E testing
-    #[cfg(feature = "e2e-testing")]
-    {
-        tauri_builder = tauri_builder.plugin(tauri_plugin_playwright::init());
-    }
     // Add single-instance plugin first (desktop only)
     #[cfg(desktop)]
     {
@@ -271,7 +266,7 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
         .setup(move |app| {
-            builder.mount_events(app);
+            let _ = builder.mount_events(app);
 
             // The main window is declared with `create: false` so it can be
             // built here with env-dependent options. In particular, Wry

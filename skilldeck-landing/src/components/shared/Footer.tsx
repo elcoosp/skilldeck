@@ -1,7 +1,8 @@
 'use client'
 
+import { SiGithub } from '@icons-pack/react-simple-icons'
 import { useLingui } from '@lingui/react/macro'
-import { Github, Layers } from 'lucide-react'
+import { Layers } from 'lucide-react'
 
 function SkillDeckLogo() {
   return (
@@ -67,7 +68,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
               >
-                <Github className="w-4 h-4" />
+                <SiGithub className="w-4 h-4" />
                 {t`Star us on GitHub`}
               </a>
             </div>

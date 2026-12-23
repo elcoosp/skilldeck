@@ -12,7 +12,7 @@ use sea_orm::{
 };
 use serde::{Deserialize, Serialize};
 use skilldeck_lint::LintWarning;
-use specta::{Type, specta};
+use specta::Type;
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -37,7 +37,6 @@ pub struct SkillInfo {
     pub quality_score: u8,
 }
 
-#[specta]
 #[tauri::command]
 pub async fn list_skills(state: State<'_, Arc<AppState>>) -> Result<Vec<SkillInfo>, String> {
     let skills = state.registry.skill_registry.skills().await;
@@ -56,7 +55,6 @@ pub async fn list_skills(state: State<'_, Arc<AppState>>) -> Result<Vec<SkillInf
         .collect())
 }
 
-#[specta]
 #[tauri::command]
 pub async fn toggle_skill(
     state: State<'_, Arc<AppState>>,
@@ -74,7 +72,6 @@ pub async fn toggle_skill(
 // ── Lint commands ─────────────────────────────────────────────────────────────
 
 /// Lint a single skill directory, merging workspace config if present.
-#[specta]
 #[tauri::command]
 pub async fn lint_skill(
     state: State<'_, Arc<AppState>>,
@@ -99,7 +96,6 @@ pub async fn lint_skill(
 }
 
 /// Lint all known local skill source directories.
-#[specta]
 #[tauri::command]
 pub async fn lint_all_local_sources(
     state: State<'_, Arc<AppState>>,
@@ -150,7 +146,6 @@ pub async fn lint_all_local_sources(
 }
 
 /// Get all available lint rule IDs.
-#[specta]
 #[tauri::command]
 pub async fn get_lint_rules() -> Result<Vec<String>, String> {
     Ok(skilldeck_lint::rules::all_rules()
@@ -178,7 +173,6 @@ fn validate_skill_name(name: &str) -> Result<(), String> {
 }
 
 /// Install a skill into the personal or workspace location.
-#[specta]
 #[tauri::command]
 pub async fn install_skill(
     skill_name: String,
@@ -204,7 +198,6 @@ pub async fn install_skill(
 }
 
 /// Uninstall a locally installed skill.
-#[specta]
 #[tauri::command]
 pub async fn uninstall_skill(skill_name: String, target: InstallTarget) -> Result<(), String> {
     validate_skill_name(&skill_name)?;
@@ -217,7 +210,6 @@ pub async fn uninstall_skill(skill_name: String, target: InstallTarget) -> Resul
 
 // ── Conflict resolution helpers ───────────────────────────────────────────────
 
-#[specta]
 #[tauri::command]
 pub async fn get_installed_skill_content(
     skill_name: String,
@@ -231,7 +223,6 @@ pub async fn get_installed_skill_content(
     }
 }
 
-#[specta]
 #[tauri::command]
 pub async fn get_installed_skill_path(
     skill_name: String,
@@ -256,7 +247,6 @@ pub struct DiffResult {
 }
 
 /// Compute a unified diff between the locally installed skill and a registry version.
-#[specta]
 #[tauri::command]
 pub async fn diff_skill_versions(
     local_path: PathBuf,
@@ -317,7 +307,6 @@ pub enum ConfigScope {
 }
 
 /// Disable a lint rule by adding it to the TOML config file.
-#[specta]
 #[tauri::command]
 pub async fn disable_lint_rule(
     state: State<'_, Arc<AppState>>,
@@ -380,7 +369,6 @@ pub struct SkillSourceInfo {
     pub label: Option<String>,
 }
 
-#[specta]
 #[tauri::command]
 pub async fn list_skill_sources(
     state: State<'_, Arc<AppState>>,
@@ -409,7 +397,6 @@ pub async fn list_skill_sources(
         .collect())
 }
 
-#[specta]
 #[tauri::command]
 pub async fn add_skill_source(
     state: State<'_, Arc<AppState>>,
@@ -439,7 +426,6 @@ pub async fn add_skill_source(
     Ok(id.to_string())
 }
 
-#[specta]
 #[tauri::command]
 pub async fn remove_skill_source(
     state: State<'_, Arc<AppState>>,
@@ -547,14 +533,12 @@ pub async fn sync_registry_skills_background(state: &AppState) -> Result<usize, 
 }
 
 /// Synchronize skills from the platform registry (Tauri command).
-#[specta]
 #[tauri::command]
 pub async fn sync_registry_skills(state: State<'_, Arc<AppState>>) -> Result<usize, String> {
     sync_registry_skills_background(&state).await
 }
 
 /// Fetch registry skills from the local cache.
-#[specta]
 #[tauri::command]
 pub async fn fetch_registry_skills(
     state: State<'_, Arc<AppState>>,
@@ -587,7 +571,6 @@ pub async fn fetch_registry_skills(
 }
 
 /// Install a skill from the registry by ID.
-#[specta]
 #[tauri::command]
 pub async fn install_registry_skill(
     state: State<'_, Arc<AppState>>,

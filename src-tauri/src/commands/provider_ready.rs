@@ -4,7 +4,7 @@ use crate::state::AppState;
 use sea_orm::EntityTrait;
 use serde::Serialize;
 use skilldeck_core::traits::model_provider::ProviderReadyStatus as CoreProviderReadyStatus;
-use specta::{Type, specta};
+use specta::Type;
 use std::sync::Arc;
 use tauri::State;
 use uuid::Uuid;
@@ -22,7 +22,6 @@ pub enum ProviderReadyStatus {
     NotReady { reason: String, fix_action: String },
 }
 
-#[specta]
 #[tauri::command]
 pub async fn check_provider_ready(
     profile_id: String,

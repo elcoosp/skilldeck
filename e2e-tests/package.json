@@ -7,8 +7,8 @@
     "test": "playwright test"
   },
   "devDependencies": {
-    "@playwright/test": "^1.64.1",
+    "@playwright/test": "^1.66.1",
     "@srsholmes/tauri-playwright": "^0.4.1",
-    "@types/node": "^26.6.6"
+    "@types/node": "^26.6.12"
   }
 }

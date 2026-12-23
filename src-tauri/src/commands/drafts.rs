@@ -1,5 +1,4 @@
 use sea_orm::{ActiveModelTrait, ActiveValue::Set, EntityTrait};
-use specta::specta;
 use std::sync::Arc;
 use tauri::State;
 use uuid::Uuid;
@@ -8,7 +7,6 @@ use crate::state::AppState;
 use skilldeck_models::context_item::ContextItems;
 use skilldeck_models::conversation_drafts::{self, Entity as Drafts};
 
-#[specta]
 #[tauri::command]
 pub async fn get_conversation_draft(
     state: State<'_, Arc<AppState>>,
@@ -44,7 +42,6 @@ pub async fn get_conversation_draft(
     }
 }
 
-#[specta]
 #[tauri::command]
 pub async fn upsert_conversation_draft(
     state: State<'_, Arc<AppState>>,

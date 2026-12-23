@@ -9,7 +9,7 @@ use sea_orm::{
     QuerySelect,
 };
 use serde::Serialize;
-use specta::{Type, specta};
+use specta::Type;
 use std::sync::Arc;
 use tauri::State;
 use uuid::Uuid;
@@ -37,7 +37,6 @@ pub struct ConversationSummary {
 }
 
 /// Create a new conversation for the given profile.
-#[specta]
 #[tauri::command]
 pub async fn create_conversation(
     state: State<'_, Arc<AppState>>,
@@ -72,7 +71,6 @@ pub async fn create_conversation(
 }
 
 /// Return conversations for a profile (or all profiles if profile_id is null), most-recently-updated first.
-#[specta]
 #[tauri::command]
 pub async fn list_conversations(
     state: State<'_, Arc<AppState>>,
@@ -128,7 +126,6 @@ pub async fn list_conversations(
 }
 
 /// Soft-delete a conversation.
-#[specta]
 #[tauri::command]
 pub async fn delete_conversation(state: State<'_, Arc<AppState>>, id: Uuid) -> Result<(), String> {
     let db = state
@@ -153,7 +150,6 @@ pub async fn delete_conversation(state: State<'_, Arc<AppState>>, id: Uuid) -> R
 }
 
 /// Rename a conversation.
-#[specta]
 #[tauri::command]
 pub async fn rename_conversation(
     state: State<'_, Arc<AppState>>,
@@ -182,7 +178,6 @@ pub async fn rename_conversation(
 }
 
 /// Pin a conversation.
-#[specta]
 #[tauri::command]
 pub async fn pin_conversation(state: State<'_, Arc<AppState>>, id: Uuid) -> Result<(), String> {
     let db = state
@@ -207,7 +202,6 @@ pub async fn pin_conversation(state: State<'_, Arc<AppState>>, id: Uuid) -> Resu
 }
 
 /// Unpin a conversation.
-#[specta]
 #[tauri::command]
 pub async fn unpin_conversation(state: State<'_, Arc<AppState>>, id: Uuid) -> Result<(), String> {
     let db = state
@@ -232,7 +226,6 @@ pub async fn unpin_conversation(state: State<'_, Arc<AppState>>, id: Uuid) -> Re
 }
 
 /// Update the workspace assignment of a conversation.
-#[specta]
 #[tauri::command]
 pub async fn update_conversation_workspace(
     state: State<'_, Arc<AppState>>,
@@ -262,7 +255,6 @@ pub async fn update_conversation_workspace(
 
 // ── Hydrate shared conversation ─────────────────────────────────────────────
 
-#[specta]
 #[tauri::command]
 pub async fn hydrate_shared_conversation(
     state: State<'_, Arc<AppState>>,

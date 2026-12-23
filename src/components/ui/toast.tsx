@@ -17,12 +17,7 @@ import { Toaster as SonnerToaster, toast as sonnerToast } from 'sonner'
 /* ------------------------------------------------------------------ */
 
 type ToastType =
-  | 'default'
-  | 'success'
-  | 'error'
-  | 'info'
-  | 'warning'
-  | 'loading'
+  'default' | 'success' | 'error' | 'info' | 'warning' | 'loading'
 
 interface ToastAction {
   label: string

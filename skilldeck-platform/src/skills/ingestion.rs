@@ -288,8 +288,8 @@ static ADAPTERS: Lazy<HashMap<String, Box<dyn RegistryAdapter>>> = Lazy::new(|| 
     m
 });
 
-fn get_adapter(source_type: &str) -> Option<&'static Box<dyn RegistryAdapter>> {
-    ADAPTERS.get(source_type)
+fn get_adapter(source_type: &str) -> Option<&'static dyn RegistryAdapter> {
+    ADAPTERS.get(source_type).map(|v| &**v)
 }
 
 // -----------------------------------------------------------------------------

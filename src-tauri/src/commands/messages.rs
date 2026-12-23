@@ -8,7 +8,7 @@ use sea_orm::{
 use sea_query::Expr;
 use serde::{Deserialize, Serialize};
 use skilldeck_core::CoreError;
-use specta::{Type, specta};
+use specta::Type;
 use std::sync::Arc;
 use tauri::{Emitter, State};
 use uuid::Uuid;
@@ -90,7 +90,6 @@ pub struct ConversationBootstrapData {
     pub headings: Vec<HeadingItem>,
 }
 
-#[specta]
 #[tauri::command]
 pub async fn cancel_agent(
     state: State<'_, Arc<AppState>>,
@@ -100,7 +99,6 @@ pub async fn cancel_agent(
     Ok(())
 }
 
-#[specta]
 #[tauri::command]
 pub async fn list_messages(
     state: State<'_, Arc<AppState>>,
@@ -188,7 +186,6 @@ pub async fn list_messages(
 }
 
 /// Mark a single message as seen.
-#[specta]
 #[tauri::command]
 pub async fn mark_message_seen(
     state: State<'_, Arc<AppState>>,
@@ -212,7 +209,6 @@ pub async fn mark_message_seen(
 }
 
 /// Search messages within a conversation using FTS5.
-#[specta]
 #[tauri::command]
 pub async fn search_messages(
     state: State<'_, Arc<AppState>>,
@@ -258,7 +254,6 @@ pub async fn search_messages(
 }
 
 /// Search all messages across conversations using FTS5.
-#[specta]
 #[tauri::command]
 #[allow(dead_code)]
 pub async fn search_all_messages(
@@ -313,7 +308,6 @@ pub async fn search_all_messages(
     Ok(results)
 }
 
-#[specta]
 #[tauri::command]
 pub async fn send_message(
     state: State<'_, Arc<AppState>>,
@@ -354,7 +348,6 @@ pub async fn send_message(
     .map(|_| ())
 }
 
-#[specta]
 #[tauri::command]
 pub async fn resolve_tool_approval(
     state: State<'_, Arc<AppState>>,
@@ -376,7 +369,6 @@ pub async fn resolve_tool_approval(
         .map_err(|e| e.to_string())
 }
 
-#[specta]
 #[tauri::command]
 #[allow(dead_code)]
 pub async fn mark_messages_seen(
@@ -410,7 +402,6 @@ pub struct SendMessageRequest {
 }
 
 /// Get conversation bootstrap data (messages, branches, draft, queued, headings).
-#[specta]
 #[tauri::command]
 pub async fn get_conversation_bootstrap(
     state: State<'_, Arc<AppState>>,
@@ -1690,7 +1681,6 @@ fn run_agent_loop(
         }
     });
 }
-#[specta]
 #[tauri::command]
 pub async fn compact_conversation(
     state: State<'_, Arc<AppState>>,

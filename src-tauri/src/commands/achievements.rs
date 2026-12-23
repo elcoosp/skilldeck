@@ -1,6 +1,6 @@
 use sea_orm::{ActiveModelTrait, ActiveValue::Set, EntityTrait};
 use serde::Serialize;
-use specta::{Type, specta};
+use specta::Type;
 use std::sync::Arc;
 use tauri::State;
 
@@ -13,7 +13,6 @@ pub struct AchievementData {
     pub unlocked_at: String,
 }
 
-#[specta]
 #[tauri::command]
 pub async fn unlock_achievement(state: State<'_, Arc<AppState>>, id: String) -> Result<(), String> {
     let db = state
@@ -41,7 +40,6 @@ pub async fn unlock_achievement(state: State<'_, Arc<AppState>>, id: String) -> 
     Ok(())
 }
 
-#[specta]
 #[tauri::command]
 pub async fn list_achievements(
     state: State<'_, Arc<AppState>>,

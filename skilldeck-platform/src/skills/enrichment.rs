@@ -41,7 +41,7 @@ pub async fn enrich_skill(
 
     // Compute security score from existing lint warnings.
     let security_score = compute_security_score_from_warnings(&skill.lint_warnings);
-    let quality_score = enrichment.quality_score.min(5).max(1) as i32;
+    let quality_score = enrichment.quality_score.clamp(1, 5) as i32;
 
     let tags_json = serde_json::to_value(&enrichment.tags)?;
     let now = chrono::Utc::now().fixed_offset();

@@ -1,8 +1,5 @@
 //! Tauri command to get the user's home directory.
 
-use specta::specta;
-
-#[specta]
 #[tauri::command]
 pub async fn get_home_dir() -> Result<String, String> {
     dirs_next::home_dir()

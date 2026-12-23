@@ -169,16 +169,15 @@ async fn run_nudge_cycle(state: &Arc<AppState>) {
         // Send email nudge if opted in.
         let channels: Vec<String> =
             serde_json::from_value(prefs.notification_channels.clone()).unwrap_or_default();
-        if channels.contains(&"email".to_string()) {
-            if let Some(email) = &prefs.email {
-                if prefs.email_verified {
-                    let cta = template.cta_label.as_deref();
-                    let _ = state
-                        .email
-                        .send_nudge(email, &template.body_html, cta.map(|_| ""))
-                        .await;
-                }
-            }
+        if channels.contains(&"email".to_string())
+            && let Some(email) = &prefs.email
+            && prefs.email_verified
+        {
+            let cta = template.cta_label.as_deref();
+            let _ = state
+                .email
+                .send_nudge(email, &template.body_html, cta.map(|_| ""))
+                .await;
         }
 
         nudges_created += 1;

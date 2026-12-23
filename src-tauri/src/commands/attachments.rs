@@ -1,6 +1,6 @@
 // src-tauri/src/commands/attachments.rs
 use serde_json::json;
-use specta::{Type, specta};
+use specta::Type;
 use std::sync::Arc;
 use tauri::{Emitter, State};
 
@@ -13,7 +13,6 @@ pub struct AttachFilesPayload {
     pub paths: Vec<String>,
 }
 
-#[specta]
 #[tauri::command]
 pub async fn attach_files_to_conversation(
     state: State<'_, Arc<AppState>>,

@@ -5,7 +5,7 @@ use sea_orm::{
     QueryOrder,
 };
 use serde::{Deserialize, Serialize};
-use specta::{Type, specta};
+use specta::Type;
 use std::sync::Arc;
 use tauri::State;
 use uuid::Uuid;
@@ -39,7 +39,6 @@ impl From<profiles::Model> for ProfileData {
 }
 
 /// List all profiles ordered by default-first, then alphabetically.
-#[specta]
 #[tauri::command]
 pub async fn list_profiles(
     state: State<'_, Arc<AppState>>,
@@ -66,7 +65,6 @@ pub async fn list_profiles(
 }
 
 /// Create a new profile, optionally with a system prompt.
-#[specta]
 #[tauri::command]
 pub async fn create_profile(
     state: State<'_, Arc<AppState>>,
@@ -102,7 +100,6 @@ pub async fn create_profile(
 }
 
 /// Partial update — only provided fields are mutated.
-#[specta]
 #[tauri::command]
 pub async fn update_profile(
     state: State<'_, Arc<AppState>>,
@@ -146,7 +143,6 @@ pub async fn update_profile(
 }
 
 /// Set a profile as the default, clearing the flag on all others.
-#[specta]
 #[tauri::command]
 pub async fn set_default_profile(
     state: State<'_, Arc<AppState>>,
@@ -191,7 +187,6 @@ pub async fn set_default_profile(
 }
 
 /// Soft delete a profile. Refuses to delete the last remaining active profile.
-#[specta]
 #[tauri::command]
 pub async fn delete_profile(state: State<'_, Arc<AppState>>, id: String) -> Result<(), String> {
     let db = state
@@ -245,7 +240,6 @@ pub async fn delete_profile(state: State<'_, Arc<AppState>>, id: String) -> Resu
 }
 
 /// Restore a soft-deleted profile. Ensures the profile is not marked as default.
-#[specta]
 #[tauri::command]
 pub async fn restore_profile(state: State<'_, Arc<AppState>>, id: String) -> Result<(), String> {
     let db = state

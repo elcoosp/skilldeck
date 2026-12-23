@@ -30,10 +30,7 @@ impl LintRule for ContentExamples {
                 severity: Severity::Info,
                 message: "Skill has no examples or usage section".to_string(),
                 location: Some(crate::LintLocation {
-                    file: skill_path
-                        .join("SKILL.md")
-                        .to_string_lossy()
-                        .into_owned(),
+                    file: skill_path.join("SKILL.md").to_string_lossy().into_owned(),
                     line: None,
                     column: None,
                 }),
@@ -74,10 +71,7 @@ impl LintRule for ContentSteps {
                 message: "Skill content lacks numbered steps or a structured instructions section"
                     .to_string(),
                 location: Some(crate::LintLocation {
-                    file: skill_path
-                        .join("SKILL.md")
-                        .to_string_lossy()
-                        .into_owned(),
+                    file: skill_path.join("SKILL.md").to_string_lossy().into_owned(),
                     line: None,
                     column: None,
                 }),
@@ -115,10 +109,7 @@ impl LintRule for ContentClarity {
                     word_count
                 ),
                 location: Some(crate::LintLocation {
-                    file: skill_path
-                        .join("SKILL.md")
-                        .to_string_lossy()
-                        .into_owned(),
+                    file: skill_path.join("SKILL.md").to_string_lossy().into_owned(),
                     line: None,
                     column: None,
                 }),
@@ -158,10 +149,7 @@ impl LintRule for ProgressiveDisclosure {
                 severity: Severity::Info,
                 message: "Long skill content has no section headings (##)".to_string(),
                 location: Some(crate::LintLocation {
-                    file: skill_path
-                        .join("SKILL.md")
-                        .to_string_lossy()
-                        .into_owned(),
+                    file: skill_path.join("SKILL.md").to_string_lossy().into_owned(),
                     line: None,
                     column: None,
                 }),
@@ -190,8 +178,9 @@ impl LintRule for Dependencies {
         };
 
         // Check if the skill mentions pip install / npm install but has no deps section.
-        let mentions_install =
-            content.contains("pip install") || content.contains("npm install") || content.contains("cargo add");
+        let mentions_install = content.contains("pip install")
+            || content.contains("npm install")
+            || content.contains("cargo add");
         let has_deps_section = content.contains("## Dependencies")
             || content.contains("## Requirements")
             || content.contains("## Prerequisites");

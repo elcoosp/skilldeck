@@ -7,7 +7,6 @@ use crate::platform_client::{
     SyncStatusResponse, UpdatePreferencesRequest,
 };
 use crate::state::AppState;
-use specta::specta;
 use std::sync::Arc;
 use tauri::Manager; // <-- add for .path()
 use tauri::State;
@@ -16,7 +15,6 @@ use uuid::Uuid;
 
 // ── Registration ─────────────────────────────────────────────────────────────
 
-#[specta]
 #[tauri::command]
 pub async fn ensure_platform_registration(state: State<'_, Arc<AppState>>) -> Result<(), String> {
     let client_id = {
@@ -105,7 +103,6 @@ pub async fn ensure_platform_registration(state: State<'_, Arc<AppState>>) -> Re
 
 // ── Preferences ─────────────────────────────────────────────────────────────
 
-#[specta]
 #[tauri::command]
 pub async fn get_platform_preferences(
     state: State<'_, Arc<AppState>>,
@@ -139,7 +136,6 @@ pub async fn get_platform_preferences(
     })
 }
 
-#[specta]
 #[tauri::command]
 pub async fn update_platform_preferences(
     state: State<'_, Arc<AppState>>,
@@ -198,7 +194,6 @@ pub async fn update_platform_preferences(
     get_platform_preferences(state).await
 }
 
-#[specta]
 #[tauri::command]
 pub async fn resend_verification_email(state: State<'_, Arc<AppState>>) -> Result<(), String> {
     let client = state.platform_client.read().await;
@@ -208,7 +203,6 @@ pub async fn resend_verification_email(state: State<'_, Arc<AppState>>) -> Resul
         .map_err(|e| e.to_string())
 }
 
-#[specta]
 #[tauri::command]
 pub async fn export_gdpr_data(
     state: State<'_, Arc<AppState>>,
@@ -220,7 +214,6 @@ pub async fn export_gdpr_data(
         .map_err(|e| e.to_string())
 }
 
-#[specta]
 #[tauri::command]
 pub async fn delete_platform_account(state: State<'_, Arc<AppState>>) -> Result<(), String> {
     let client = state.platform_client.read().await;
@@ -229,7 +222,6 @@ pub async fn delete_platform_account(state: State<'_, Arc<AppState>>) -> Result<
 
 // ── Referrals ────────────────────────────────────────────────────────────────
 
-#[specta]
 #[tauri::command]
 pub async fn create_referral_code(state: State<'_, Arc<AppState>>) -> Result<ReferralCode, String> {
     let client = state.platform_client.read().await;
@@ -239,7 +231,6 @@ pub async fn create_referral_code(state: State<'_, Arc<AppState>>) -> Result<Ref
         .map_err(|e| e.to_string())
 }
 
-#[specta]
 #[tauri::command]
 pub async fn get_referral_stats(state: State<'_, Arc<AppState>>) -> Result<ReferralStats, String> {
     let client = state.platform_client.read().await;
@@ -251,7 +242,6 @@ pub async fn get_referral_stats(state: State<'_, Arc<AppState>>) -> Result<Refer
 
 // ── Nudges ───────────────────────────────────────────────────────────────────
 
-#[specta]
 #[tauri::command]
 pub async fn get_pending_nudges(
     state: State<'_, Arc<AppState>>,
@@ -265,7 +255,6 @@ pub async fn get_pending_nudges(
 
 // ── Activity events ──────────────────────────────────────────────────────────
 
-#[specta]
 #[tauri::command]
 pub async fn send_activity_event(
     state: State<'_, Arc<AppState>>,
@@ -280,7 +269,6 @@ pub async fn send_activity_event(
 
 // ── Shared conversation commands ────────────────────────────────────────────
 
-#[specta]
 #[tauri::command]
 pub async fn get_shared_conversation(
     state: State<'_, Arc<AppState>>,
@@ -293,7 +281,6 @@ pub async fn get_shared_conversation(
         .map_err(|e| e.to_string())
 }
 
-#[specta]
 #[tauri::command]
 pub async fn check_sync_status(
     state: State<'_, Arc<AppState>>,
@@ -306,7 +293,6 @@ pub async fn check_sync_status(
         .map_err(|e| e.to_string())
 }
 
-#[specta]
 #[tauri::command]
 pub async fn share_conversation(
     state: State<'_, Arc<AppState>>,
@@ -319,7 +305,6 @@ pub async fn share_conversation(
         .map_err(|e| e.to_string())
 }
 
-#[specta]
 #[tauri::command]
 pub async fn sync_conversation_to_platform(
     state: State<'_, Arc<AppState>>,

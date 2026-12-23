@@ -37,9 +37,6 @@ minimumReleaseAgeExclude:
   - "@hookform/resolvers@7.0.3"
   - astro@7.4.6
 
-overrides:
-  js-yaml: 4.1.0
-
 packages:
   - "."
   - "./e2e-tests"

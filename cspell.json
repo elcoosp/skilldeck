@@ -121,7 +121,14 @@
     "wordmark",
     "mktemp",
     "recovoice",
-    "runneradmin"
+    "runneradmin",
+    "sched",
+    "categorise",
+    "uncategorised",
+    "Clawhub",
+    "clawhub",
+    "monokai",
+    "Monokai"
   ],
   "ignorePaths": [
     "Cargo.toml",
@@ -138,6 +145,7 @@
     "target/**",
     "src-tauri/target/**",
     "skilldeck-user-docs/.vale/**",
-    "skilldeck-user-docs/astro.config.mjs"
+    "skilldeck-user-docs/astro.config.mjs",
+    "skilldeck-landing/src/locales/en/messages.js"
   ]
 }

@@ -3,7 +3,7 @@ use sea_orm::{
 };
 use serde::Serialize;
 use skilldeck_models::pinned_artifacts::{self, Entity as PinnedArtifacts};
-use specta::{Type, specta};
+use specta::Type;
 use std::path::PathBuf;
 use std::sync::Arc;
 use tauri::State;
@@ -52,7 +52,6 @@ impl ArtifactData {
     }
 }
 
-#[specta]
 #[tauri::command]
 pub async fn list_artifact_versions(
     state: State<'_, Arc<AppState>>,
@@ -90,7 +89,6 @@ pub async fn list_artifact_versions(
     Ok(result)
 }
 
-#[specta]
 #[tauri::command]
 pub async fn pin_artifact(
     state: State<'_, Arc<AppState>>,
@@ -149,7 +147,6 @@ pub async fn pin_artifact(
     Ok(())
 }
 
-#[specta]
 #[tauri::command]
 pub async fn unpin_artifact(
     state: State<'_, Arc<AppState>>,
@@ -194,7 +191,6 @@ pub async fn unpin_artifact(
     Ok(())
 }
 
-#[specta]
 #[tauri::command]
 pub async fn list_pinned_artifacts(
     state: State<'_, Arc<AppState>>,
@@ -236,7 +232,6 @@ pub async fn list_pinned_artifacts(
     Ok(result)
 }
 
-#[specta]
 #[tauri::command]
 pub async fn list_artifacts(
     state: State<'_, Arc<AppState>>,
@@ -278,7 +273,6 @@ pub async fn list_artifacts(
     Ok(result)
 }
 
-#[specta]
 #[tauri::command]
 pub async fn copy_artifact_to_branch(
     state: State<'_, Arc<AppState>>,
@@ -343,7 +337,6 @@ pub async fn copy_artifact_to_branch(
     Ok(draft_id.to_string())
 }
 
-#[specta]
 #[tauri::command]
 pub async fn get_artifact_content(
     state: State<'_, Arc<AppState>>,
@@ -374,7 +367,6 @@ pub async fn get_artifact_content(
 }
 
 // NEW COMMAND
-#[specta]
 #[tauri::command]
 pub async fn write_artifact_to_file(
     state: State<'_, Arc<AppState>>,

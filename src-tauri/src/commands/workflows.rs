@@ -6,7 +6,7 @@ use sea_orm::{
 };
 use serde::{Deserialize, Serialize};
 use skilldeck_core::workflow::{WorkflowDefinition, WorkflowExecutor};
-use specta::{Type, specta};
+use specta::Type;
 use std::sync::Arc;
 use tauri::{Emitter, State};
 use uuid::Uuid;
@@ -32,7 +32,6 @@ pub struct WorkflowDefinitionResponse {
 }
 
 /// Save a new workflow definition.
-#[specta]
 #[tauri::command]
 pub async fn save_workflow_definition(
     state: State<'_, Arc<AppState>>,
@@ -68,7 +67,6 @@ pub async fn save_workflow_definition(
 }
 
 /// List all workflow definitions.
-#[specta]
 #[tauri::command]
 pub async fn list_workflow_definitions(
     state: State<'_, Arc<AppState>>,
@@ -99,7 +97,6 @@ pub async fn list_workflow_definitions(
 }
 
 /// Get a single workflow definition by ID.
-#[specta]
 #[tauri::command]
 pub async fn get_workflow_definition(
     state: State<'_, Arc<AppState>>,
@@ -129,7 +126,6 @@ pub async fn get_workflow_definition(
 }
 
 /// Delete a workflow definition.
-#[specta]
 #[tauri::command]
 pub async fn delete_workflow_definition(
     state: State<'_, Arc<AppState>>,
@@ -152,7 +148,6 @@ pub async fn delete_workflow_definition(
 }
 
 /// Run a workflow definition and emit events.
-#[specta]
 #[tauri::command]
 pub async fn run_workflow_definition(
     state: State<'_, Arc<AppState>>,
@@ -269,7 +264,6 @@ pub async fn run_workflow_definition(
 }
 
 /// Update an existing workflow definition.
-#[specta]
 #[tauri::command]
 pub async fn update_workflow_definition(
     state: State<'_, Arc<AppState>>,

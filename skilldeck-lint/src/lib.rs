@@ -17,7 +17,7 @@ pub mod config;
 pub mod rules;
 pub mod warning;
 
-pub use config::{LintConfig, default_config_toml};
+pub use config::{default_config_toml, LintConfig};
 pub use rules::{LintRule, RuleId};
 pub use warning::{LintLocation, LintWarning, Severity};
 
@@ -51,9 +51,7 @@ pub fn lint_skill(skill_path: &Path, config: &LintConfig) -> Vec<LintWarning> {
 pub fn compute_security_score(warnings: &[LintWarning]) -> u8 {
     let security_errors = warnings
         .iter()
-        .filter(|w| {
-            w.rule_id.starts_with("sec-") && w.severity == Severity::Error
-        })
+        .filter(|w| w.rule_id.starts_with("sec-") && w.severity == Severity::Error)
         .count();
 
     match security_errors {

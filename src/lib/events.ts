@@ -27,9 +27,7 @@ export interface ToolCallInfo {
 // ============================================================================
 
 export type McpEventType =
-  | 'server_connected'
-  | 'server_disconnected'
-  | 'tool_discovered'
+  'server_connected' | 'server_disconnected' | 'tool_discovered'
 
 export interface McpEvent {
   type: McpEventType
@@ -48,11 +46,7 @@ export interface McpToolInfo {
 // ============================================================================
 
 export type WorkflowEventType =
-  | 'started'
-  | 'step_started'
-  | 'step_completed'
-  | 'completed'
-  | 'failed'
+  'started' | 'step_started' | 'step_completed' | 'completed' | 'failed'
 
 export interface WorkflowEvent {
   type: WorkflowEventType

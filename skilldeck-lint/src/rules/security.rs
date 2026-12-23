@@ -34,7 +34,10 @@ impl LintRule for DangerousTools {
             (":(){:|:&};:", "Fork bomb pattern detected"),
             ("mkfs", "Filesystem format command detected"),
             ("dd if=/dev/zero", "Disk overwrite command detected"),
-            ("chmod 777 /", "Recursive world-writable permission change on root"),
+            (
+                "chmod 777 /",
+                "Recursive world-writable permission change on root",
+            ),
             ("> /etc/passwd", "Overwrite of system credentials file"),
             ("curl | sh", "Piping remote script to shell detected"),
             ("wget -O- | sh", "Piping remote script to shell detected"),
@@ -177,12 +180,7 @@ fn parse_allowed_tools_from_content(content: &str) -> Option<Vec<String>> {
 
     let tools: Vec<String> = inner
         .split(',')
-        .map(|s| {
-            s.trim()
-                .trim_matches('"')
-                .trim_matches('\'')
-                .to_string()
-        })
+        .map(|s| s.trim().trim_matches('"').trim_matches('\'').to_string())
         .filter(|s| !s.is_empty())
         .collect();
 

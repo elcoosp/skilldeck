@@ -1,6 +1,6 @@
 use sea_orm::{ActiveModelTrait, ActiveValue::Set, ColumnTrait, EntityTrait, QueryFilter};
 use serde::{Deserialize, Serialize};
-use specta::{Type, specta};
+use specta::Type;
 use std::sync::Arc;
 use tauri::State;
 use uuid::Uuid;
@@ -51,7 +51,6 @@ async fn add_bookmark_internal(
     })
 }
 
-#[specta]
 #[tauri::command]
 pub async fn add_bookmark(
     state: State<'_, Arc<AppState>>,
@@ -66,7 +65,6 @@ pub async fn add_bookmark(
     add_bookmark_internal(db, req).await
 }
 
-#[specta]
 #[tauri::command]
 pub async fn remove_bookmark(state: State<'_, Arc<AppState>>, id: String) -> Result<(), String> {
     let db = state
@@ -83,7 +81,6 @@ pub async fn remove_bookmark(state: State<'_, Arc<AppState>>, id: String) -> Res
     Ok(())
 }
 
-#[specta]
 #[tauri::command]
 pub async fn list_bookmarks(
     state: State<'_, Arc<AppState>>,
@@ -118,7 +115,6 @@ pub async fn list_bookmarks(
         .collect()
 }
 
-#[specta]
 #[tauri::command]
 pub async fn toggle_bookmark(
     state: State<'_, Arc<AppState>>,

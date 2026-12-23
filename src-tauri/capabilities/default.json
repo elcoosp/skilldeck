@@ -37,8 +37,6 @@
     },
     "dialog:allow-open",
     "dialog:default",
-    "fs:default",
-    "playwright:default",
-    "playwright:allow-pw-result"
+    "fs:default"
   ]
 }

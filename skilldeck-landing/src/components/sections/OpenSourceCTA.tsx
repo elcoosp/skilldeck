@@ -1,7 +1,8 @@
 'use client'
 
+import { SiGithub } from '@icons-pack/react-simple-icons'
 import { useLingui } from '@lingui/react/macro'
-import { GitFork, Github, Star, Users } from 'lucide-react'
+import { GitFork, Star, Users } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 
@@ -75,7 +76,7 @@ export function OpenSourceCTA() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Github className="w-5 h-5 mr-2" />
+              <SiGithub className="w-5 h-5 mr-2" />
               {t`Star on GitHub`}
             </a>
           </Button>
