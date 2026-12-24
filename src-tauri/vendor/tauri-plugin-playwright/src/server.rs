@@ -614,7 +614,10 @@ async fn eval_js<R: Runtime>(
         id_json = id_json,
     );
 
-    // Get the webview window, retrying briefly if it's not ready yet (e.g. during app startup).
+    // Get the webview window, waiting for startup. The plugin's socket server
+    // starts during plugin setup, before the app's own setup creates the main
+    // window, and slow CI runners (software-rendered WebKitGTK under Xvfb) can
+    // take many seconds to finish building it.
     let webview: WebviewWindow<R> = {
         let mut attempts = 0;
         loop {
@@ -622,7 +625,7 @@ async fn eval_js<R: Runtime>(
                 break w;
             }
             attempts += 1;
-            if attempts >= 20 {
+            if attempts >= 600 {
                 pending.lock().await.remove(&id);
                 let mut available: Vec<String> = app.webview_windows().keys().cloned().collect();
                 available.sort();
