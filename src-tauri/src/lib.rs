@@ -239,6 +239,11 @@ pub fn run() {
     let invoke_handler = builder.invoke_handler();
     // Start building the Tauri app
     let mut tauri_builder = tauri::Builder::default();
+    // Conditionally add the playwright plugin for E2E testing
+    #[cfg(feature = "e2e-testing")]
+    {
+        tauri_builder = tauri_builder.plugin(tauri_plugin_playwright::init());
+    }
     // Add single-instance plugin first (desktop only)
     #[cfg(desktop)]
     {

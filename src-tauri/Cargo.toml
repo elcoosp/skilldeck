@@ -24,6 +24,10 @@ tauri-build = { version = "2", features = [] }
 e2e-testing = []
 custom-protocol = ["tauri/custom-protocol"]
 [dependencies]
+# Non-optional so its permissions exist for tauri-build's ACL check in
+# capabilities/default.json; registration stays behind `e2e-testing`.
+# Vendored under vendor/ with the Linux GTK stack bumped to match Tauri 2.13.
+tauri-plugin-playwright = { path = "vendor/tauri-plugin-playwright" }
 tauri = { version = "2", features = [] }
 tauri-plugin-opener = "2"
 tauri-plugin-shell = "2"

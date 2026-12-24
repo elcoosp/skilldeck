@@ -144,6 +144,7 @@
     "dist/**",
     "target/**",
     "src-tauri/target/**",
+    "src-tauri/vendor/**",
     "skilldeck-user-docs/.vale/**",
     "skilldeck-user-docs/astro.config.mjs",
     "skilldeck-landing/src/locales/en/messages.js"
