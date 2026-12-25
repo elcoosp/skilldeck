@@ -74,7 +74,7 @@ futures = "0.3.34"
 wiremock = "0.6.5"
 walkdir = "2.5.0"
 axum = "0.8.9"
-adk-rust = { version = "2.3.0", features = ["server"] }
+adk-rust = { version = "3.0.0", features = ["server"] }
 async-stream = "0.3.6"
 ignore = "0.4.34"
 tauri-plugin-fs = "2"
