@@ -2123,9 +2123,9 @@ dependencies = [
 
 [[package]]
 name = "mailparse"
-version = "0.16.1"
+version = "0.18.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "60819a97ddcb831a5614eb3b0174f3620e793e97e09195a395bfa948fd68ed2f"
+checksum = "068d4f5d1083883b9e626051dc5bdaa321f5be01093e61ade3ee3ab44dafeadd"
 dependencies = [
  "charset",
  "data-encoding",
@@ -3002,11 +3002,13 @@ dependencies = [
 
 [[package]]
 name = "resend-rs"
-version = "0.35.2"
+version = "0.42.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0945b9fcb8054832cbee16d653037294aa01bdd4fa39bd6df9bd233414dc7336"
+checksum = "f8743ab4cc4636e863d914a9960b6e66aa1d1843dab815ce24d912de0f8d6050"
 dependencies = [
+ "base64 0.23.1",
  "ecow",
+ "futures-timer",
  "getrandom 0.4.4",
  "governor",
  "mailparse",
