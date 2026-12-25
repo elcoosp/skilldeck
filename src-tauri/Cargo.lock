@@ -6333,7 +6333,7 @@ dependencies = [
  "tracing",
  "tracing-subscriber",
  "uuid",
- "walkdir 2.5.1",
+ "walkdir 3.1.1",
  "wiremock",
 ]
 
@@ -6401,7 +6401,7 @@ dependencies = [
  "specta",
  "thiserror 2.0.24",
  "toml",
- "walkdir 2.5.1",
+ "walkdir 3.1.1",
 ]
 
 [[package]]
