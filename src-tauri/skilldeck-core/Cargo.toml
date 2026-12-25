@@ -47,7 +47,7 @@ tracing = "0.1"
 tracing-subscriber = "0.3.23"
 
 # Filesystem & Config
-notify = "8"
+notify = "9"
 glob = "0.3"
 config = "0.15"
 
