@@ -35,7 +35,12 @@ minimumReleaseAgeExclude:
   - "@tanstack/react-query@5.106.1"
   - vite@8.3.6
   - "@hookform/resolvers@7.0.3"
+  - "@hookform/resolvers@7.0.29"
   - astro@7.4.6
+  - react-resizable-panels@4.28.1
+  - "@tanstack/react-table@9.3.8"
+  - "@tanstack/table-core@9.3.8"
+  - "@mdxeditor/editor@5.0.0"
 
 packages:
   - "."
