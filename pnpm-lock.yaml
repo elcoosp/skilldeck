@@ -24,14 +24,14 @@ importers:
         specifier: ^3.2.2
         version: 3.2.2(react@19.3.1)
       '@fontsource/hanken-grotesk':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/jetbrains-mono':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/poppins':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@icons-pack/react-simple-icons':
         specifier: ^13.16.0
         version: 13.16.0(react@19.3.1)
@@ -313,8 +313,8 @@ importers:
         specifier: ^3.2.2
         version: 3.2.2(react@19.3.1)
       '@fontsource/poppins':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.0
       '@hookform/resolvers':
         specifier: ^7.0.26
         version: 7.0.29(@standard-schema/spec@1.1.0)(ajv-formats@2.1.1(ajv@8.20.0))(ajv@8.20.0)(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)
@@ -344,7 +344,7 @@ importers:
         version: 6.8.0(@lingui/core@6.13.0(@babel/core@7.29.21(supports-color@7.2.0))(babel-plugin-macros@3.1.0))
       '@mdxeditor/editor':
         specifier: ^5.0.0
-        version: 5.0.0(@codemirror/language@6.13.1)(@lezer/highlight@1.2.5)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@7.1.2)
+        version: 5.0.2(@codemirror/language@6.13.1)(@lezer/highlight@1.2.5)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@7.1.2)
       '@radix-ui/react-accordion':
         specifier: ^1.3.6
         version: 1.3.6(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1905,14 +1905,14 @@ packages:
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
 
-  '@fontsource/hanken-grotesk@5.3.1':
-    resolution: {integrity: sha512-y52alRCQgLPrl7ugQZd7COvLfp4oSzgKJtKE/7Gry3gGQa2dsK1yrsHPGQvI3n2aFS83AZSg/kLyhfg/TTZyhQ==}
+  '@fontsource/hanken-grotesk@6.0.0':
+    resolution: {integrity: sha512-0grNQKyFoqKvu4jYKfp27p2zGOcCX7SsBzn8zileMQmgpwiHJen1NRo+GDOwLJc2JWo5GyPDvkG8vzZqYFmHbA==}
 
-  '@fontsource/jetbrains-mono@5.3.1':
-    resolution: {integrity: sha512-3OfoLKmS/+uhTMWUhJRlrzkw/1L0fFQ76nMa6KEa4XooF2vI1h8kFIf2G7LOt9GMiYnXWHBfFKwDjrpjqy/5bQ==}
+  '@fontsource/jetbrains-mono@6.0.0':
+    resolution: {integrity: sha512-S4DbTHiYD4Vt6i84EbC9TJPpk2WdanSxkNYrMvNhV0HW/mR3MWftWpsMNe2/7zwutbDrcsRuOfsl5ZSgnE/Olw==}
 
-  '@fontsource/poppins@5.3.1':
-    resolution: {integrity: sha512-sH7ktN6Hs8VatX6SgvQCVDXk3HonZZNMPhjJT3PaY/4qhzDWKDcqydQG/550sqbjiSLrEqHTsr0EnAT+zcgq/A==}
+  '@fontsource/poppins@6.0.0':
+    resolution: {integrity: sha512-H1aENz9cCd0b5L5S/wFGo7/kyFzX0JpJ4jwjw3xpVstzbIKjnpgZ4oRmVx0ALn57+0OvrHq+0zf4e14ZiCO9TA==}
 
   '@formatjs/fast-memoize@3.1.8':
     resolution: {integrity: sha512-Y9YFFfeBDkAWmLWD3LVNHbHlyELsP2lYRNoY6+QhtPh1/ujCiX5QYBzAqe0cWdkCxKVezHLt0qjWz1veEUV7UA==}
@@ -2702,8 +2702,8 @@ packages:
       '@types/react': '>=16'
       react: '>=16'
 
-  '@mdxeditor/editor@5.0.0':
-    resolution: {integrity: sha512-N4a43wle5qTKOP+SY5jvMhE8oDMU6nPhD0X0MZOP9ObNiSYzcGLVyrlR8kUpVkg1d7seccUd/MwdSWkB3kZxyw==}
+  '@mdxeditor/editor@5.0.2':
+    resolution: {integrity: sha512-laCDIN3mBlLmRZF3gVBX7h6x/BowovhVnGltoQCjHWlBxg6hJ6dGv5B1sEgT6YKtM+KRDrbDAD6st/FQcjSYeg==}
     engines: {node: '>=16'}
     peerDependencies:
       react: '>= 18 || >= 19'
@@ -10340,11 +10340,11 @@ snapshots:
 
   '@floating-ui/utils@0.2.13': {}
 
-  '@fontsource/hanken-grotesk@5.3.1': {}
+  '@fontsource/hanken-grotesk@6.0.0': {}
 
-  '@fontsource/jetbrains-mono@5.3.1': {}
+  '@fontsource/jetbrains-mono@6.0.0': {}
 
-  '@fontsource/poppins@5.3.1': {}
+  '@fontsource/poppins@6.0.0': {}
 
   '@formatjs/fast-memoize@3.1.8': {}
 
@@ -11189,7 +11189,7 @@ snapshots:
       '@types/react': 19.3.4
       react: 19.3.1
 
-  '@mdxeditor/editor@5.0.0(@codemirror/language@6.13.1)(@lezer/highlight@1.2.5)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@7.1.2)':
+  '@mdxeditor/editor@5.0.2(@codemirror/language@6.13.1)(@lezer/highlight@1.2.5)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@7.1.2)':
     dependencies:
       '@codemirror/commands': 6.11.2
       '@codemirror/lang-markdown': 6.5.3
