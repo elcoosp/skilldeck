@@ -344,7 +344,7 @@ importers:
         version: 6.8.0(@lingui/core@6.13.0(@babel/core@7.29.21(supports-color@7.2.0))(babel-plugin-macros@3.1.0))
       '@mdxeditor/editor':
         specifier: ^5.0.0
-        version: 5.0.2(@codemirror/language@6.13.1)(@lezer/highlight@1.2.5)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@7.1.2)
+        version: 5.0.4(@codemirror/language@6.13.1)(@lezer/highlight@1.2.5)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@7.1.2)
       '@radix-ui/react-accordion':
         specifier: ^1.3.6
         version: 1.3.6(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -2702,8 +2702,8 @@ packages:
       '@types/react': '>=16'
       react: '>=16'
 
-  '@mdxeditor/editor@5.0.2':
-    resolution: {integrity: sha512-laCDIN3mBlLmRZF3gVBX7h6x/BowovhVnGltoQCjHWlBxg6hJ6dGv5B1sEgT6YKtM+KRDrbDAD6st/FQcjSYeg==}
+  '@mdxeditor/editor@5.0.4':
+    resolution: {integrity: sha512-snWuyTG8l7/WHLXyiUgzgGRCK1b8S/zzdrlcUPzS8LL9LmDqEXTVo3FPiQYz7CaEaio9NmwbRXW1RaYqKE1tPQ==}
     engines: {node: '>=16'}
     peerDependencies:
       react: '>= 18 || >= 19'
@@ -11189,7 +11189,7 @@ snapshots:
       '@types/react': 19.3.4
       react: 19.3.1
 
-  '@mdxeditor/editor@5.0.2(@codemirror/language@6.13.1)(@lezer/highlight@1.2.5)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@7.1.2)':
+  '@mdxeditor/editor@5.0.4(@codemirror/language@6.13.1)(@lezer/highlight@1.2.5)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@7.1.2)':
     dependencies:
       '@codemirror/commands': 6.11.2
       '@codemirror/lang-markdown': 6.5.3
