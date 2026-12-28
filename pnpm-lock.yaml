@@ -25,10 +25,10 @@ importers:
         version: 3.2.2(react@19.3.1)
       '@fontsource/hanken-grotesk':
         specifier: ^6.0.0
-        version: 6.0.0
+        version: 6.0.1
       '@fontsource/jetbrains-mono':
         specifier: ^6.0.0
-        version: 6.0.0
+        version: 6.0.1
       '@fontsource/poppins':
         specifier: ^6.0.0
         version: 6.0.0
@@ -1905,11 +1905,11 @@ packages:
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
 
-  '@fontsource/hanken-grotesk@6.0.0':
-    resolution: {integrity: sha512-0grNQKyFoqKvu4jYKfp27p2zGOcCX7SsBzn8zileMQmgpwiHJen1NRo+GDOwLJc2JWo5GyPDvkG8vzZqYFmHbA==}
+  '@fontsource/hanken-grotesk@6.0.1':
+    resolution: {integrity: sha512-Auk4OCMorPsObtomWwmUcwLaHdCbl/QdW57n02vY4PjjpEeoRyGdjuIWWNDIn+A62k/h8FgJCWzM/Xpscr0Zew==}
 
-  '@fontsource/jetbrains-mono@6.0.0':
-    resolution: {integrity: sha512-S4DbTHiYD4Vt6i84EbC9TJPpk2WdanSxkNYrMvNhV0HW/mR3MWftWpsMNe2/7zwutbDrcsRuOfsl5ZSgnE/Olw==}
+  '@fontsource/jetbrains-mono@6.0.1':
+    resolution: {integrity: sha512-MDLianKJH5ftjBiobI6ZkzSiAbdjudgtSSw2EcNQcktx0mAYdhfcVa1fQIE91Fd0Ii9BU7kYCO1LlPbAZr6PKQ==}
 
   '@fontsource/poppins@6.0.0':
     resolution: {integrity: sha512-H1aENz9cCd0b5L5S/wFGo7/kyFzX0JpJ4jwjw3xpVstzbIKjnpgZ4oRmVx0ALn57+0OvrHq+0zf4e14ZiCO9TA==}
@@ -10340,9 +10340,9 @@ snapshots:
 
   '@floating-ui/utils@0.2.13': {}
 
-  '@fontsource/hanken-grotesk@6.0.0': {}
+  '@fontsource/hanken-grotesk@6.0.1': {}
 
-  '@fontsource/jetbrains-mono@6.0.0': {}
+  '@fontsource/jetbrains-mono@6.0.1': {}
 
   '@fontsource/poppins@6.0.0': {}
 
