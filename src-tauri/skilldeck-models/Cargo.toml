@@ -11,5 +11,5 @@ sea-orm = { version = "2.0.0-rc.37", features = [
   "sqlx-sqlite",
   "runtime-tokio-native-tls",
 ] }
-specta = { version = "2.0.0-rc.26" }
+specta = { version = "2.0.0-rc.29" }
 serde_json = "1"
