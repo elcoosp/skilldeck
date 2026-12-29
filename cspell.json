@@ -128,7 +128,9 @@
     "Clawhub",
     "clawhub",
     "monokai",
-    "Monokai"
+    "Monokai",
+    "Blockquotes",
+    "rfind"
   ],
   "ignorePaths": [
     "Cargo.toml",

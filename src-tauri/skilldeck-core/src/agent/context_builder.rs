@@ -223,4 +223,24 @@ mod tests {
         assert_eq!(req.messages.len(), 1);
         assert_eq!(req.tools_toon, None); // empty tools => None
     }
+
+    #[test]
+    fn context_builder_encodes_tools_to_toon_when_supported() {
+        let req = ContextBuilder::new("claude-sonnet-4-5")
+            .tools(vec![ToolDefinition {
+                name: "search".into(),
+                description: "Find files".into(),
+                input_schema: serde_json::json!({
+                    "type": "object",
+                    "properties": {"query": {"type": "string"}}
+                }),
+            }])
+            .supports_toon(true)
+            .build()
+            .unwrap();
+
+        let toon = req.tools_toon.expect("tools should be TOON-encoded");
+        assert!(toon.contains("search"));
+        assert!(req.tools.is_empty());
+    }
 }

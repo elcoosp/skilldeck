@@ -55,3 +55,54 @@ impl SharedTheme {
         f(&self.0.read())
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::path::Path;
+
+    #[test]
+    fn loads_default_theme_and_generates_css() {
+        let theme = SharedTheme::from_name("base16-ocean.dark").unwrap();
+        assert!(!theme.generate_css().is_empty());
+        assert!(theme.with_theme(|t| t.name.is_some()));
+    }
+
+    #[test]
+    fn unknown_theme_name_errors() {
+        let err = SharedTheme::from_name("does-not-exist")
+            .err()
+            .expect("expected unknown theme error");
+        assert!(matches!(err, MarkdownError::ThemeLoad(msg) if msg.contains("does-not-exist")));
+    }
+
+    #[test]
+    fn swap_replaces_theme_and_rejects_unknown_name() {
+        let theme = SharedTheme::from_name("base16-ocean.dark").unwrap();
+        let before = theme.with_theme(|t| t.name.clone());
+
+        theme.swap_from_name("base16-eighties.dark").unwrap();
+        let after = theme.with_theme(|t| t.name.clone());
+        assert_ne!(before, after);
+
+        let err = theme.swap_from_name("missing-theme").unwrap_err();
+        assert!(matches!(err, MarkdownError::ThemeLoad(_)));
+        assert_eq!(theme.with_theme(|t| t.name.clone()), after);
+    }
+
+    #[test]
+    fn missing_theme_file_errors() {
+        let missing = Path::new("/definitely/missing-theme.tmTheme");
+        assert!(matches!(
+            SharedTheme::from_file(missing)
+                .err()
+                .expect("expected invalid theme file"),
+            MarkdownError::InvalidTheme(_)
+        ));
+        let theme = SharedTheme::from_name("base16-ocean.dark").unwrap();
+        assert!(matches!(
+            theme.swap_from_file(missing).unwrap_err(),
+            MarkdownError::InvalidTheme(_)
+        ));
+    }
+}

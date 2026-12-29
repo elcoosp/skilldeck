@@ -573,3 +573,215 @@ fn strip_pre_tag(html: &str) -> String {
     let inner = &html[open_end..close_start];
     inner.trim_matches('\n').to_string()
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn pipeline() -> MarkdownPipeline {
+        MarkdownPipeline::new(SharedTheme::from_name("base16-ocean.dark").unwrap())
+    }
+
+    #[test]
+    fn headings_populate_toc_and_node_ids() {
+        let doc = pipeline().render_final("# Title\n\n## Sub Section\n\nHello **world**");
+
+        assert_eq!(doc.toc_items.len(), 2);
+        assert_eq!(doc.toc_items[0].slug, "title");
+        assert_eq!(doc.toc_items[0].level, 1);
+        assert_eq!(doc.toc_items[1].slug, "sub-section");
+        assert_eq!(doc.toc_items[1].level, 2);
+
+        assert!(matches!(
+            &doc.stable_nodes[0],
+            MdNode::Heading { id, level: 1, text, slug, toc_index }
+                if id == "h-title-0" && text == "Title" && slug == "title" && *toc_index == 0
+        ));
+        assert!(matches!(
+            &doc.stable_nodes[2],
+            MdNode::HtmlBlock { html, .. } if html.contains("<strong>world</strong>")
+        ));
+    }
+
+    #[test]
+    fn heading_levels_map_for_h3_through_h6() {
+        let doc = pipeline().render_final("### Three\n\n#### Four\n\n##### Five\n\n###### Six");
+        let levels: Vec<i32> = doc.toc_items.iter().map(|t| t.level).collect();
+        assert_eq!(levels, vec![3, 4, 5, 6]);
+    }
+
+    #[test]
+    fn code_block_extracts_path_highlights_and_minimap() {
+        let doc = pipeline().render_final("```rust\n// src/main.rs\nfn main() {}\n```\n");
+
+        let code = doc
+            .stable_nodes
+            .iter()
+            .find_map(|n| match n {
+                MdNode::CodeBlock { .. } => Some(n),
+                _ => None,
+            })
+            .expect("code block node");
+
+        let MdNode::CodeBlock {
+            language,
+            file_path,
+            line_count,
+            token_count,
+            highlighted_lines,
+            minimap_rgba,
+            minimap_width,
+            minimap_height,
+            ..
+        } = code
+        else {
+            unreachable!()
+        };
+
+        assert_eq!(language, "rust");
+        assert_eq!(file_path.as_deref(), Some("src/main.rs"));
+        assert_eq!(*line_count, 2);
+        assert!(*token_count > 0);
+        assert_eq!(highlighted_lines.len(), 2);
+        assert_eq!(*minimap_width, 100);
+        assert_eq!(*minimap_height, 4);
+        assert_eq!(minimap_rgba.len(), (100 * 4 * 4) as usize);
+
+        assert_eq!(doc.artifact_specs.len(), 1);
+        assert_eq!(
+            doc.artifact_specs[0].file_path.as_deref(),
+            Some("src/main.rs")
+        );
+    }
+
+    #[test]
+    fn code_block_falls_back_to_preceding_inline_code_filename() {
+        let doc = pipeline().render_final("`src/lib.rs`\n\n```rust\nfn helper() {}\n```\n");
+
+        let code = doc
+            .stable_nodes
+            .iter()
+            .find_map(|n| match n {
+                MdNode::CodeBlock { file_path, .. } => Some(file_path.clone()),
+                _ => None,
+            })
+            .expect("code block");
+
+        assert_eq!(code.as_deref(), Some("src/lib.rs"));
+    }
+
+    #[test]
+    fn partial_render_can_skip_artifacts() {
+        let doc = pipeline().render_partial("```js\nconst x = 1\n```", 3, false);
+
+        assert!(doc.artifact_specs.is_empty());
+        assert!(matches!(
+            &doc.stable_nodes[0],
+            MdNode::CodeBlock { id, .. } if id == "cb-3"
+        ));
+    }
+
+    #[test]
+    fn empty_code_block_is_skipped() {
+        let doc = pipeline().render_final("```\n```\n");
+        assert!(doc.stable_nodes.is_empty());
+        assert!(doc.artifact_specs.is_empty());
+    }
+
+    #[test]
+    fn lists_blockquote_and_rule_render() {
+        let unordered = pipeline().render_final("- alpha\n- beta\n");
+        let list = unordered
+            .stable_nodes
+            .iter()
+            .find_map(|n| match n {
+                MdNode::List { ordered, html, .. } => Some((*ordered, html.clone())),
+                _ => None,
+            })
+            .expect("unordered list");
+        assert!(!list.0);
+        assert!(list.1.contains("<ul>"));
+        assert!(list.1.contains("alpha"));
+
+        let ordered = pipeline().render_final("1. first\n2. second\n");
+        let list = ordered
+            .stable_nodes
+            .iter()
+            .find_map(|n| match n {
+                MdNode::List { ordered, html, .. } => Some((*ordered, html.clone())),
+                _ => None,
+            })
+            .expect("ordered list");
+        assert!(list.0);
+        assert!(list.1.contains("<ol>"));
+
+        let quote = pipeline().render_final("> quoted text\n");
+        assert!(quote.stable_nodes.iter().any(|n| matches!(
+            n,
+            MdNode::HtmlBlock { html, .. } if html.contains("<blockquote>") && html.contains("quoted text")
+        )));
+
+        let rule = pipeline().render_final("Text\n\n---\n");
+        assert!(
+            rule.stable_nodes
+                .iter()
+                .any(|n| matches!(n, MdNode::HorizontalRule { .. }))
+        );
+    }
+
+    #[test]
+    fn links_images_and_inline_code_are_rewritten() {
+        let doc = pipeline().render_final(
+            "[external](https://example.com) and [local](/docs/page) and `cargo test`",
+        );
+        let html = doc
+            .stable_nodes
+            .iter()
+            .find_map(|n| match n {
+                MdNode::HtmlBlock { html, .. } => Some(html.clone()),
+                _ => None,
+            })
+            .expect("html block");
+
+        assert!(html.contains("data-external-link=\"true\""));
+        assert_eq!(html.matches("data-external-link").count(), 1);
+        assert!(html.contains("href=\"/docs/page\""));
+        assert!(html.contains("data-inline-code=\"true\""));
+
+        let image = pipeline().render_final("![alt](https://example.com/x.png)");
+        let html = image
+            .stable_nodes
+            .iter()
+            .find_map(|n| match n {
+                MdNode::HtmlBlock { html, .. } => Some(html.clone()),
+                _ => None,
+            })
+            .expect("image html");
+        assert!(html.contains("loading=\"lazy\""));
+        assert!(html.contains("onerror="));
+    }
+
+    #[test]
+    fn empty_markdown_yields_empty_document() {
+        let doc = pipeline().render_final("");
+        assert!(doc.stable_nodes.is_empty());
+        assert!(doc.toc_items.is_empty());
+        assert!(doc.artifact_specs.is_empty());
+    }
+
+    #[test]
+    fn path_extraction_and_validation_helpers() {
+        assert_eq!(comment_prefix_for_lang("python"), Some("#"));
+        assert_eq!(comment_prefix_for_lang("rust"), Some("//"));
+        assert_eq!(comment_prefix_for_lang("sql"), Some("--"));
+        assert_eq!(comment_prefix_for_lang("unknown"), None);
+        assert_eq!(
+            extract_file_path("rust", "// src/lib.rs\nfn f() {}\n").as_deref(),
+            Some("src/lib.rs")
+        );
+        assert_eq!(extract_file_path("rust", "fn f() {}\n"), None);
+        assert!(is_plausible_filename("src/lib.rs", "rust"));
+        assert!(!is_plausible_filename("just-a-name", "rust"));
+        assert_eq!(heading_level_to_u8(HeadingLevel::H6), 6);
+    }
+}

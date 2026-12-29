@@ -153,3 +153,90 @@ impl IncrementalStream {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::markdown::theme::SharedTheme;
+
+    fn stream() -> IncrementalStream {
+        let pipeline = MarkdownPipeline::new(SharedTheme::from_name("base16-ocean.dark").unwrap());
+        IncrementalStream::new(Arc::new(pipeline))
+    }
+
+    #[test]
+    fn push_emits_only_when_content_changes() {
+        let mut stream = stream();
+
+        let doc = stream.push("hello").expect("first push");
+        assert!(doc.stable_nodes.is_empty());
+        assert_eq!(doc.draft_nodes.len(), 1);
+
+        assert!(stream.push("").is_none());
+
+        let doc = stream.push(" world").expect("changed draft");
+        assert_eq!(doc.draft_nodes.len(), 1);
+    }
+
+    #[test]
+    fn blank_line_commits_paragraph_and_clears_draft() {
+        let mut stream = stream();
+        stream.push("hello").unwrap();
+
+        let doc = stream.push(" world\n\n").unwrap();
+        assert_eq!(doc.stable_nodes.len(), 1);
+        assert!(doc.draft_nodes.is_empty());
+    }
+
+    #[test]
+    fn toc_items_drain_once() {
+        let mut stream = stream();
+        let doc = stream.push("# Title\n\n").unwrap();
+        assert_eq!(doc.toc_items.len(), 1);
+
+        let drained = stream.drain_new_toc_items();
+        assert_eq!(drained.len(), 1);
+        assert_eq!(drained[0].slug, "title");
+        assert!(stream.drain_new_toc_items().is_empty());
+    }
+
+    #[test]
+    fn blank_line_inside_fence_stays_in_draft() {
+        let mut stream = stream();
+
+        let doc = stream.push("```rust\nfn a() {}\n\n").unwrap();
+        assert!(doc.stable_nodes.is_empty());
+        assert!(!doc.draft_nodes.is_empty());
+
+        let doc = stream.push("fn b() {}\n```\n\n").unwrap();
+        assert_eq!(doc.stable_nodes.len(), 1);
+        assert!(matches!(doc.stable_nodes[0], MdNode::CodeBlock { .. }));
+        assert!(doc.draft_nodes.is_empty());
+
+        let artifacts = stream.drain_new_artifact_specs();
+        assert_eq!(artifacts.len(), 1);
+        assert!(stream.drain_new_artifact_specs().is_empty());
+    }
+
+    #[test]
+    fn finalize_flushes_remaining_draft() {
+        let mut stream = stream();
+        stream.push("trailing text").unwrap();
+
+        let doc = stream.finalize();
+        assert!(doc.draft_nodes.is_empty());
+        assert_eq!(doc.stable_nodes.len(), 1);
+        assert!(matches!(
+            &doc.stable_nodes[0],
+            MdNode::HtmlBlock { html, .. } if html.contains("trailing text")
+        ));
+    }
+
+    #[test]
+    fn finalize_empty_stream_is_empty() {
+        let doc = stream().finalize();
+        assert!(doc.stable_nodes.is_empty());
+        assert!(doc.toc_items.is_empty());
+        assert!(doc.artifact_specs.is_empty());
+    }
+}
