@@ -66,7 +66,7 @@ dirs-next = "2.0.0"
 toml = "1.2"
 hex = "0.4"
 async-trait = "0.1"
-reqwest = { version = "0.13.5", features = ["json"] }
+reqwest = { version = "0.13.6", features = ["json"] }
 thiserror = "2"
 anyhow = "1"
 secrecy = { version = "0.10", features = ["serde"] }

@@ -31,7 +31,7 @@ uuid = { version = "1", features = ["v4", "serde"] }
 chrono = { version = "0.4.46", features = ["serde"] }
 
 # HTTP Client
-reqwest = { version = "0.13.5", features = ["json", "stream"] }
+reqwest = { version = "0.13.6", features = ["json", "stream"] }
 
 # Async Utilities
 futures = "0.3"
