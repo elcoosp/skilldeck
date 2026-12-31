@@ -43,7 +43,7 @@ importers:
         version: 6.13.0(@babel/core@7.29.21(supports-color@7.2.0))(babel-plugin-macros@3.1.0)(react@19.3.1)
       '@lobehub/icons':
         specifier: ^6.21.0
-        version: 6.21.0(@lobehub/ui@6.32.4)(lucide-react@1.97.0(@types/react@19.3.4)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 6.21.0(@lobehub/ui@6.32.4)(lucide-react@1.98.0(@types/react@19.3.4)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@lottiefiles/dotlottie-react':
         specifier: ^0.22.6
         version: 0.22.6(react@19.3.1)
@@ -106,7 +106,7 @@ importers:
         version: 7.5.0
       lucide-react:
         specifier: ^1.97.0
-        version: 1.97.0(@types/react@19.3.4)(react@19.3.1)
+        version: 1.98.0(@types/react@19.3.4)(react@19.3.1)
       mdast-util-from-markdown:
         specifier: ^2.1.0
         version: 2.1.0(supports-color@7.2.0)
@@ -464,7 +464,7 @@ importers:
         version: 1.5.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       lucide-react:
         specifier: ^1.97.0
-        version: 1.97.0(@types/react@19.3.4)(react@19.3.1)
+        version: 1.98.0(@types/react@19.3.4)(react@19.3.1)
       motion:
         specifier: ^15.0.4
         version: 15.0.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -4392,12 +4392,6 @@ packages:
     peerDependencies:
       react: '>=18'
 
-  '@tanstack/react-virtual@3.15.5':
-    resolution: {integrity: sha512-MA5ddFZ8Ln6A5cx8s/mfqZ9+/4vAk5iS5jXf4JgcjXzzGddENpjcCFKe775VdXI6uEyLiB5u4L9Ot//ELtneIg==}
-    peerDependencies:
-      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-
   '@tanstack/react-virtual@3.15.6':
     resolution: {integrity: sha512-QyOj0H7GUP2pgn6YkJE0Vp9l3h0FI6pK7Tt+RyGpp4Ec9T/7V7deRXe64H6qQ7q78vhf8ErhprVQAjMP0TYeIQ==}
     peerDependencies:
@@ -4457,9 +4451,6 @@ packages:
   '@tanstack/table-core@9.3.8':
     resolution: {integrity: sha512-+6gvQJKRrKdoxXqwCxM1SLsLtH+BnwhcyqrPWlsIxnoqufhPPTgN2TwDm3acYBhZbSNv6zs8eM+5PfAXNVMplA==}
     engines: {node: '>=20'}
-
-  '@tanstack/virtual-core@3.22.3':
-    resolution: {integrity: sha512-Xi9ArHnCkaOvHJPKZ88Lh+l2qxRVx9ehFQzIR81qx9+apyUDT/4HnxMqf1Q0w5bgSzvqpTVppJ6A6ey2+sODgQ==}
 
   '@tanstack/virtual-core@3.22.4':
     resolution: {integrity: sha512-U/6aRI1uLSthQrQW/ptzbTCPEWj7lb5/6N2afdxEJvCc8zwnoXOqJb66cHQSEzmJSGVoUSq9k7bQJi8vsI6EEw==}
@@ -6748,8 +6739,8 @@ packages:
   lru_map@0.4.1:
     resolution: {integrity: sha512-I+lBvqMMFfqaV8CJCISjI3wbjmwVu/VyOoU7+qtu9d7ioW5klMgsTTiUOUp+DJvfTTzKXoPbyC6YfgkNcyPSOg==}
 
-  lucide-react@1.96.0:
-    resolution: {integrity: sha512-ctA7nWIg+xWPGZZDZbvoQuwelmaE0jFLu4NDujKRCLvIH49gV7K/IC0ed+B45YeKo3Gxkd7cEnbups/9k07hhw==}
+  lucide-react@1.97.0:
+    resolution: {integrity: sha512-2rQUrjTLA4C1kz0u7cG1TqnO01Ys80NhLFv0USPCGLTRc3O4gUkkYuePkyoxC1dxNpx05OiWggv76Wzm1GG5Pw==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -6757,8 +6748,8 @@ packages:
       '@types/react':
         optional: true
 
-  lucide-react@1.97.0:
-    resolution: {integrity: sha512-2rQUrjTLA4C1kz0u7cG1TqnO01Ys80NhLFv0USPCGLTRc3O4gUkkYuePkyoxC1dxNpx05OiWggv76Wzm1GG5Pw==}
+  lucide-react@1.98.0:
+    resolution: {integrity: sha512-jqgXiyPvRkzU3rubWiLkUdxKnpbqINIL7CEFJVgky/uXlGtWDwKNkWsDgFF06ZrLmOSSDoQoxDkt/VtMtnk1xQ==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -11062,11 +11053,11 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       url-join: 5.2.0
 
-  '@lobehub/icons@6.21.0(@lobehub/ui@6.32.4)(lucide-react@1.97.0(@types/react@19.3.4)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@lobehub/icons@6.21.0(@lobehub/ui@6.32.4)(lucide-react@1.98.0(@types/react@19.3.4)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@lobehub/ui': 6.32.4(@angular/common@21.2.28(@angular/core@21.2.28(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.28(rxjs@7.8.2))(@date-fns/tz@1.5.0)(@lobehub/fluent-emoji@5.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@lobehub/icons@6.21.0)(@shikijs/themes@4.8.2)(@types/mdast@4.0.4)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(date-fns@4.4.0)(mdast-util-to-markdown@2.2.6)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@7.2.0))(motion@15.0.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(solid-js@1.9.21)(supports-color@7.2.0)(svelte@5.63.0)(vue@3.5.48(typescript@7.1.2))
       es-toolkit: 1.54.0
-      lucide-react: 1.97.0(@types/react@19.3.4)(react@19.3.1)
+      lucide-react: 1.98.0(@types/react@19.3.4)(react@19.3.1)
       polished: 4.3.1
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -11104,7 +11095,7 @@ snapshots:
       '@emotion/serialize': 1.3.3
       '@giscus/react': 3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@lobehub/fluent-emoji': 5.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@lobehub/icons': 6.21.0(@lobehub/ui@6.32.4)(lucide-react@1.97.0(@types/react@19.3.4)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@lobehub/icons': 6.21.0(@lobehub/ui@6.32.4)(lucide-react@1.98.0(@types/react@19.3.4)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@lobehub/streamdown': 1.4.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)
       '@mdx-js/mdx': 3.1.1(supports-color@7.2.0)
       '@pierre/diffs': 1.7.1(@shikijs/themes@4.8.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -11113,7 +11104,7 @@ snapshots:
       '@stylexjs/stylex': 0.19.2
       '@tanstack/form-core': 1.33.6
       '@tanstack/react-table': 9.3.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tanstack/react-virtual': 3.15.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-virtual': 3.15.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       boring-avatars: 2.0.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       chroma-js: 3.3.0
       clsx: 2.1.1
@@ -11126,7 +11117,7 @@ snapshots:
       html-url-attributes: 3.0.1
       katex: 0.19.4
       leva: 0.10.1(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      lucide-react: 1.96.0(@types/react@19.3.4)(react@19.3.1)
+      lucide-react: 1.97.0(@types/react@19.3.4)(react@19.3.1)
       mdast-util-gfm-autolink-literal: 2.1.2
       motion: 15.0.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       open-bot-avatar: 0.3.0
@@ -12803,12 +12794,6 @@ snapshots:
       - '@types/react'
       - react-dom
 
-  '@tanstack/react-virtual@3.15.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      '@tanstack/virtual-core': 3.22.3
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-
   '@tanstack/react-virtual@3.15.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@tanstack/virtual-core': 3.22.4
@@ -12902,8 +12887,6 @@ snapshots:
   '@tanstack/table-core@9.3.8':
     dependencies:
       '@tanstack/store': 0.11.3
-
-  '@tanstack/virtual-core@3.22.3': {}
 
   '@tanstack/virtual-core@3.22.4': {}
 
@@ -15284,13 +15267,13 @@ snapshots:
 
   lru_map@0.4.1: {}
 
-  lucide-react@1.96.0(@types/react@19.3.4)(react@19.3.1):
+  lucide-react@1.97.0(@types/react@19.3.4)(react@19.3.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:
       '@types/react': 19.3.4
 
-  lucide-react@1.97.0(@types/react@19.3.4)(react@19.3.1):
+  lucide-react@1.98.0(@types/react@19.3.4)(react@19.3.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:
