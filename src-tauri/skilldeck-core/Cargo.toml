@@ -8,7 +8,7 @@ skilldeck-lint = { path = "../../skilldeck-lint" }
 tokio = { version = "1.55.1", features = ["full"] }
 
 # Database (SeaORM 2.x with SQLite)
-sea-orm = { version = "2.0.0-rc.37", features = [
+sea-orm = { version = "2.0.4", features = [
   "sqlx-sqlite",
   "runtime-tokio-native-tls",
   "macros",
@@ -19,12 +19,12 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 
 # Specta
-specta = { version = "=2.0.0-rc.29", features = [
+specta = { version = "2.0.0", features = [
   "chrono04",
   "uuid1",
   "serde_json1",
 ] }
-tauri-specta = { version = "2.0.0-rc.30", features = ["typescript", "derive"] }
+tauri-specta = { version = "2.0.0", features = ["typescript", "derive"] }
 
 # Data Types & Time
 uuid = { version = "1", features = ["v4", "serde"] }
@@ -62,7 +62,7 @@ notify-debouncer-mini = "0.8.0"
 bytes = "1.12.2"
 migration = { path = "../migration" }
 skilldeck-models = { path = "../skilldeck-models" }
-sea-orm-migration = { version = "2.0.0-rc.37" }
+sea-orm-migration = { version = "2.0.4" }
 tokio-util = "0.7.20"
 parking_lot = "0.13.0"
 toon-rust = "0.1.3"
