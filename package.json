@@ -52,7 +52,7 @@
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
     "@fontsource/hanken-grotesk": "^6.0.2",
-    "@fontsource/jetbrains-mono": "^6.0.2",
+    "@fontsource/jetbrains-mono": "^6.0.3",
     "@fontsource/poppins": "^6.0.0",
     "@icons-pack/react-simple-icons": "^13.16.0",
     "@lingui/core": "^6.13.0",
